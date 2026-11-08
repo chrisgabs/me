@@ -1,316 +1,110 @@
 ---
-title: "Building a Real-Time Geospatial Supply and Demand Tracker with Redis ZSET"
-description: "My first blog post"
+
+title: "Using Redis Sorted Sets for Real-Time Geospatial Metrics"
+
+description: "A practical pattern for tracking active entities by location with Redis ZSETs."
+
 date: "2025-11-16"
+
 ---
-
-## Goal
-
-Build a high-performance read/write system capable of monitoring count-based metrics across thousands of geospatial locations.
-
-Answer the question: for a given location, how many units of each type are currently present?
 
 ## Introduction
 
-Real-time geospatial systems are difficult to build because they demand low-latency reads, high-throughput writes, and a consistent way to maintain state. In my case, I needed to track different types of countable units specifically supply and demand across thousands of locations with continuous updates occurring every second.
+Redis Sorted Sets are a simple but powerful tool for building real-time geospatial metrics. By storing active entity IDs in location-based buckets and using timestamps as scores, you can answer questions like "how many supply units or demand units are active in this area right now?" without building a more complicated aggregation system.
 
-Redis, and in particular Redis Sorted Sets (ZSET), became the core foundation of the solution. In this blog, I will walk through how I implemented a real-time geospatial tracking system in Go using Redis ZSET, why the data model fits this use case, and some of the key lessons learned throughout the process.
+This post walks through that pattern using supply and demand as the example, but the same approach works for many other use cases. The important part is not the business domain. The important part is the shape of the data: location-scoped buckets, unique entity IDs, and timestamps that make recent activity easy to query.
 
-My goal is to provide a practical guide for engineers who may be implementing something similar.
+## The Problem
 
----
+Many geospatial systems need to keep track of active entities across a large number of areas. Those entities might be drivers, customer requests, field agents, vehicles, devices, or anything else that can appear, disappear, and move over time.
 
-**Real-time**
+The challenge is that the data is both high-churn and time-sensitive. Writes may happen constantly, but reads still need to stay fast. A metric is only useful if it reflects what is active now, not what happened hours ago. That is where a plain counter starts to feel limiting. It is easy to increment a counter, but harder to model recency, movement, expiry, and deduplication cleanly.
 
-- A system that processes and updates information with minimal delay relative to when events occur.
-- The threshold for what qualifies as “real-time” varies by use case. I will describe the specific performance requirements of this implementation in later sections.
+## The Core Idea
 
-**Countable Units (Supply and Demand)**
+The pattern is to use a Redis ZSET as a time-indexed bucket for active entities in a location.
 
-- A unit representing any entity contributing to a metric. In ride-hailing scenarios, this might be available drivers (supply) and customer requests (demand).
+At the minimum, each bucket identifier should include:
 
----
+- the metric type
+- the location
 
-## Tools Used
+The member inside the ZSET is the entity ID, and the score is the event timestamp.
 
-### Location Indexing
+That means a bucket can look like this:
 
-To aggregate real-time events by geographic area, I first needed a method to map coordinates to a consistent, indexable "location." I chose Uber's H3 system. [TODO: link to docs]
-- H3 is a global grid system that partitions the Earth into hexagonal cells.
-- It provides a lightweight interface for converting latitude and longitude into an H3 index.
-- Cell size can be tuned by selecting different H3 resolutions, allowing the system to operate at varying levels of geographic precision.
-
-![h3 diagram](/writing/sdr-tracker/h3-diagram.png)
-
-### Database Layer
-
-As described in the introduction, Redis served as the primary data store, with Redis Sorted Sets (ZSET) used to maintain the counts for each location.
-
-- Redis is an in-memory key-value store optimized for high-throughput, low-latency operations, making it well-suited for real-time workloads.
-- In the context of this system, we needed a shared data store that can be accessed by a distributed system. 
-- A ZSET stores unique members ordered by a numeric score. [TODO: link to docs]
-- This ordering enables efficient increments, decrements, range queries, and filtered lookups.
-
----
-
-## The Setup and Assumptions
-
-- The system is event-driven. A Go application consumes events from a message broker such as Kafka or RabbitMQ.
-- Each event represents a change in the state of a unit. The event model resembles the following:
-
-|Attribute|Type|Description|
-|---|---|---|
-|id|uuid|Unique identifier of the unit|
-|type|string|Logical category of the unit (e.g., vehicle, request, delivery-agent, etc.)|
-|longitude|float|Geographic coordinate|
-|latitude|float|Geographic coordinate|
-|action|string|Indicates whether the event adds or removes a unit (e.g., increase, decrease)|
-
-**Sample event:**
-
-```json
-{
-  "id": "0000000",
-  "type": "supply",
-  "longitude": "14.55855399312343",
-  "latitude": "121.02289384835474",
-  "action": "increase"
-}
+```text
+bucket = {metric_type}:{location}
+member = {entity_id}
+score  = {event_timestamp}
 ```
 
-- In some implementations, an event may omit latitude and longitude entirely and instead reference a location identifier directly. For this blog, I will include coordinates to demonstrate how geographic grouping is performed.
+In more complex systems, you can extend the bucket identifier with extra dimensions. For a general guideline, though, type plus location is the part that matters most.
 
----
+## Mapping Coordinates to a Location
 
-## Data Flow Walkthrough
+Before anything can be written into Redis, raw coordinates need to be converted into a stable location key. Latitude and longitude are too granular to use directly because two nearby points should often be treated as part of the same area.
 
-### When an event arrives:
+One common way to do this is with a grid index such as H3. The exact indexing system is less important than the outcome: nearby coordinates should map into a reusable location identifier that can be used as part of a Redis key. Once that location key exists, the rest of the write and read flow becomes straightforward.
 
-![Data Flow](/writing/sdr-tracker/data-flow1.png)
+## Writing Metrics into Redis
 
-1. **An event arrives at the application**
-   The system receives an incoming event representing a state change for a unit (for example, a unit becoming active or inactive). This event is the trigger for all subsequent processing.
+A write starts with an event. That event contains an entity ID, a metric type, coordinates, and a timestamp. The application converts the coordinates into a location key, chooses the appropriate bucket, and writes the entity into a sorted set.
 
-2. **The application computes the location index**
-   Upon receiving the event, the application derives a *location index* from the event payload. This index represents how the unit is spatially grouped (for example, a geospatial cell, region identifier, or logical partition).
-   This step is purely computational and does not involve storage.
+For example, a supply event and a demand event in the same area could be written like this:
 
-3. **The location is recorded in Redis**
-   The computed location index is written to a Redis Set that tracks all known locations.
-   This allows the system to efficiently enumerate or validate active locations without scanning the entire dataset.
-
-4. **A database index is generated**
-   Using the location index and unit identifier, the application constructs a deterministic database key (or index).
-   This index uniquely identifies the unit within its location and ensures consistent reads and writes across operations.
-
-5. **The application determines whether to increment or decrement the count**
-   Based on the event type, the application evaluates whether the unit should be *added* or *removed* from the active count.
-   This decision point abstracts the business semantics of the event and keeps storage operations simple and uniform.
-
-6. **If the count should be incremented, the unit is added to the corresponding ZSET**
-   When the decision is to increment, the application adds the generated database index to the appropriate Redis Sorted Set (ZSET).
-   The ZSET acts as the source of truth for active units within a given location, enabling fast cardinality queries and range-based operations.
-
-7. **If the count should be decremented, the unit is removed from the corresponding ZSET**
-   When the decision is to decrement, the application removes the database index from the same Redis ZSET.
-   This ensures that the count remains accurate and reflects only currently active units.
-
-8. **Redis becomes the authoritative store for counts**
-   By using Redis Sets and Sorted Sets, the system avoids maintaining explicit counters.
-   Counts are derived from set cardinality, ensuring correctness even in the presence of retries or duplicate events.
-
-### In the background:
-
-<!-- <img 
-  src="/writing/sdr-tracker/data-flow1.png" 
-  alt="Data flow diagram" 
-  style="width: 80%; display: block; margin: 0 auto;" 
-/> -->
-
-![Data Flow](/writing/sdr-tracker/data-flow2.png)
-
-1. **A cleanup interval elapses**
-   The background worker is triggered on a fixed interval. This job runs independently of the event-processing path and is responsible for maintaining data correctness over time.
-
-2. **The worker initiates stale location purging**
-   Once triggered, the worker begins a cleanup cycle whose goal is to remove stale members from Redis Sorted Sets (ZSETs).
-   This is necessary because Redis does not support per-member TTLs within a ZSET.
-
-3. **The worker queries all known locations**
-   The worker retrieves the list of active locations from the Redis Set that tracks all locations seen by the system.
-   This bounds the cleanup operation to locations that have existed at least once, avoiding unnecessary scans.
-
-4. **The worker processes each location independently**
-   For each location returned, the worker performs cleanup in isolation.
-   This design allows the job to scale linearly with the number of locations and enables partial progress even if a single location fails.
-
-5. **Possible ZSET identifiers are generated for the location**
-   For the current location, the worker deterministically generates all ZSET IDs that may exist for that location.
-   This avoids relying on key scans and keeps the cleanup logic consistent with how ZSETs are written during normal event processing.
-
-6. **Stale members are removed from each ZSET**
-   For each generated ZSET, the worker removes members that are considered stale based on a time threshold (for example, using scores that represent timestamps).
-   Members older than the cutoff are deleted, ensuring that only currently valid units contribute to the derived counts.
-
-7. **Counts remain implicitly correct**
-   Because counts are derived from ZSET cardinality, removing stale members automatically corrects the effective count without requiring explicit counter updates.
-
----
-
-## Implementation Details
-
-To simplify how we reason about the system, the application is divided into two conceptual layers: the application layer and the database layer. Each layer exposes a small set of interfaces that describe the behaviors required for real-time geospatial counting. By defining interfaces first, the system becomes easy to test, extend, and reason about independently of the underlying storage or transport mechanisms.
-
-### Application Interfaces
-
-The application layer is responsible for receiving events, converting coordinates to location identifiers, and delegating mutations to the database layer.
-
-- **RegisterUnit(ctx, event)**  
-    Accepts an incoming event, computes its location index, and forwards the update to the database layer.
-- **GetReading(ctx, locationIndex)**  
-    Retrieves the current counts for all tracked metric types within a given location.
-
-These interfaces intentionally avoid prescribing where the data is stored or how increments are applied. The only concern at this layer is to validate inputs and normalize everything into a consistent format.
-
-### Database Interfaces
-
-The database layer handles all direct communication with Redis and abstracts how the data is stored, incremented, and retrieved.
-
-- **RegisterUnit(ctx, locationIndex, metricType, action)**  
-    Applies an increment or decrement for a given metric inside the appropriate Redis ZSET.
-- **GetReading(ctx, locationIndex)**  
-    Returns the current score of each metric stored under a location’s key.
-- **PurgeReadings(ctx, locationIndex)**  
-    Removes stale data or resets counters when required by the application.
-
-This separation provides a clean contract: the application layer determines _what_ to update, while the database layer determines _how_ to perform the operation efficiently.
-
----
-
-### Mapping Events to Location Keys
-
-Each incoming event contains enough information for the application to determine which location it belongs to. The process looks like:
-
-1. Extract latitude and longitude from the event.
-2. Compute the H3 cell index using the configured resolution.
-3. Use the resulting H3 index as the logical "location key".
-
-A simplified example:
-
-```go
-func (s *Service) RegisterUnit(ctx context.Context, e Event) error {
-    idx := h3.FromGeo(e.Latitude, e.Longitude, s.cfg.H3Resolution)
-    return s.db.RegisterUnit(ctx, idx, e.Type, e.Action)
-}
+```text
+ZADD supply:{location} {timestamp} {entity_id}
+ZADD demand:{location} {timestamp} {entity_id}
 ```
 
-This keeps the application layer extremely simple: it transforms geographic data into an index and delegates all state management downstream.
+This is useful for two reasons. First, the entity ID is unique inside the sorted set, which helps prevent duplicate entries for the same active unit. Second, the timestamp score makes the data naturally queryable by recency. Instead of maintaining a separate rolling counter, the set itself becomes the source of truth for which entities are currently active in that location.
 
----
+If an entity reports activity again, the same member can be written with a newer score. In practice, that means the sorted set acts like a lightweight, time-aware index of active entities.
 
-### Redis Schema and Data Model
+## Reading Metrics from Redis
 
-The system uses one Redis ZSET per location. Each ZSET stores multiple metric types (e.g., supply, demand) as its members, and the score associated with each member represents the current count.
+Reading is where this model pays off. Instead of asking Redis for a stored counter value, the application asks how many members in a bucket fall within a recent time window.
 
-For a given H3 cell:
+For example, if the goal is to know how many active supply and demand units exist in the last two minutes for a location, the read can use `ZCOUNT`:
 
-```
-Key:   geo:{h3_index}
-Type:  ZSET
-Members:
-    metricType -> score
+```text
+ZCOUNT supply:{location} {min_timestamp} {max_timestamp}
+ZCOUNT demand:{location} {min_timestamp} {max_timestamp}
 ```
 
-If the system tracks metrics like `supply`, `demand`, or any other domain-specific category, the ZSET structure stays the same.
+Because time is encoded in the score, freshness becomes part of the data model itself. A "live" reading is simply a count over a recent range. This makes the approach flexible, since the same stored data can support different reading windows depending on the use case.
 
-This model works because:
+## Supply and Demand as an Example
 
-- ZSET provides atomic `ZINCRBY`, which is ideal for high-volume increments and decrements.
-- Members are lightweight strings representing metric types.
-- The same location key can support arbitrary metrics without schema migration.
+A supply and demand system is a good example because both sides change quickly and both are tied to location. Imagine a driver goes online in one area, while customer requests start appearing in that same area. Each side writes into its own location-scoped bucket.
 
----
+When the system needs a real-time reading, it counts how many recent supply entries and how many recent demand entries exist for that location. The result is a lightweight snapshot of the area. From there, the application can compute derived values such as a ratio, imbalance, or any other domain-specific decision metric.
 
-### Writing Counts: RegisterUnit Implementation
+Even though this example uses supply and demand, the pattern is broader than that. The same model can be used anywhere the question is "how many active entities of a certain kind exist in this area right now?"
 
-The database implementation of `RegisterUnit` converts an event action into a delta:
+## Freshness and Cleanup
 
-- `increase` -> `+1`
-- `decrease` -> `-1`
+Any real-time metric system needs a strategy for stale data. If old members are left in place forever and always counted, the results quickly stop reflecting reality.
 
-Then it performs a single Redis command:
+There are two common ways to handle this. The first is to rely on time-windowed reads, where only members inside a recent range are counted. The second is to periodically remove old members from the sorted set. In practice, these approaches often work well together: reads stay accurate because they use a time window, and storage stays manageable because old entries are cleaned up in the background.
 
-```
-ZINCRBY geo:{locationIndex} {delta} {metricType}
-```
+The exact retention window depends on the system. Some applications may care about the last thirty seconds, while others may care about the last few minutes. The important part is that the chosen window should reflect what "active" means in the product.
 
-A typical implementation:
+## Why Sorted Sets Work Well for This
 
-```go
-func (r *RedisDB) RegisterUnit(ctx context.Context, loc string, metric string, action string) error {
-    delta := 1.0
-    if action == "decrease" {
-        delta = -1.0
-    }
+Redis Sorted Sets are a strong fit for this pattern because they solve identity and recency in one structure. The member tells you which entity is active, while the score tells you when that activity happened.
 
-    return r.client.ZIncrBy(ctx, fmt.Sprintf("geo:%s", loc), delta, metric).Err()
-}
-```
+That combination gives a few practical benefits. Writes are simple, reads are fast, duplicate entities are easier to reason about, and recent counts can be queried without building a separate aggregation pipeline. The same general pattern also adapts well to many metric types, as long as the bucket design stays intentional.
 
-This operation is atomic and extremely fast, which is critical when thousands of events arrive every second.
+## Tradeoffs
 
----
+This pattern is not a perfect fit for every problem. Bucket design matters because it determines what kinds of reads are easy later. If too much information is packed into the key, the system becomes harder to manage. If too little information is included, the reads may become too broad.
 
-### Reading Counts: GetReading Implementation
+It is also worth noting that this is mainly a pattern for active-state tracking, not full historical analytics. If the primary goal is long-term reporting over raw events, Redis alone may not be the right place to do all of that work. But if the goal is fast operational reads over recent geospatial activity, sorted sets are a very practical choice.
 
-Reading is straightforward. The database layer retrieves all metrics for a location:
+## Closing Thoughts
 
-```go
-func (r *RedisDB) GetReading(ctx context.Context, loc string) (map[string]float64, error) {
-    items, err := r.client.ZRangeWithScores(ctx, fmt.Sprintf("geo:%s", loc), 0, -1).Result()
-    if err != nil {
-        return nil, err
-    }
+The main idea is simple: convert coordinates into a reusable location key, store active entity IDs in Redis Sorted Sets, and use timestamps as scores so recent counts can be queried efficiently.
 
-    res := make(map[string]float64)
-    for _, item := range items {
-        res[item.Member.(string)] = item.Score
-    }
-    return res, nil
-}
-```
-
-`ZRANGE` gives the full picture of a location’s metrics in a single lookup.
-
----
-
-### Purging or Resetting Locations
-
-Depending on system requirements, some locations may need to be reset, either for TTL reasons or because the domain requires periodic clearing of counters.
-
-An example implementation:
-
-```go
-func (r *RedisDB) PurgeReadings(ctx context.Context, loc string) error {
-    return r.client.Del(ctx, fmt.Sprintf("geo:%s", loc)).Err()
-}
-```
-
-This is optional but useful if storage grows unbounded.
-
----
-
-### End-to-End Flow Example
-
-1. Event arrives:
-    ```
-    type=“supply”  
-    action=“increase”  
-    lat=14.55, lng=121.02
-    ```
-2. Application layer computes H3 index.
-3. Application calls `RegisterUnit` on the DB layer.
-4. DB executes `ZINCRBY`.
-5. A subsequent `GetReading` returns the updated counts.
-
-This ensures the entire pipeline is predictable, low-latency, and easy to reason about.
+For me, this is one of the most useful Redis patterns for real-time geospatial systems because it stays easy to reason about while still handling fast writes and time-aware reads. If I needed to build a lightweight location-based metric system again, this is one of the first approaches I would reach for.
