@@ -4,7 +4,7 @@
     import SocialLinks from "$lib/components/sidebar/SocialLinks.svelte";
 
     // The email menu lives in SocialLinks, but the heading's badge can open it too.
-    let contactMenuOpen: boolean = false;
+    let contactMenuOpen: boolean = $state(false);
 </script>
 
 <header
@@ -12,7 +12,7 @@
 >
     <div class="flex flex-col justify-between min-h-content gap-20 md:pb-28 md:gap-0 md:h-full md:min-w-80">
         <div class="flex flex-col gap-20">
-            <SidebarHeading on:connect={() => (contactMenuOpen = true)} />
+            <SidebarHeading onconnect={() => (contactMenuOpen = true)} />
 
             <SidebarNav />
         </div>

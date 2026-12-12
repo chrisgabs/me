@@ -7,37 +7,18 @@
     import projectsArchive from "$lib/content/projects-archive/data.json";
     import FilterOption from "$lib/components/utility/checkbox.svelte";
 
-    let expanded: boolean = true;
-    let filtersPermanentlyOpen: boolean = false;
-    let filterIsOpen: boolean = false;
+    let expanded: boolean = $state(true);
+    let filtersPermanentlyOpen: boolean = $state(false);
+    let filterIsOpen: boolean = $state(false);
 
-    let filters: { [key: string]: boolean } = {};
+    let filters: { [key: string]: boolean } = $state({});
 
-    $: {
-        let enabledTags: string[] = [];
+    // Filter tags that are switched on. With none on, every project is shown; otherwise a project is
+    // shown when any of its filterTags is on.
+    let enabledTags: string[] = $derived(Object.keys(filters).filter((key) => filters[key]));
 
-        for (const key in filters) {
-            if (filters[key]) {
-                enabledTags.push(key);
-            }
-        }
-
-        if (enabledTags.length > 0) {
-            projectsArchive["data"].forEach((project) => {
-                project["visible"] = false;
-                enabledTags.forEach((tag) => {
-                    if (project["filterTags"].includes(tag)) {
-                        project["visible"] = true;
-                    }
-                });
-            });
-        } else {
-            projectsArchive["data"].forEach((project) => {
-                project["visible"] = true;
-            });
-        }
-
-        projectsArchive["data"] = projectsArchive["data"];
+    function isVisible(project: { filterTags: string[] }): boolean {
+        return enabledTags.length === 0 || enabledTags.some((tag) => project.filterTags.includes(tag));
     }
 
     onMount(() => {
@@ -175,7 +156,7 @@
         <content class="flex grow flex-col gap-6 pb-12 w-full md:w-[32rem] lg:w-[36rem] transition-all">
             <!-- TODO: Turn this into an accordion -->
             {#each projectsArchive["data"] as project (project["title"])}
-                {#if project["visible"]}
+                {#if isVisible(project)}
                     <ProjectSmall
                         bind:allCollapsibleOpen={expanded}
                         title={project["title"]}

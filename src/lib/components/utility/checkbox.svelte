@@ -2,8 +2,12 @@
     import { Checkbox } from "$lib/components/ui/checkbox";
     import { Label } from "$lib/components/ui/label";
 
-    export let label: string = "tag";
-    export let checked: boolean = false;
+    interface Props {
+        label?: string;
+        checked?: boolean;
+    }
+
+    let { label = "tag", checked = $bindable(false) }: Props = $props();
 </script>
 
 <div class="flex flex-row">

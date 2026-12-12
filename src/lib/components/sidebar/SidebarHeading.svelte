@@ -1,22 +1,25 @@
 <script lang="ts">
-    import { createEventDispatcher } from "svelte";
     import { MapPin } from "lucide-svelte";
     import { Badge } from "$lib/components/ui/badge";
     import TechStack from "$lib/components/sidebar/TechStack.svelte";
 
-    /** "connect": the "Ready to Connect" badge was clicked (the sidebar opens the email menu). */
-    const dispatch = createEventDispatcher<{ connect: void }>();
+    interface Props {
+        /** The "Ready to Connect" badge was clicked (the sidebar opens the email menu). */
+        onconnect?: () => void;
+    }
+
+    let { onconnect }: Props = $props();
 </script>
 
 <div id="heading">
     <div class="flex mb-2 gap-2">
         <button
-            on:click={() => {
-                dispatch("connect");
+            onclick={() => {
+                onconnect?.();
             }}
         >
             <Badge variant="secondary" class="flex gap-2 w-fit bg-inherit neo-badge">
-                <div class="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                <div class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></div>
                 <span class="font-bold">Ready to Connect</span>
             </Badge>
         </button>

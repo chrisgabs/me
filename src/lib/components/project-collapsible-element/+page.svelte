@@ -4,20 +4,34 @@
     import { ChevronDown } from "lucide-svelte";
     import Gallery from "$lib/components/utility/gallery.svelte";
     import { onMount } from "svelte";
-    export let title: string = "title";
-    export let images: string[] = [];
-    export let shortDescription: string = "";
-    export let longDescription: string = "";
-    export let tags: string[] = [];
-    export let githubLink: string = "";
-    export let liveLink: string = "";
-    export let galleryIsExpandable: boolean = true;
-    export let allCollapsibleOpen: boolean = false;
-    export let expandedByDefault: boolean = true;
-    let collapsibleOpen: boolean = false;
+    interface Props {
+        title?: string;
+        images?: string[];
+        shortDescription?: string;
+        longDescription?: string;
+        tags?: string[];
+        githubLink?: string;
+        liveLink?: string;
+        galleryIsExpandable?: boolean;
+        allCollapsibleOpen?: boolean;
+        expandedByDefault?: boolean;
+    }
 
-    $: collapsibleOpen = allCollapsibleOpen;
-    $: chevronRotation = collapsibleOpen ? "rotate-180" : "rotate-0";
+    let {
+        title = "title",
+        images = [],
+        shortDescription = "",
+        longDescription = "",
+        tags = [],
+        githubLink = "",
+        liveLink = "",
+        galleryIsExpandable = true,
+        allCollapsibleOpen = $bindable(false),
+        expandedByDefault = true,
+    }: Props = $props();
+    // Follows the page-wide "Expand/Collapse All Projects" toggle; the card trigger can still override it.
+    let collapsibleOpen: boolean = $derived(allCollapsibleOpen);
+    let chevronRotation = $derived(collapsibleOpen ? "rotate-180" : "rotate-0");
 
     onMount(() => {
         collapsibleOpen = expandedByDefault;

@@ -3,8 +3,12 @@
     import FileUserIcon from "$lib/components/icons/FileUserIcon.svelte";
     import ContactMenu from "$lib/components/sidebar/ContactMenu.svelte";
 
-    /** Whether the email menu is open. Bindable, so the "Ready to Connect" badge can open it. */
-    export let contactMenuOpen: boolean = false;
+    interface Props {
+        /** Whether the email menu is open. Bindable, so the "Ready to Connect" badge can open it. */
+        contactMenuOpen?: boolean;
+    }
+
+    let { contactMenuOpen = $bindable(false) }: Props = $props();
 </script>
 
 <div class="text-sm md:text-xs">

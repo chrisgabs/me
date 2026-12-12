@@ -3,14 +3,27 @@
     import Gallery from "$lib/components/utility/gallery.svelte";
     import ProjectStructuredData from "$lib/components/ProjectStructuredData.svelte";
 
-    export let title: string = "title";
-    export let images: string[] = [];
-    export let description: string = "description";
-    export let tags: string[] = [];
-    export let githubLink: string = "";
-    export let liveLink: string = "";
-    export let galleryIsExpandable: boolean = true;
-    export let datePublished: string = "";
+    interface Props {
+        title?: string;
+        images?: string[];
+        description?: string;
+        tags?: string[];
+        githubLink?: string;
+        liveLink?: string;
+        galleryIsExpandable?: boolean;
+        datePublished?: string;
+    }
+
+    let {
+        title = "title",
+        images = [],
+        description = "description",
+        tags = [],
+        githubLink = "",
+        liveLink = "",
+        galleryIsExpandable = true,
+        datePublished = "",
+    }: Props = $props();
 </script>
 
 <ProjectStructuredData

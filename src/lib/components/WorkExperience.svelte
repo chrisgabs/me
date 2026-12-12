@@ -1,13 +1,25 @@
 <script lang="ts">
     import { Badge } from "$lib/components/ui/badge";
 
-    export let datePeriod: string = "date period";
-    export let title: string = "work title";
-    export let company: string = "company";
-    export let companyWebsite: string = "/";
-    export let description: string = "description";
-    export let tags: string[] = [];
-    export let lastElement: boolean = false;
+    interface Props {
+        datePeriod?: string;
+        title?: string;
+        company?: string;
+        companyWebsite?: string;
+        description?: string;
+        tags?: string[];
+        lastElement?: boolean;
+    }
+
+    let {
+        datePeriod = "date period",
+        title = "work title",
+        company = "company",
+        companyWebsite = "/",
+        description = "description",
+        tags = [],
+        lastElement = false,
+    }: Props = $props();
 </script>
 
 <li class="group sm:flex">

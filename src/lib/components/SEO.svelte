@@ -1,18 +1,31 @@
 <script lang="ts">
-    // Props for the SEO component
-    export let title: string = "Christian Bayquen";
-    export let description: string =
-        "Welcome to my personal website! Dive into a self-documentation of my career, where I showcase my personal projects, share insights from my professional endeavors, and express my thoughts through articles on various topics.";
-    export let keywords: string = "Christian Bayquen, developer, portfolio, projects, technology, innovation";
-    export let image: string = "https://cbayquen.com/og.png";
-    export let type: string = "website";
-    export let url: string = "https://cbayquen.com";
-    export let canonical: string = "";
-    export let publishedTime: string = "";
-    export let modifiedTime: string = "";
+    interface Props {
+        // Props for the SEO component
+        title?: string;
+        description?: string;
+        keywords?: string;
+        image?: string;
+        type?: string;
+        url?: string;
+        canonical?: string;
+        publishedTime?: string;
+        modifiedTime?: string;
+    }
+
+    let {
+        title = "Christian Bayquen",
+        description = "Welcome to my personal website! Dive into a self-documentation of my career, where I showcase my personal projects, share insights from my professional endeavors, and express my thoughts through articles on various topics.",
+        keywords = "Christian Bayquen, developer, portfolio, projects, technology, innovation",
+        image = "https://cbayquen.com/og.png",
+        type = "website",
+        url = "https://cbayquen.com",
+        canonical = "",
+        publishedTime = "",
+        modifiedTime = "",
+    }: Props = $props();
 
     // If canonical URL isn't provided, use the current URL
-    $: canonicalUrl = canonical || url;
+    let canonicalUrl = $derived(canonical || url);
 </script>
 
 <svelte:head>

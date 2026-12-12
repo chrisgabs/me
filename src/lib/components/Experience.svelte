@@ -1,7 +1,11 @@
 <script lang="ts">
-    export let title: string = "title";
-    export let descriptions: string[] = [];
-    export let link: string = "";
+    interface Props {
+        title?: string;
+        descriptions?: string[];
+        link?: string;
+    }
+
+    let { title = "title", descriptions = [], link = "" }: Props = $props();
 </script>
 
 <li>

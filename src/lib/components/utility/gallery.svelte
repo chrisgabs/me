@@ -5,18 +5,21 @@
     import { flyAndScale } from "$lib/utils";
     import { fade } from "svelte/transition";
 
-    export let images: string[] = [];
-    export let galleryIsExpandable: boolean = true;
-    export let className: string = "";
-    export { className as class };
+    interface Props {
+        images?: string[];
+        galleryIsExpandable?: boolean;
+        class?: string;
+    }
 
-    let api: CarouselAPI;
-    let apiOptions = {
+    let { images = [], galleryIsExpandable = true, class: className = "" }: Props = $props();
+
+    let api: CarouselAPI | undefined = $state();
+    let apiOptions = $derived({
         loop: true,
         active: images.length > 1,
-    };
+    });
 
-    let dialogOpened: boolean = false;
+    let dialogOpened: boolean = $state(false);
 
     // Attempt to fix frozen scroll on mobile when dialog is closed by pressing #dialog-toggle.
     // $: {
@@ -37,7 +40,7 @@
     }
 </script>
 
-<button id="dialog-toggle" on:click={handleClick} class={className}>
+<button id="dialog-toggle" onclick={handleClick} class={className}>
     <Carousel.Root
         bind:api
         opts={apiOptions}
@@ -51,7 +54,7 @@
                     {#if image.split(".")[image.split(".").length - 1] === "webp" || image.split(".")[image.split(".").length - 1] === "png"}
                         <img src={image} alt={image} class="object-cover rounded-sm w-full h-full" />
                     {:else}
-                        <video autoplay muted src={image} class="object-cover rounded-sm w-full h-full" />
+                        <video autoplay muted src={image} class="object-cover rounded-sm w-full h-full"></video>
                     {/if}
                 </Carousel.Item>
             {/each}
@@ -106,7 +109,7 @@
                                     loop
                                     src={image}
                                     class="object-scale-down rounded-sm w-full h-full"
-                                />
+                                ></video>
                             {/if}
                         </Carousel.Item>
                     {/each}
@@ -116,8 +119,8 @@
                     <div class="{dialogOpened ? 'flex' : 'hidden'} gap-2 absolute left-1 -bottom-12">
                         <button
                             class="p-1 px-2 flex items-center justify-center bg-white rounded-lg opacity-70 border border-b-2 border-gray-400 hover:opacity-100"
-                            on:click={(e) => {
-                                api.scrollPrev();
+                            onclick={(e) => {
+                                api?.scrollPrev();
                                 e.stopPropagation();
                             }}
                         >
@@ -138,8 +141,8 @@
                         </button>
                         <button
                             class="p-1 px-2 flex items-center justify-center bg-white rounded-lg opacity-70 border border-b-2 border-gray-400 hover:opacity-100"
-                            on:click={(e) => {
-                                api.scrollNext();
+                            onclick={(e) => {
+                                api?.scrollNext();
                                 e.stopPropagation();
                             }}
                         >

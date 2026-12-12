@@ -3,16 +3,21 @@
     import { Separator } from "$lib/components/ui/separator";
     import { Check, ClipboardCopy, Mail, MailPlus } from "lucide-svelte";
 
-    /** Whether the menu is open. Bindable, so other parts of the sidebar can open it. */
-    export let open: boolean = false;
+    interface Props {
+        /** Whether the menu is open. Bindable, so other parts of the sidebar can open it. */
+        open?: boolean;
+    }
 
-    let copiedToClipboard: boolean = false;
+    let { open = $bindable(false) }: Props = $props();
 
-    $: {
+    let copiedToClipboard: boolean = $state(false);
+
+    // Closing the menu resets the "Copied" state.
+    $effect.pre(() => {
         if (!open) {
             copiedToClipboard = false;
         }
-    }
+    });
 
     function copyTextToClipboard(text: string) {
         try {
@@ -47,7 +52,7 @@
         </DropdownMenu.Item>
         <DropdownMenu.Item>
             <button
-                on:click={() => copyTextToClipboard("cbayquen.dev@gmail.com")}
+                onclick={() => copyTextToClipboard("cbayquen.dev@gmail.com")}
                 class="flex gap-2 items-center w-full {copiedToClipboard ? 'text-green-700' : ''}"
             >
                 {#if copiedToClipboard}

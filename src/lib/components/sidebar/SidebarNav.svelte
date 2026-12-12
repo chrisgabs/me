@@ -45,14 +45,14 @@
         <li class="group">
             <button
                 class="delay-150 w-40 flex flex-row gap-2 items-center"
-                on:click={() => scrollToSection(item.section)}
+                onclick={() => scrollToSection(item.section)}
             >
                 <div
                     id={item.markerId}
                     class="h-4 {$activeSection === item.section
                         ? 'w-4'
                         : 'w-px'} bg-slate-800 transition-all group-hover:w-3"
-                />
+                ></div>
                 <p class="">{item.label}</p>
             </button>
         </li>

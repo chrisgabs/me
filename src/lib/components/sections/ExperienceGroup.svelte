@@ -2,9 +2,13 @@
     import Experience from "$lib/components/Experience.svelte";
     import type { ExperienceEntry } from "$lib/types";
 
-    /** Shown beside the list on wide screens and above it on narrow ones. */
-    export let label: string;
-    export let items: ExperienceEntry[];
+    interface Props {
+        /** Shown beside the list on wide screens and above it on narrow ones. */
+        label: string;
+        items: ExperienceEntry[];
+    }
+
+    let { label, items }: Props = $props();
 </script>
 
 <div class="border-l border-gray-400 pl-4 sm:flex sm:flex-row sm:border-none sm:pl-0">

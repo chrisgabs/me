@@ -26,7 +26,7 @@
 <ul class="flex mt-5 gap-4">
     {#each techStack as tech (tech.title)}
         <li title={tech.title}>
-            <svelte:component this={tech.icon} />
+            <tech.icon />
         </li>
     {/each}
 </ul>
