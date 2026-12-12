@@ -29,7 +29,8 @@
         "rounded-none px-3 py-2 font-mono text-[12px] font-medium leading-[normal] text-ink data-[highlighted]:bg-transparent data-[highlighted]:text-accent";
 </script>
 
-<DropdownMenu.Root bind:open preventScroll={false} closeOnItemClick={false}>
+<!-- portal={null}: the menu stays inside the header landmark instead of the end of <body>. -->
+<DropdownMenu.Root bind:open preventScroll={false} closeOnItemClick={false} portal={null}>
     <DropdownMenu.Trigger
         id="email-trigger"
         class={cn(

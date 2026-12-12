@@ -44,7 +44,7 @@
 </script>
 
 {#snippet slides()}
-    <Carousel.Root bind:api opts={options} class="h-full [&>div]:h-full">
+    <Carousel.Root bind:api opts={options} aria-label="{title} screenshots" class="h-full [&>div]:h-full">
         <Carousel.Content class="ml-0 h-full">
             {#each images as image, index (image)}
                 <Carousel.Item class="h-full pl-0">
@@ -100,7 +100,12 @@
             <div class="flex justify-end">
                 <Dialog.Close class={squareButton}>Close ✕</Dialog.Close>
             </div>
-            <Carousel.Root bind:api={dialogApi} opts={dialogOptions} class="border border-ink bg-tint">
+            <Carousel.Root
+                bind:api={dialogApi}
+                opts={dialogOptions}
+                aria-label="{title} screenshots, enlarged"
+                class="border border-ink bg-tint"
+            >
                 <Carousel.Content class="ml-0">
                     {#each images as image, index (image)}
                         <Carousel.Item class="pl-0">
