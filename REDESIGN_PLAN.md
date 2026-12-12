@@ -43,7 +43,7 @@ The accent is one constant (CSS variable `--accent`), used for every hover and h
 - Centered container, max width 1280px, 1px ink borders on its left and right edges, on top of the grid background.
 - Two columns: left pane 280 to 320px, right pane fluid (`min-width: 0`).
 - At 900px and up the left pane is `position: sticky; top: 0; height: 100vh` (use `100svh` on mobile browsers), with the identity and nav at the top and the four link buttons (Resume, GitHub, LinkedIn, Email) pinned to the bottom of the viewport. The pane scrolls internally if the window is very short.
-- Below 900px the panes stack and the left pane scrolls with the page.
+- Below 900px the panes stack. The left pane moves to the top, spans the full container width (no max width, no right border, a 1px bottom border instead), uses the page's horizontal padding with tighter vertical padding, is no longer sticky, and scrolls with the page.
 
 ### Left pane (top to bottom)
 1. Badge: green square plus "Ready to connect" (mono, uppercase, bordered).
@@ -69,9 +69,14 @@ The accent is one constant (CSS variable `--accent`), used for every hover and h
   - Seed: initial view is always derived from the name "Christian Bayquen" with FNV-1a, plus an optional integer `salt` (default 0) for picking a different starting avatar. PRNG: mulberry32.
   - Build-in on load: filled cells scale from 0.3 and fade in, delayed by `distance from center * 45ms`.
   - Cursor glow: cells within 1.6 cells of the pointer get a soft accent halo and scale 1.12; empty cells nearby get a faint accent tint.
+  - Eyes: the two eye gaps (row 3, columns 3 and 5) each hold a small iris square, about half the cell, faint slate gray (`#8B94A5` at about 60% opacity). Each iris slides toward the pointer, up to half a cell, computed per eye from the pointer position relative to that eye (full offset at 120px or more away, proportionally less when closer). Irises fade in after the build-in (about 0.6s delay) and are rebuilt with the avatar on regenerate. Skip the movement under `prefers-reduced-motion`.
+  - Centering: when the avatar wraps under the About text on narrow widths, it is centered horizontally (`margin: 0 auto`); beside the text on wide screens it stays at the right.
   - Click: the whole avatar is a `<button>` that picks a new random seed and replays the build-in. Title "Click to regenerate". No caption.
   - `prefers-reduced-motion`: skip build-in and glow animation, keep click regeneration.
-- **Work backgrounds.** Each work entry has a thin-line SVG on its right side (38% width), 20% opacity at rest, 38% on entry hover (350ms ease), faded to transparent toward the text with a CSS mask, `aria-hidden`, `pointer-events: none`, hidden below 760px:
+- **Work backgrounds.** Each work entry has a thin-line SVG on its right side, `aria-hidden`, `pointer-events: none`, hidden below 760px. The art is invisible at rest and is revealed only by the pointer, as a spotlight:
+  - The reveal layer covers the whole entry (not a narrow right strip) so the spotlight never hits a hard edge. The SVG is anchored at the right, drawn at its natural aspect ratio (480 by 300 viewBox, `xMaxYMid meet`) with `overflow: visible`.
+  - The layer has about 55% opacity and a CSS mask `radial-gradient(circle 110px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 45%, transparent 100%)`. `--mx` and `--my` are the pointer position in the layer's coordinates, set by one document-level `mousemove` handler; the pointer is ignored (vars set to `-999px`) when it is more than about 40px outside the layer. No entry-wide hover reveal.
+  - Touch devices and reduced motion: the art simply stays hidden (it is decorative).
   - Angkas: H3-style hexagon grid with a few shaded accent clusters (demand), a dashed route and driver dots.
   - Oracle: product-structure tree with lifecycle chevrons (PLM).
   - Trend Micro: four-step pipeline, cloud outline, small bar and line dashboard.
@@ -153,12 +158,13 @@ Each phase ends with `npm run check` and `npm run build` passing, one commit per
 
 ### Phase D: About and pixel avatar
 - `AboutSection.svelte` and `PixelAvatar.svelte` following the avatar spec above, with a unit test for the pattern generator (same name and salt always gives the same grid; every seed has the eye gaps and shoulders).
-- Done when: the first view is the same on every load, click regenerates, glow and build-in match the design, and reduced motion is respected.
+- Eye irises follow the pointer via a small `pointermove` action (one listener, per-eye transform).
+- Done when: the first view is the same on every load, click regenerates, glow, build-in and eye tracking match the design, the avatar is centered when it wraps, and reduced motion is respected.
 
 ### Phase E: Experience section
 - `ExperienceSection.svelte` with accessible tabs (Work, Academic, Freelance), `WorkEntry.svelte` (timeline, nested bullets, tags) and `AcademicEntry.svelte` / `FreelanceEntry.svelte` (or one shared `TimelineEntry.svelte`).
-- `src/lib/components/work-art/` with `HexGridArt`, `PlmTreeArt`, `PipelineArt`, and the `hexGrid.ts` helper; the opacity, mask, hover and hide-below-760px rules.
-- Done when: opacity levels and the hover fade match the design, text stays readable over the art, and the art is hidden on phones.
+- `src/lib/components/work-art/` with `HexGridArt`, `PlmTreeArt`, `PipelineArt`, and the `hexGrid.ts` helper, plus a small `spotlight` action that sets `--mx` and `--my`; the invisible-at-rest, 110px radial reveal and hide-below-760px rules.
+- Done when: art is invisible until the pointer is near it, the reveal fades smoothly with no hard edge on any side, text stays readable, and the art is hidden on phones.
 
 ### Phase F: Projects and Writing (including the mobile layout)
 - `ProjectCard.svelte` (corner marks, header bar, 16:10 gallery, tags, link buttons) and the "View all projects" link; `WritingSection.svelte`.
