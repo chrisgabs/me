@@ -1,16 +1,12 @@
 <script lang="ts">
     // import { Button } from "$lib/components/ui/button";
-    import { Badge } from "$lib/components/ui/badge";
     import * as Tabs from "$lib/components/ui/tabs";
     import WorkExperience from "$lib/components/WorkExperience.svelte";
     import Experience from "$lib/components/Experience.svelte";
     import Project from "$lib/components/Project.svelte";
     import ProjectViewMore from "$lib/components/ProjectViewMore.svelte";
     import SEO from "$lib/components/SEO.svelte";
-    import { MapPin } from "lucide-svelte";
-    import SidebarNav from "$lib/components/sidebar/SidebarNav.svelte";
-    import SocialLinks from "$lib/components/sidebar/SocialLinks.svelte";
-    import TechStack from "$lib/components/sidebar/TechStack.svelte";
+    import Sidebar from "$lib/components/sidebar/Sidebar.svelte";
     import featuredProjectsData from "$lib/content/main-page/projects-showcase/data.json";
     import workExperienceData from "$lib/content/main-page/work-experience/data.json";
     import academicExperienceData from "$lib/content/main-page/academic-experience/data.json";
@@ -21,8 +17,6 @@
     const workExperience: WorkEntry[] = workExperienceData;
     const academicExperience: AcademicExperience = academicExperienceData;
     const freelanceExperience: ExperienceEntry[] = freelanceExperienceData;
-
-    let clipboardMenuOpen: boolean = false;
 </script>
 
 <SEO
@@ -35,43 +29,7 @@
 <div
     class="flex flex-col w-fit h-fit px-3 xs:px-6 md:px-10 sm:max-w-2xl sm:mx-auto md:flex-row md:max-w-full md:mx-0 lg:mx-auto lg:justify-between xl:px-20 border-gray-400"
 >
-    <header
-        class="flex h-svh w-full items-center text-slate-900 md:sticky md:top-0 md:pt-24 md:pl-auto md:w-fit border-x border-inherit p-8"
-    >
-        <div class="flex flex-col justify-between min-h-content gap-20 md:pb-28 md:gap-0 md:h-full md:min-w-80">
-            <div class="flex flex-col gap-20">
-                <div id="heading">
-                    <div class="flex mb-2 gap-2">
-                        <button
-                            on:click={() => {
-                                clipboardMenuOpen = true;
-                            }}
-                        >
-                            <Badge variant="secondary" class="flex gap-2 w-fit bg-inherit neo-badge">
-                                <div class="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-                                <span class="font-bold">Ready to Connect</span>
-                            </Badge>
-                        </button>
-                        <div title="Philippines" class="flex gap-0.5 items-center">
-                            <MapPin size={15} />
-                            <span class="font-semibold">PH</span>
-                        </div>
-                    </div>
-                    <!-- <h1 class="text-4xl font-bold tracking-tight sm:text-5xl md:text-4xl"><ruby>Christian <rp>(</rp><rt>sdfasdfklj</rt><rp>)</rp>Bayquen</ruby></h1> -->
-                    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl md:text-4xl">Christian Bayquen</h1>
-                    <h2 class="mt-2 text-lg font-medium tracking-tight sm:text-xl">Software Enginner at Angkas</h2>
-                    <p class="mt-8 max-w-xs leading-normal">
-                        I love automation, problem solving, and building meaningful applications with:
-                    </p>
-                    <TechStack />
-                </div>
-
-                <SidebarNav />
-            </div>
-
-            <SocialLinks bind:contactMenuOpen={clipboardMenuOpen} />
-        </div>
-    </header>
+    <Sidebar />
 
     <!-- Content -->
     <div
