@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ComponentType } from "svelte";
+    import type { Component } from "svelte";
     import GoIcon from "$lib/components/icons/tech/GoIcon.svelte";
     import SvelteIcon from "$lib/components/icons/tech/SvelteIcon.svelte";
     import PythonIcon from "$lib/components/icons/tech/PythonIcon.svelte";
@@ -10,7 +10,7 @@
     interface Tech {
         /** Shown as the hover tooltip. */
         title: string;
-        icon: ComponentType;
+        icon: Component;
     }
 
     const techStack: Tech[] = [
