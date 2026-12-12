@@ -1,13 +1,14 @@
 # CLAUDE.md
 
-Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content site: one main page plus a projects archive page.
+Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content site: one main page plus a projects archive page, in the "Blueprint" design (`REDESIGN_PLAN.md`, reference files in `docs/design/`).
 
 ## Stack
 - SvelteKit 2 with Svelte 5. Write runes (`$props`, `$state`, `$derived`, `$effect`, `onclick` and callback props instead of `createEventDispatcher`). The generated `src/lib/components/ui/` still uses Svelte 4 syntax (legacy mode) until it is regenerated, so pass events to those components with `on:click`.
 - **Upgrading dependencies (including Tailwind 4 and bits-ui/shadcn-svelte 1.x) is welcome** per `REFACTOR_PLAN.md`.
 - TypeScript, Vite 5
-- Tailwind CSS 3 (config in `tailwind.config.js`, dark mode via `class`, colors from CSS variables in `src/app.css`)
-- shadcn-svelte style UI components built on `bits-ui` 0.22 (in `src/lib/components/ui/`), icons from `lucide-svelte` (pinned to 0.415.0: later versions change or drop icons the site uses)
+- Tailwind CSS 3 (config in `tailwind.config.js`). Light only: there is no dark mode.
+- Fonts from `@fontsource` (imported in `src/routes/+layout.svelte`): Space Grotesk (`font-sans`) and IBM Plex Mono (`font-mono`), with the design's plain `sans-serif` / `monospace` fallbacks.
+- `bits-ui` 0.22 for the email dropdown and the gallery dialog; `ui/` keeps only the generated `button`, `carousel` (embla) and `dropdown-menu`. `lucide-svelte` (pinned to 0.415.0) is only imported by those generated files.
 - `@sveltejs/adapter-vercel`, deployed on Vercel (`@vercel/analytics`). Local builds set the runtime to `nodejs24.x` in `svelte.config.js` because the adapter rejects odd Node versions.
 - `@melt-ui/svelte` has an npm override in `package.json` (bits-ui 0.22 pins a version whose peer range stops below Svelte 5). Drop it when bits-ui is upgraded.
 
@@ -16,24 +17,36 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - `npm run build`: production build (must pass before finishing a task)
 - `npm run preview`: serve the production build
 - `npm run check`: svelte-kit sync + svelte-check (type check; must pass before finishing a task)
-- `npm run test:smoke`: Playwright smoke test (desktop)
-- `npm run test:screens:strict`: pixel-exact screenshot comparison against the local, gitignored baseline in `tests/screenshots/baseline/`. `npm run test:screens:update` rewrites the baseline; only do that for an intended visual change.
-- `npm run lint` (Prettier + ESLint), `npm run format`
+- `npm run test:unit`: vitest (`src/**/*.test.ts`: avatar generator, hex grid, content shape, filters)
+- `npm run test:smoke`: Playwright smoke tests (desktop and mobile): navigation and scroll-spy, email menu, resume, tabs, projects, gallery dialog, `/projects` filters
+- `npm run test:a11y`: axe scan (desktop and mobile); fails on serious or critical violations
+- `npm run test:screens:strict`: pixel-exact full-page screenshots at 390, 768, 1024 and 1280 against the local, gitignored baseline in `tests/screenshots/baseline/` (the pre-redesign images are in `baseline/pre-redesign/`). `npm run test:screens:update` rewrites the baseline; only do that for an intended visual change.
+- `npm run lint` (Prettier + ESLint; ESLint is at 0 problems, keep it there), `npm run format`
 
 ## Layout
-- `src/routes/+page.svelte`: main page (very large, ~43KB; prefer extracting components over adding to it)
-- `src/routes/projects/+page.svelte`: projects archive
-- `src/lib/components/`: app components. Custom ones live in folders as `+page.svelte` (unusual; keep the existing pattern unless asked to change it). `ui/` holds generated shadcn-svelte primitives.
-- `src/lib/content/`: all site copy as JSON (`main-page/*/data.json`, `projects-archive/data.json`). Change content here, not in markup.
-- `src/lib/components/SEO.svelte`, `ProjectStructuredData.svelte`: SEO and structured data
-- `static/`: static assets, including the resume PDF
+- `src/routes/+page.svelte`: main page shell (sidebar, mobile nav, the four sections)
+- `src/routes/projects/+page.svelte`: projects archive (filters, expandable rows)
+- `src/lib/components/`:
+  - `blueprint/`: primitives (`Tag`, `LinkButton`, `CornerMarks`, `SectionHeader`, `StatusBadge`)
+  - `layout/`: `Sidebar`, `SideNav`, `MobileNav`, `SidebarLinks`, `EmailMenu`, `TechStackSummary`
+  - `sections/`: `AboutSection`, `ExperienceSection` (tabs), `ProjectsSection`, `WritingSection`
+  - `about/PixelAvatar`, `experience/` (timeline entries, `work-art/` line art and its reveal layer), `projects/ProjectCard`, `archive/` (`/projects` rows and filters), `utility/gallery` (carousel + dialog)
+  - `ui/`: generated shadcn-svelte primitives (do not edit by hand)
+- `src/lib/actions/`: `eyeTracking`, `spotlight`, `autoplayWhenVisible`
+- `src/lib/navigation/`: section list and the `ScrollSpy` class (rAF scroll listener, click lock)
+- `src/lib/avatar/generate.ts`: deterministic pixel avatar (seeded from the name)
+- `src/lib/content/`: all site copy as JSON (`main-page/*/data.json`, `main-page/tech-stack.json`, `projects-archive/data.json`), plus `visibleItems` and `matchesFilters`. Types in `src/lib/types.ts`.
+- `src/lib/components/SEO.svelte`: SEO meta tags
+- `static/`: static assets, including the resume PDF (`/resume_bayquen.pdf`)
+- `docs/design/`: the design reference files (desktop and 390px mobile)
 
 ## Conventions
-- Content belongs in JSON under `src/lib/content/`, rendered by components.
-- Use Tailwind utility classes and the existing theme tokens (`bg-background`, `text-muted-foreground`, etc.), not hard-coded colors.
+- Content belongs in JSON under `src/lib/content/`, rendered by components. To hide an item without deleting it, set `"hidden": true` (work, academic, research, freelance, featured and archive projects); components render lists through `visibleItems()`.
+- Colors are design tokens: RGB triplets in `src/app.css` (`--bp-*`, `--accent`) exposed as Tailwind colors `paper`, `ink`, `copy`, `subtle`, `line`, `surface`, `tint`, `status`, `iris`, `accent`. Use those, not hard-coded colors. (SVG line art uses the design's hex values.)
+- Below 900px the layout follows the mobile mockup (`min-[900px]:` / `max-[899px]:`); keep both widths working.
+- Respect `prefers-reduced-motion` for anything that moves (`prefersReducedMotion()` in `$lib/utils`).
 - Use the `cn()` helper from `$lib/utils` to merge classes.
-- Import via the `$lib` alias.
-- Keep dark mode working for every UI change.
+- Import via the `$lib` alias; link to app routes through `resolve()` from `$app/paths`.
 
 ## Rules
 - Do not edit files in `src/lib/components/ui/` by hand unless asked; they are generated.
@@ -43,8 +56,9 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - Before saying a task is done: run `npm run check` and `npm run build`, and summarize what changed.
 
 ## Current work
-- Follow `REFACTOR_PLAN.md`, one step at a time, and stop for review after each step.
+- `REFACTOR_PLAN.md` phases 0–2 and the Svelte 5 upgrade, and `REDESIGN_PLAN.md` phases A–H, are done on `refactor/main-page` (local).
 
 ## Known quirks
-- `SEO.svelte` and `ProjectStructuredData.svelte` ship their JSON-LD as literal `JSON.stringify(...)` text (expressions in a raw `<script>` are not evaluated), so the structured data is invalid.
+- `SEO.svelte` ships its JSON-LD as literal `JSON.stringify(...)` text (expressions in a raw `<script>` are not evaluated), so the structured data is invalid.
 - `vite.config.ts` `server.fs.allow` only lists the resume PDF.
+- Many archive projects' `filterTags` are descriptive tags that are not filter options (only `constants.languages` and `constants.tags` appear as filters).
