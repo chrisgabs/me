@@ -3,7 +3,8 @@ import { FrontMatterError, validateFrontMatter } from "./frontMatter";
 import { fenceLanguage } from "./highlight";
 import { renderMarkdown } from "./markdown";
 import { convertObsidianEmbeds, postAssetUrl } from "./obsidian";
-import { adjacentPosts, loadPosts, parsePost, postTags, sortPosts, toSummary } from "./posts";
+import { adjacentPosts, loadPosts, parsePost, sortPosts, toSummary } from "./posts";
+import { postTags } from "./tags";
 import { readingMinutes } from "./readingTime";
 
 const post = (front: string, body = "Hello.") => `---\n${front}\n---\n${body}\n`;

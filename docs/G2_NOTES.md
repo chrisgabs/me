@@ -112,3 +112,14 @@ Each entry: what was unclear, what I chose, why.
     needed `/writing` and `/writing/[slug]` to exist. The home-section commit therefore also adds the
     two routes' server loads (prerender, entries, 404) with placeholder pages, filled in by the next
     two commits.
+16. **/writing below 900px.** There is no mobile board for the index; it reuses the archive page's
+    mobile values (header 24px/20px padding, 32px title, 15px intro; 20px side padding for the filter
+    row and the list).
+17. **Filter chips on hover.** In the design the chips' inline colors override its `.lnk:hover`
+    rule, so hovering a chip changes nothing visible (and on the active chip it would turn the text
+    accent on an accent fill). Inactive chips get the usual accent hover; the active chip has none.
+18. **The index with no visible posts** shows `[0]`, no filter row, and
+    `// coming soon: my two cents on all things`. The board's footnote
+    (`// entries marked "Sample" are placeholders…`) and its sample entries are not shipped (plan 2.5).
+19. **Tag chip order:** "All", then tags in order of first use, newest post first (the design's script
+    does the same over its list).
