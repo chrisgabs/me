@@ -2,6 +2,19 @@
 
 Goal: implement the approved Blueprint design in this SvelteKit site, keeping the flat, minimal, thin-line feel.
 
+> **Status: implemented** (phases A–H, on the local branch `refactor/main-page`). Where this plan and the design files disagreed, the design files won:
+> - The nav item reads "Experience" (section id `work`), and the projects header reads "Featured projects".
+> - Each iris moves up to half its own width, as in the design code.
+> - Academic, research and freelance items show a year line and a labelled link button.
+> - The scroll-spy keeps its rAF scroll listener (with the design's rule and click lock) rather than IntersectionObserver.
+>
+> Other decisions:
+> - Dark mode was removed. Tailwind 4 was skipped.
+> - Below 900px the layout follows the mobile mockup.
+> - The email stays a menu (compose or copy).
+> - "View all N projects" counts the visible archive items.
+> - `/projects` uses the layout proposed in phase G.
+
 Source of truth for the visuals: the "Portfolio redesign directions" design canvas, board **B. Blueprint** (link in chat, https://claude.ai/artifact/PjjCyqNnjABiTgEmJa7Piw). A copy of that board's source is saved at `docs/design/blueprint.dc.html` so it can be read without opening the canvas. It is a reference for markup, copy, colors and behavior, not code to paste: it uses a custom `{{hole}}` template syntax.
 
 This plan builds on `REFACTOR_PLAN.md` (structure and dependency upgrades). Read both before starting.

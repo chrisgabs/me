@@ -3,6 +3,8 @@
 Branch: `refactor/main-page` (local only, do not push).
 Goal: break up the 397-line `src/routes/+page.svelte`, clean up structure, then modernize dependencies, with no visual or behavioral regressions along the way.
 
+> **Status:** phases 0–2 and the Svelte 5 upgrade are done. The site was then redesigned per `REDESIGN_PLAN.md` (implemented), so the "no visual regressions" baseline is now the redesign baseline. The remaining Phase 3 upgrades (Tailwind 4, bits-ui 1.x, Vite 6+) still apply.
+
 ## What the code looks like today
 
 - `src/routes/+page.svelte` is 43KB but only ~400 lines. Most of the weight is **inline SVG icons** (tech icons, social icons, email/clipboard icons) pasted into the markup.
