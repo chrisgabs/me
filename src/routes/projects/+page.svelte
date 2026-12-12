@@ -36,6 +36,7 @@
 
 <svelte:head>
     <title>Christian Bayquen - Projects</title>
+    <meta name="description" content={archive.intro} />
 </svelte:head>
 
 <div class="min-h-screen font-sans leading-[normal] text-ink min-[900px]:px-[clamp(12px,3vw,40px)]">

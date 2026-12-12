@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
     import { Dialog } from "bits-ui";
+    import { autoplayWhenVisible } from "$lib/actions/autoplayWhenVisible";
     import { fade } from "svelte/transition";
     import * as Carousel from "$lib/components/ui/carousel/index.js";
     import type { CarouselAPI } from "$lib/components/ui/carousel/context.js";
@@ -49,9 +50,23 @@
             {#each images as image, index (image)}
                 <Carousel.Item class="h-full pl-0">
                     {#if isImage(image)}
-                        <img src={image} alt={alt(index)} class="h-full w-full object-cover" />
+                        <img
+                            src={image}
+                            alt={alt(index)}
+                            loading="lazy"
+                            decoding="async"
+                            class="h-full w-full object-cover"
+                        />
                     {:else}
-                        <video autoplay muted loop playsinline src={image} class="h-full w-full object-cover">
+                        <video
+                            muted
+                            loop
+                            playsinline
+                            preload="metadata"
+                            src={image}
+                            use:autoplayWhenVisible
+                            class="h-full w-full object-cover"
+                        >
                             <track kind="captions" />
                         </video>
                     {/if}
@@ -116,14 +131,21 @@
                     {#each images as image, index (image)}
                         <Carousel.Item class="pl-0">
                             {#if isImage(image)}
-                                <img src={image} alt={alt(index)} class="max-h-[80vh] w-full object-contain" />
+                                <img
+                                    src={image}
+                                    alt={alt(index)}
+                                    decoding="async"
+                                    class="max-h-[80vh] w-full object-contain"
+                                />
                             {:else}
                                 <video
-                                    autoplay
                                     muted
                                     loop
                                     playsinline
+                                    controls
+                                    preload="metadata"
                                     src={image}
+                                    use:autoplayWhenVisible
                                     class="max-h-[80vh] w-full object-contain"
                                 >
                                     <track kind="captions" />
