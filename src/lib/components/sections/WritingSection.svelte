@@ -10,13 +10,13 @@
     /** How many posts the home page shows. */
     const LATEST = 3;
 
-    let { posts }: { posts: PostSummary[] } = $props();
+    let { number, heading, posts }: { number: string; heading: string; posts: PostSummary[] } = $props();
 
     const latest = $derived(posts.slice(0, LATEST));
 </script>
 
-<section id="writing" class="px-5 pb-16 pt-12 min-[900px]:px-[clamp(20px,4vw,48px)]">
-    <SectionHeader number="04" label="Writing" class="mb-6" />
+<section id="writing" class="px-5 py-12 min-[900px]:px-[clamp(20px,4vw,48px)]">
+    <SectionHeader {number} label={heading} class="mb-6" />
     {#if latest.length === 0}
         <p class="font-mono text-[14px] font-normal leading-[normal] text-subtle">
             // coming soon: my two cents on all things

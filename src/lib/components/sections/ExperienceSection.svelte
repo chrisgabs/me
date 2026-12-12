@@ -11,6 +11,8 @@
     import type { AcademicExperience, TimelineItem, WorkItem } from "$lib/types";
     import { cn } from "$lib/utils";
 
+    let { number, heading }: { number: string; heading: string } = $props();
+
     // content.test.ts checks these files against the types ("art" is a plain string in the JSON import).
     const work = visibleItems(workData as WorkItem[]);
     const academic: AcademicExperience = academicData;
@@ -50,8 +52,8 @@
     }
 </script>
 
-<section id="work" class="border-b border-ink px-5 py-12 min-[900px]:px-[clamp(20px,4vw,48px)]">
-    <SectionHeader number="02" label="Experience" class="mb-8" />
+<section id="work" class="px-5 py-12 min-[900px]:px-[clamp(20px,4vw,48px)]">
+    <SectionHeader {number} label={heading} class="mb-8" />
 
     <div
         role="tablist"

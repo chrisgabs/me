@@ -32,12 +32,23 @@
         <Sidebar {spy} />
         <MobileNav {spy} />
 
-        <!-- Sections sit below the 44px sticky nav when scrolled to on narrow screens. -->
-        <main class="min-w-0 flex-[999_1_560px] max-[899px]:[&>section]:scroll-mt-11">
-            <AboutSection />
-            <ExperienceSection />
-            <ProjectsSection />
-            <WritingSection posts={data.posts} />
+        <!-- Order, headings and numbers come from content/main-page/sections.json. An ink rule
+             separates the sections and the last one gets the end-of-page padding, whichever it is.
+             Sections sit below the 44px sticky nav when scrolled to on narrow screens. -->
+        <main
+            class="min-w-0 flex-[999_1_560px] [&>section:last-child]:pb-16 [&>section:not(:last-child)]:border-b [&>section:not(:last-child)]:border-ink max-[899px]:[&>section]:scroll-mt-11"
+        >
+            {#each SECTIONS as { id, number, heading } (id)}
+                {#if id === "about"}
+                    <AboutSection {number} {heading} />
+                {:else if id === "work"}
+                    <ExperienceSection {number} {heading} />
+                {:else if id === "projects"}
+                    <ProjectsSection {number} {heading} />
+                {:else if id === "writing"}
+                    <WritingSection {number} {heading} posts={data.posts} />
+                {/if}
+            {/each}
         </main>
     </div>
 </div>

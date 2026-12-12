@@ -35,7 +35,7 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
   - `Lightbox.svelte` and `lightbox/` (`lightbox.svelte.ts` shared state: call `lightbox.open(images, title, index, opener)`; `lightboxNav.ts` wrapping, keys and swipes)
   - `ui/`: generated shadcn-svelte primitives (do not edit by hand)
 - `src/lib/actions/`: `eyeTracking`, `spotlight`, `autoplayWhenVisible`
-- `src/lib/navigation/`: section list and the `ScrollSpy` class (rAF scroll listener, click lock)
+- `src/lib/navigation/`: `sections.ts` (reads `content/main-page/sections.json`, validates ids, numbers the visible sections) and the `ScrollSpy` class (rAF scroll listener, click lock)
 - `src/lib/avatar/generate.ts`: deterministic pixel avatar (seeded from the name)
 - `src/lib/writing/`: the blog loader and Markdown pipeline (front matter validation, reading time, Obsidian image embeds, shiki highlighting, the Problem callout, the table of contents); posts are Markdown in `src/lib/content/writing/*.md`, rendered at prerender time only. `hidden: true` posts are left out of every build unless `VITE_SHOW_HIDDEN_POSTS=1` is set (see `docs/G2_NOTES.md`). Post images go in `static/writing/<slug>/`.
 - `src/routes/writing/`: the `/writing` index (tag filter) and `/writing/[slug]` post pages; `components/writing/` holds `PostCard`, the post header, rail, progress bar, previous and next cards, and `prose.css`
@@ -45,6 +45,7 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - `docs/design/`: the design reference files (desktop and 390px mobile)
 
 ## Conventions
+- Main-page section order, nav labels, headings and hiding live in `src/lib/content/main-page/sections.json`; numbers (01, 02…) come from position, never type them. A new section needs its id in `SECTION_IDS` and a branch in `src/routes/+page.svelte`. Sections must not carry their own bottom border or end-of-page padding: `<main>` adds both by position.
 - Content belongs in JSON under `src/lib/content/`, rendered by components. To hide an item without deleting it, set `"hidden": true` (work, academic, research, freelance, featured and archive projects); components render lists through `visibleItems()`.
 - Colors are design tokens: RGB triplets in `src/app.css` (`--bp-*`, `--accent`) exposed as Tailwind colors `paper`, `ink`, `copy`, `subtle`, `line`, `surface`, `tint`, `status`, `iris`, `accent`. Use those, not hard-coded colors. (SVG line art uses the design's hex values.)
 - Below 900px the layout follows the mobile mockup (`min-[900px]:` / `max-[899px]:`); keep both widths working.

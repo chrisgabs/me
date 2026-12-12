@@ -1,13 +1,12 @@
 <script lang="ts">
     import PixelAvatar from "$lib/components/about/PixelAvatar.svelte";
     import SectionHeader from "$lib/components/blueprint/SectionHeader.svelte";
+
+    let { number, heading }: { number: string; heading: string } = $props();
 </script>
 
-<section
-    id="about"
-    class="border-b border-ink px-5 py-10 min-[900px]:px-[clamp(20px,4vw,48px)] min-[900px]:pb-12 min-[900px]:pt-14"
->
-    <SectionHeader number="01" label="About" class="mb-6 min-[900px]:mb-7" />
+<section id="about" class="px-5 py-10 min-[900px]:px-[clamp(20px,4vw,48px)] min-[900px]:pb-12 min-[900px]:pt-14">
+    <SectionHeader {number} label={heading} class="mb-6 min-[900px]:mb-7" />
     <div class="flex flex-wrap items-start gap-7 min-[900px]:gap-8">
         <div class="min-w-0 flex-[1_1_320px]">
             <p class="text-[22px] font-medium leading-[1.3] tracking-[-0.015em] min-[900px]:text-[26px]">

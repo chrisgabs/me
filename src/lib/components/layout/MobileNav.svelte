@@ -22,7 +22,7 @@
                 active ? "-mb-px border-b-2 border-accent text-accent" : "text-subtle",
             )}
         >
-            {section.label}
+            {section.navLabel}
         </a>
     {/each}
 </nav>

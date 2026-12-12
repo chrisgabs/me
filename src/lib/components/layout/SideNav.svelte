@@ -25,7 +25,7 @@
                 active ? "text-accent" : "text-subtle",
             )}
         >
-            <span>{section.label}</span>
+            <span>{section.navLabel}</span>
             <span>{section.number}{active ? " ■" : ""}</span>
         </a>
     {/each}
