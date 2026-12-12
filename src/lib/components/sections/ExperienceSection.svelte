@@ -12,7 +12,7 @@
     const freelanceExperience: ExperienceEntry[] = freelanceExperienceData;
 </script>
 
-<section id="experience" class="content-section">
+<section id="work" class="content-section">
     <div class="mb-7 w-full">
         <h2 class="font-bold text-2xl">Experience</h2>
     </div>

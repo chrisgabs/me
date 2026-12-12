@@ -1,11 +1,17 @@
 <script lang="ts">
-    // import { Button } from "$lib/components/ui/button";
+    import { onMount } from "svelte";
     import SEO from "$lib/components/SEO.svelte";
-    import Sidebar from "$lib/components/sidebar/Sidebar.svelte";
+    import MobileNav from "$lib/components/layout/MobileNav.svelte";
+    import Sidebar from "$lib/components/layout/Sidebar.svelte";
+    import { ScrollSpy } from "$lib/navigation/scrollSpy.svelte";
+    import { SECTIONS } from "$lib/navigation/sections";
     import AboutSection from "$lib/components/sections/AboutSection.svelte";
     import ExperienceSection from "$lib/components/sections/ExperienceSection.svelte";
     import ProjectsSection from "$lib/components/sections/ProjectsSection.svelte";
     import WritingSection from "$lib/components/sections/WritingSection.svelte";
+
+    const spy = new ScrollSpy(SECTIONS.map((section) => section.id));
+    onMount(() => spy.start());
 </script>
 
 <SEO
@@ -15,22 +21,21 @@
     url="https://cbayquen.com"
 />
 
-<div
-    class="flex flex-col w-fit h-fit px-3 xs:px-6 md:px-10 sm:max-w-2xl sm:mx-auto md:flex-row md:max-w-full md:mx-0 lg:mx-auto lg:justify-between xl:px-20 border-gray-400"
->
-    <Sidebar />
-
-    <!-- Content -->
+<!-- 900px and up: centered 1280px container with ink side borders on the grid background.
+     Below 900px: full-bleed, sidebar on top, sticky section nav under it. -->
+<div class="min-h-screen font-sans leading-[normal] text-ink min-[900px]:px-[clamp(12px,3vw,40px)]">
     <div
-        id="content"
-        class="flex flex-col w-full xl:min-w-[800px] md:pt-24 md:mx-0 md:min lg:max-w-[42rem] border-inherit border-x md:border-r md:border-l-0"
+        class="mx-auto flex min-h-screen max-w-[1280px] flex-wrap bg-paper min-[900px]:border-x min-[900px]:border-ink"
     >
-        <AboutSection />
+        <Sidebar {spy} />
+        <MobileNav {spy} />
 
-        <ExperienceSection />
-
-        <ProjectsSection />
-
-        <WritingSection />
+        <!-- Sections sit below the 44px sticky nav when scrolled to on narrow screens. -->
+        <main class="min-w-0 flex-[999_1_560px] max-[899px]:[&>section]:scroll-mt-11">
+            <AboutSection />
+            <ExperienceSection />
+            <ProjectsSection />
+            <WritingSection />
+        </main>
     </div>
 </div>

@@ -33,61 +33,76 @@ for (const path of ["/", "/projects"]) {
     });
 }
 
-test.describe("home page interactions", () => {
+test.describe("home page navigation", () => {
     const sections = [
         { label: "About", id: "about" },
-        { label: "Work", id: "experience" },
+        { label: "Experience", id: "work" },
         { label: "Projects", id: "projects" },
         { label: "Writing", id: "writing" },
     ];
 
+    /** The section nav shown at this width: the sidebar nav (900px+) or the sticky mobile nav. */
+    const sectionNav = (page: Page) => page.locator('nav[aria-label="Sections"]').filter({ visible: true });
+
+    async function expectActive(page: Page, id: string) {
+        const nav = sectionNav(page);
+        await expect(nav.locator('[aria-current="true"]')).toHaveCount(1);
+        await expect(nav.locator('[aria-current="true"]')).toHaveAttribute("href", `#${id}`);
+    }
+
+    test.beforeEach(async ({ page }) => {
+        await page.goto("/");
+    });
+
+    test("About is active on load", async ({ page }) => {
+        await expectActive(page, "about");
+    });
+
     for (const { label, id } of sections) {
-        test(`nav "${label}" scrolls to #${id}`, async ({ page }) => {
-            await page.goto("/");
-            // Start from the bottom so every target requires a real scroll.
-            if (id === "about") await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-            await page.getByRole("button", { name: label, exact: true }).click();
+        test(`nav "${label}" scrolls to #${id} and highlights it at once`, async ({ page }) => {
+            await sectionNav(page).getByRole("link", { name: label }).click();
+            await expectActive(page, id);
             await expect(page.locator(`#${id}`)).toBeInViewport();
         });
     }
 
-    // Scroll-spy: the nav marker of the active section is widened (w-4), all others stay thin (w-px).
-    const markers = ["aboutMenuItem", "experienceMenuItem", "projectsMenuItem", "writingMenuItem"];
-
-    async function expectActiveMarker(page: Page, active: string) {
-        for (const id of markers) {
-            const cls = active === id ? /\bw-4\b/ : /\bw-px\b/;
-            await expect(page.locator(`#${id}`)).toHaveClass(cls);
-        }
+    for (const { id } of sections.slice(0, 3)) {
+        test(`scroll-spy highlights #${id} once its top passes a third of the viewport`, async ({ page }) => {
+            await page.evaluate((id) => {
+                const top = document.getElementById(id)!.getBoundingClientRect().top + scrollY;
+                scrollTo({ top: top - innerHeight / 3 + 2, behavior: "instant" });
+            }, id);
+            await expectActive(page, id);
+        });
     }
 
-    test("scroll-spy highlights About on load", async ({ page }) => {
-        await page.goto("/");
-        await expectActiveMarker(page, "aboutMenuItem");
+    test("Writing is active at the bottom of the page", async ({ page }) => {
+        await page.evaluate(() => scrollTo({ top: document.scrollingElement!.scrollHeight, behavior: "instant" }));
+        await expectActive(page, "writing");
     });
 
-    for (const [i, { id }] of sections.entries()) {
-        test(`scroll-spy highlights #${id} when scrolled to it`, async ({ page }) => {
-            await page.goto("/");
-            // Put the section top just above the 1/3 line, the same rule the page uses.
-            await page.evaluate((sectionId) => {
-                const top = document.getElementById(sectionId)!.getBoundingClientRect().top + window.scrollY;
-                window.scrollTo(0, top - window.innerHeight / 3 + 10);
-            }, id);
-            await expectActiveMarker(page, markers[i]);
-        });
-
-        test(`scroll-spy highlights #${id} after its nav click settles`, async ({ page }) => {
-            await page.goto("/");
-            await page.getByRole("button", { name: sections[i].label, exact: true }).click();
-            await page.waitForTimeout(1500); // let the smooth scroll finish
-            await expectActiveMarker(page, markers[i]);
-        });
-    }
-
-    test("email menu opens", async ({ page }) => {
-        await page.goto("/");
+    test("email menu opens and shows the address", async ({ page }) => {
         await page.locator("#email-trigger").click();
         await expect(page.locator("#email")).toHaveText("cbayquen.dev@gmail.com");
+        await expect(page.getByRole("menuitem", { name: "Compose email" })).toHaveAttribute(
+            "href",
+            /^mailto:cbayquen\.dev@gmail\.com/,
+        );
+    });
+
+    test("resume link points at the PDF", async ({ page }) => {
+        await expect(page.locator("header").getByRole("link", { name: "Resume" })).toHaveAttribute(
+            "href",
+            "/resume_bayquen.pdf",
+        );
+    });
+
+    test("sidebar link buttons stay in view at the bottom of the page (900px and up)", async ({ page, viewport }) => {
+        test.skip((viewport?.width ?? 0) < 900, "the sidebar is not sticky below 900px");
+        await page.evaluate(() => scrollTo({ top: document.scrollingElement!.scrollHeight, behavior: "instant" }));
+        for (const name of ["Resume", "GitHub", "LinkedIn"]) {
+            await expect(page.locator("header").getByRole("link", { name })).toBeInViewport();
+        }
+        await expect(page.locator("#email-trigger")).toBeInViewport();
     });
 });

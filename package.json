@@ -9,7 +9,7 @@
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
         "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
         "test": "playwright test",
-        "test:smoke": "playwright test tests/smoke.spec.ts --project=desktop",
+        "test:smoke": "playwright test tests/smoke.spec.ts --project=desktop --project=mobile",
         "test:screens": "playwright test tests/screenshots.spec.ts",
         "test:screens:update": "playwright test tests/screenshots.spec.ts --update-snapshots",
         "lint": "prettier --check . && eslint .",
