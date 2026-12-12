@@ -13,3 +13,6 @@ vite.config.ts.timestamp-*
 /tests/screenshots/baseline/
 /test-results/
 /playwright-report/
+
+# adapter-vercel build output
+/.vercel/
