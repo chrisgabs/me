@@ -18,7 +18,6 @@
                 "/project-images/brew/3.png",
                 "/project-images/brew/2.png"
             ],
-            "galleryExpandable": true,
             "githubLink": "",
             "liveLink": "",
             "expandedByDefault": true
@@ -30,7 +29,6 @@
             "tags": ["Wordpress"],
             "filterTags": [],
             "images": ["/project-images/sbn/1.png", "/project-images/sbn/2.png"],
-            "galleryExpandable": true,
             "githubLink": "",
             "liveLink": "https://subicbaynews.com",
             "expandedByDefault": true,
@@ -50,7 +48,6 @@
                 "/project-images/volunteer/5.webp",
                 "/project-images/volunteer/6.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/volunteer-management-system",
             "liveLink": ""
         },
@@ -61,7 +58,6 @@
             "tags": ["Golang", "TS", "Python", "SvelteKit", "AWS", "Fly.io"],
             "filterTags": ["Golang", "SvelteKit", "Python", "AWS", "JS/TS", "Sockets"],
             "images": ["/project-images/news/1.webp"],
-            "galleryExpandable": true,
             "githubLink": "",
             "liveLink": "https://news.cbayquen.com"
         },
@@ -76,7 +72,6 @@
                 "/project-images/gentoo/2.webp",
                 "/project-images/gentoo/3.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/gentoo-webapp",
             "liveLink": ""
         },
@@ -93,7 +88,6 @@
                 "/project-images/tictactoe/4.webp",
                 "/project-images/tictactoe/5.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/tictactoe2-backend",
             "liveLink": "https://game.cbayquen.com"
         },
@@ -104,7 +98,6 @@
             "tags": ["Java", "Swing", "Visualizer"],
             "filterTags": ["Java", "Swing", "Visualizer", "Algorithms"],
             "images": ["/project-images/graph/2.webm", "/project-images/graph/1.webp", "/project-images/graph/3.webp"],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/dijkstra-algorithm-visualizer",
             "liveLink": ""
         },
@@ -119,7 +112,6 @@
                 "/project-images/events/2.webp",
                 "/project-images/events/3.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/events-management-webapp-frontend",
             "liveLink": ""
         },
@@ -130,7 +122,6 @@
             "tags": ["BERT", "Text Classification", "NLP", "Research"],
             "filterTags": ["BERT", "Text Classification", "NLP", "Research"],
             "images": [],
-            "galleryExpandable": false,
             "githubLink": "",
             "liveLink": "https://drive.google.com/file/d/1BTL9-er0tnToFYi3wlqAspClYw1i9S0h/view?usp=sharing",
             "expandedByDefault": true
@@ -142,7 +133,6 @@
             "tags": ["Diffusion Model", "Transformer", "Research"],
             "filterTags": ["Diffusion Model", "Transformer", "Research"],
             "images": ["/project-images/thesis/1.png"],
-            "galleryExpandable": false,
             "githubLink": "",
             "liveLink": "https://drive.google.com/file/d/1Cdlp6OPGYly_OmYrnLY8UAdu11pTSbx4/view",
             "expandedByDefault": true
@@ -154,7 +144,6 @@
             "tags": ["BERT", "Text Classification", "NLP", "Research"],
             "filterTags": ["BERT", "Sentiment Analysis", "NLP", "Research"],
             "images": [],
-            "galleryExpandable": false,
             "githubLink": "",
             "liveLink": "https://drive.google.com/file/d/1Rd3-cQgpCzxOvZ_D3MD1n9QL85T0NnFL/view?usp=sharing",
             "expandedByDefault": true
@@ -170,7 +159,6 @@
                 "/project-images/huffman/2.webp",
                 "/project-images/huffman/3.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/huffman-tree-visualizer",
             "liveLink": ""
         },
@@ -186,7 +174,6 @@
                 "/project-images/corba/3.webp",
                 "/project-images/corba/4.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/python-java-corba-application",
             "liveLink": ""
         },
@@ -197,7 +184,6 @@
             "tags": ["SvelteKit", "TS", "Vercel"],
             "filterTags": ["SvelteKit", "TS", "Vercel"],
             "images": ["/project-images/me/1.webp"],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/me",
             "liveLink": "https://cbayquen.com"
         },
@@ -208,7 +194,6 @@
             "tags": ["Python", "Whisper", "FastAPI", "SvelteKit"],
             "filterTags": ["Python", "Whisper", "FastAPI", "SvelteKit", "AI"],
             "images": ["/project-images/gradient.webp"],
-            "galleryExpandable": true,
             "githubLink": "",
             "liveLink": ""
         },
@@ -223,7 +208,6 @@
                 "/project-images/textra/2.webp",
                 "/project-images/textra/3.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/textra-messaging-app",
             "liveLink": ""
         },
@@ -234,7 +218,6 @@
             "tags": ["Python", "Flask", "Heroku"],
             "filterTags": ["Python", "Flask", "Heroku", "Algorithms"],
             "images": ["/project-images/roots/1.webp", "/project-images/roots/2.webp", "/project-images/roots/3.webp"],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/bracketing-open-num-methods?tab=readme-ov-file",
             "liveLink": ""
         },
@@ -249,7 +232,6 @@
                 "/project-images/vac-dashboard/2.webp",
                 "/project-images/vac-dashboard/3.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/baguio-vacc-dashboard",
             "liveLink": ""
         },
@@ -264,7 +246,6 @@
                 "/project-images/calculator/2.webp",
                 "/project-images/calculator/3.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/baguio-vacc-dashboard",
             "liveLink": ""
         }
@@ -281,7 +262,6 @@
                 "/project-images/vac-dashboard/2.webp",
                 "/project-images/vac-dashboard/3.webp"
             ],
-            "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/calculator",
             "liveLink": ""
         }

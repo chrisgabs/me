@@ -54,7 +54,6 @@ export interface FeaturedProject {
     tags: string[];
     images: string[];
     /** Missing means the Project component's default (expandable). */
-    galleryExpandable?: boolean;
     githubLink: string;
     /** Empty when there is no live demo; the card then says "Source". */
     liveLink: string;
@@ -70,7 +69,6 @@ export interface ArchiveProject {
     /** Values from constants.languages and constants.tags that this project matches. */
     filterTags: string[];
     images: string[];
-    galleryExpandable: boolean;
     githubLink: string;
     liveLink: string;
     /** Open when the page loads (until "Expand/Collapse all" is used). */
