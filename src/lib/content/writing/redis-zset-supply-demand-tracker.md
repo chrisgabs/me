@@ -4,7 +4,7 @@ description: "Counting supply and demand across thousands of H3 cells with one R
 date: "2025-11-16"
 tags: ["Redis", "Go", "H3"]
 # Hidden until the post's images are in static/writing/redis-zset-supply-demand-tracker/.
-hidden: true
+hidden: false
 ---
 ## Problem
 
