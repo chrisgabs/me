@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from "svelte";
+    import { createScrollSpy } from "$lib/scrollSpy";
 
     // Nav items: the section each one scrolls to and the id of its highlight marker.
     const navItems: { section: string; label: string; markerId: string }[] = [
@@ -9,65 +10,23 @@
         { section: "writing", label: "Writing", markerId: "writingMenuItem" },
     ];
 
-    let previouslySelectedElement: HTMLElement | null = null;
-    let aboutSectionY: number | null = null;
-    let workSectionY: number | null = null;
-    let projectsSectionY: number | null = null;
-    let writingSectionY: number | null = null;
+    // A section is reached once its top passes 1/3 of the viewport; Writing (the last, short section)
+    // once its top passes 90%.
+    const oneThird = (viewportHeight: number) => viewportHeight / 3;
+    const spy = createScrollSpy([
+        { id: "about", limit: oneThird },
+        { id: "experience", limit: oneThird },
+        { id: "projects", limit: oneThird },
+        { id: "writing", limit: (h) => h - h * 0.1 },
+    ]);
+    const activeSection = spy.active;
 
-    onMount(async () => {
-        aboutSectionY = document.getElementById("about")?.getBoundingClientRect().y!;
-        workSectionY = document.getElementById("experience")?.getBoundingClientRect().y!;
-        projectsSectionY = document.getElementById("projects")?.getBoundingClientRect().y!;
-        writingSectionY = document.getElementById("writing")?.getBoundingClientRect().y!;
+    onMount(() => spy.start());
 
-        document.addEventListener("scroll", () => {
-            updateSelectedMenuItem();
-        });
-
-        window.addEventListener("resize", () => {
-            updateSelectedMenuItem();
-        });
-
-        updateSelectedMenuItem();
-    });
-
-    function updateSelectedMenuItem() {
-        aboutSectionY = document.getElementById("about")?.getBoundingClientRect().y!;
-        workSectionY = document.getElementById("experience")?.getBoundingClientRect().y!;
-        projectsSectionY = document.getElementById("projects")?.getBoundingClientRect().y!;
-        writingSectionY = document.getElementById("writing")?.getBoundingClientRect().y!;
-
-        const oneThirdsOfScreen: number = window.innerHeight / 3;
-        let currentlySelectedElement: HTMLElement | null = null;
-
-        if (aboutSectionY < oneThirdsOfScreen) {
-            currentlySelectedElement = document.getElementById("aboutMenuItem");
-        }
-        if (workSectionY < oneThirdsOfScreen) {
-            currentlySelectedElement = document.getElementById("experienceMenuItem");
-        }
-        if (projectsSectionY < oneThirdsOfScreen) {
-            currentlySelectedElement = document.getElementById("projectsMenuItem");
-        }
-        if (writingSectionY < window.innerHeight - window.innerHeight * 0.1) {
-            currentlySelectedElement = document.getElementById("writingMenuItem");
-        }
-
-        if (currentlySelectedElement !== null) {
-            highlightSelectedSection(previouslySelectedElement, currentlySelectedElement);
-            previouslySelectedElement = currentlySelectedElement;
-        }
-    }
-
-    function scrollToSection(target: MouseEvent, section: string) {
+    function scrollToSection(section: string) {
         const elementCoords: DOMRect | undefined = document.getElementById(section)?.getBoundingClientRect();
 
-        if (target.currentTarget instanceof HTMLButtonElement) {
-            const childElement = target.currentTarget.children[0] as HTMLElement;
-            highlightSelectedSection(previouslySelectedElement as HTMLElement, childElement);
-            previouslySelectedElement = childElement;
-        }
+        spy.setActive(section);
 
         if (elementCoords) {
             let offset: number = -96; // in pixels (margin top)
@@ -79,15 +38,6 @@
             });
         }
     }
-
-    function highlightSelectedSection(previouslySelected: HTMLElement | null, currentlySelected: HTMLElement) {
-        if (previouslySelected !== null) {
-            previouslySelected.classList.remove("w-4");
-            previouslySelected.classList.add("w-px");
-        }
-        currentlySelected.classList.remove("w-px");
-        currentlySelected.classList.add("w-4");
-    }
 </script>
 
 <ul class="flex flex-col gap-2 mb-14">
@@ -95,9 +45,14 @@
         <li class="group">
             <button
                 class="delay-150 w-40 flex flex-row gap-2 items-center"
-                on:click={(e) => scrollToSection(e, item.section)}
+                on:click={() => scrollToSection(item.section)}
             >
-                <div id={item.markerId} class="h-4 w-px bg-slate-800 transition-all group-hover:w-3" />
+                <div
+                    id={item.markerId}
+                    class="h-4 {$activeSection === item.section
+                        ? 'w-4'
+                        : 'w-px'} bg-slate-800 transition-all group-hover:w-3"
+                />
                 <p class="">{item.label}</p>
             </button>
         </li>
