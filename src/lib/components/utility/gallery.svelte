@@ -1,188 +1,133 @@
+<!--
+    Project image and video carousel (embla). Fills its container: give it a size, e.g. the card's 16:10
+    area. When expandable, it is a button that opens a larger carousel in a dialog (Escape or Close to
+    leave), starting on the slide shown.
+-->
 <script lang="ts">
-    import * as Carousel from "$lib/components/ui/carousel/index.js";
-    import { type CarouselAPI } from "$lib/components/ui/carousel/context.js";
     import { Dialog } from "bits-ui";
-    import { flyAndScale } from "$lib/utils";
     import { fade } from "svelte/transition";
+    import * as Carousel from "$lib/components/ui/carousel/index.js";
+    import type { CarouselAPI } from "$lib/components/ui/carousel/context.js";
+    import { cn, flyAndScale } from "$lib/utils";
 
     interface Props {
         images?: string[];
+        /** Names the project in labels and alt text. */
+        title?: string;
         galleryIsExpandable?: boolean;
         class?: string;
     }
 
-    let { images = [], galleryIsExpandable = true, class: className = "" }: Props = $props();
+    let { images = [], title = "Project", galleryIsExpandable = true, class: className = "" }: Props = $props();
 
     let api: CarouselAPI | undefined = $state();
-    let apiOptions = $derived({
-        loop: true,
-        active: images.length > 1,
-    });
+    let dialogApi: CarouselAPI | undefined = $state();
+    let dialogOpened = $state(false);
+    /** The card button that opened the dialog: focus goes back to it on close. */
+    let opener: HTMLButtonElement | undefined = $state();
+    /** Slide the dialog opens on: the one the card shows. */
+    let startIndex = $state(0);
 
-    let dialogOpened: boolean = $state(false);
+    const options = $derived({ loop: true, active: images.length > 1 });
+    const dialogOptions = $derived({ ...options, startIndex });
 
-    // Attempt to fix frozen scroll on mobile when dialog is closed by pressing #dialog-toggle.
-    // $: {
-    //     let toggle:HTMLButtonElement = document.getElementById("dialog-toggle") as HTMLButtonElement;
-    //     if (toggle !== null && dialogOpened) {
-    //         toggle.disabled = true;
-    //         setTimeout(()=> {
-    //             console.log("pressable")
-    //             toggle.disabled = false;
-    //         }, 1000);
-    //     }
-    // }
+    const isImage = (src: string) => /\.(webp|png|jpe?g|gif|avif)$/i.test(src);
+    const alt = (index: number) => `${title} screenshot ${index + 1} of ${images.length}`;
 
-    function handleClick() {
-        if (galleryIsExpandable) {
-            dialogOpened = !dialogOpened;
-        }
+    function open() {
+        startIndex = api?.selectedScrollSnap() ?? 0;
+        dialogOpened = true;
     }
+
+    const squareButton =
+        "border border-ink bg-surface px-3 py-2 font-mono text-[12px] font-medium leading-[normal] text-ink transition-[color,border-color] duration-150 ease-[ease] hover:border-accent hover:text-accent";
 </script>
 
-<button id="dialog-toggle" onclick={handleClick} class={className}>
-    <Carousel.Root
-        bind:api
-        opts={apiOptions}
-        class="group border border-gray-400 rounded-sm {galleryIsExpandable ? '' : 'cursor-default'}"
-    >
-        <Carousel.Content>
-            {#each images as image}
-                <Carousel.Item
-                    class="flex items-center justify-center aspect-w-3 aspect-h-1 overflow-hidden transition-all"
-                >
-                    {#if image.split(".")[image.split(".").length - 1] === "webp" || image.split(".")[image.split(".").length - 1] === "png"}
-                        <img src={image} alt={image} class="object-cover rounded-sm w-full h-full" />
+{#snippet slides()}
+    <Carousel.Root bind:api opts={options} class="h-full [&>div]:h-full">
+        <Carousel.Content class="ml-0 h-full">
+            {#each images as image, index (image)}
+                <Carousel.Item class="h-full pl-0">
+                    {#if isImage(image)}
+                        <img src={image} alt={alt(index)} class="h-full w-full object-cover" />
                     {:else}
-                        <video autoplay muted src={image} class="object-cover rounded-sm w-full h-full"></video>
+                        <video autoplay muted loop playsinline src={image} class="h-full w-full object-cover">
+                            <track kind="captions" />
+                        </video>
                     {/if}
                 </Carousel.Item>
             {/each}
         </Carousel.Content>
-
-        {#if galleryIsExpandable}
-            <div
-                class="absolute bottom-3 right-3 bg-white p-1 border border-gray-400 rounded-md opacity-15 group-hover:opacity-85 transition-all duration-300"
-            >
-                <svg
-                    class="lucide lucide-expand"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path
-                        d="M21 7.8V3m0 0h-4.8M21 3l-6 6"
-                    /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" />
-                </svg>
-            </div>
-        {/if}
     </Carousel.Root>
-</button>
+    {#if galleryIsExpandable}
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-2 right-2 border border-ink bg-surface px-[6px] py-[3px] font-mono text-[11px] font-medium uppercase leading-[normal] tracking-[.06em] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+            Expand ⤢
+        </span>
+    {/if}
+{/snippet}
 
-<Dialog.Root bind:open={dialogOpened}>
+{#if galleryIsExpandable}
+    <button
+        bind:this={opener}
+        type="button"
+        aria-label="Open the {title} gallery"
+        onclick={open}
+        class={cn("group relative block h-full w-full cursor-zoom-in text-left", className)}
+    >
+        {@render slides()}
+    </button>
+{:else}
+    <div class={cn("group relative block h-full w-full", className)}>
+        {@render slides()}
+    </div>
+{/if}
+
+<Dialog.Root bind:open={dialogOpened} closeFocus={() => opener ?? null}>
     <Dialog.Portal>
         <Dialog.Overlay
             transition={fade}
-            transitionConfig={{ duration: 200 }}
-            class="fixed inset-0 z-50 bg-black/10 backdrop-blur-sm"
+            transitionConfig={{ duration: 150 }}
+            class="fixed inset-0 z-50 bg-paper/80 backdrop-blur-sm"
         />
         <Dialog.Content
             transition={flyAndScale}
-            class=" fixed left-[50%] top-[50%] z-50 w-full mr-20 max-w-6xl translate-x-[-50%] translate-y-[-50%] bg-background shadow-popover outline-none bg-inherit"
+            class="fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-40px)] max-w-6xl -translate-x-1/2 -translate-y-1/2 flex-col gap-3 outline-none"
         >
-            <Carousel.Root bind:api opts={apiOptions} class="group mx-5 border rounded-sm border-gray-400">
-                <Carousel.Content class="">
-                    {#each images as image}
-                        <Carousel.Item class=" overflow-hidden transition-all">
-                            {#if image.split(".")[image.split(".").length - 1] === "webp" || image.split(".")[image.split(".").length - 1] === "png"}
-                                <img src={image} alt={image} class="object-scale-down rounded-sm w-full h-full" />
+            <Dialog.Title class="sr-only">{title} gallery</Dialog.Title>
+            <div class="flex justify-end">
+                <Dialog.Close class={squareButton}>Close ✕</Dialog.Close>
+            </div>
+            <Carousel.Root bind:api={dialogApi} opts={dialogOptions} class="border border-ink bg-tint">
+                <Carousel.Content class="ml-0">
+                    {#each images as image, index (image)}
+                        <Carousel.Item class="pl-0">
+                            {#if isImage(image)}
+                                <img src={image} alt={alt(index)} class="max-h-[80vh] w-full object-contain" />
                             {:else}
                                 <video
                                     autoplay
                                     muted
                                     loop
+                                    playsinline
                                     src={image}
-                                    class="object-scale-down rounded-sm w-full h-full"
-                                ></video>
+                                    class="max-h-[80vh] w-full object-contain"
+                                >
+                                    <track kind="captions" />
+                                </video>
                             {/if}
                         </Carousel.Item>
                     {/each}
                 </Carousel.Content>
-
-                {#if images.length !== 1}
-                    <div class="{dialogOpened ? 'flex' : 'hidden'} gap-2 absolute left-1 -bottom-12">
-                        <button
-                            class="p-1 px-2 flex items-center justify-center bg-white rounded-lg opacity-70 border border-b-2 border-gray-400 hover:opacity-100"
-                            onclick={(e) => {
-                                api?.scrollPrev();
-                                e.stopPropagation();
-                            }}
-                        >
-                            <svg
-                                class="lucide lucide-chevron-left"
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.5"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path d="m15 18-6-6 6-6" />
-                            </svg>
-                        </button>
-                        <button
-                            class="p-1 px-2 flex items-center justify-center bg-white rounded-lg opacity-70 border border-b-2 border-gray-400 hover:opacity-100"
-                            onclick={(e) => {
-                                api?.scrollNext();
-                                e.stopPropagation();
-                            }}
-                        >
-                            <svg
-                                class="lucide lucide-chevron-right"
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.5"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path d="m9 18 6-6-6-6" />
-                            </svg>
-                        </button>
-                    </div>
-                {/if}
-
-                <Dialog.Close
-                    class="absolute -top-12 right-1 flex items-center justify-center bg-white rounded-lg opacity-70 border border-b-2 border-gray-400 hover:opacity-100 px-2 py-1"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-x"
-                    >
-                        <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-                    </svg>
-                </Dialog.Close>
             </Carousel.Root>
+            {#if images.length > 1}
+                <div class="flex gap-2">
+                    <button type="button" class={squareButton} onclick={() => dialogApi?.scrollPrev()}>← Prev</button>
+                    <button type="button" class={squareButton} onclick={() => dialogApi?.scrollNext()}>Next →</button>
+                </div>
+            {/if}
         </Dialog.Content>
     </Dialog.Portal>
 </Dialog.Root>
