@@ -194,8 +194,8 @@ test.describe("/projects archive", () => {
     }
 
     test("filters show projects matching any selected option", async ({ page }) => {
-        await expect(rows(page)).toHaveCount(19);
-        await expect(page.getByText("Showing 19 of 19")).toBeVisible();
+        await expect(rows(page)).toHaveCount(18);
+        await expect(page.getByText("Showing 18 of 18")).toBeVisible();
         await openFilters(page);
         const golang = page.getByRole("button", { name: "Golang", exact: true });
         await golang.click();
@@ -203,12 +203,12 @@ test.describe("/projects archive", () => {
         await expect(rows(page)).toHaveCount(4);
         await page.getByRole("button", { name: "Java", exact: true }).click();
         await expect(rows(page)).toHaveCount(10);
-        await expect(page.getByText("Showing 10 of 19")).toBeVisible();
+        await expect(page.getByText("Showing 10 of 18")).toBeVisible();
         await golang.click();
         await expect(golang).toHaveAttribute("aria-pressed", "false");
         await expect(rows(page)).toHaveCount(6);
         await page.getByRole("button", { name: "Clear filters" }).click();
-        await expect(rows(page)).toHaveCount(19);
+        await expect(rows(page)).toHaveCount(18);
         await expect(page.getByRole("button", { name: "Clear filters" })).toBeDisabled();
     });
 

@@ -33,7 +33,8 @@
             "galleryExpandable": true,
             "githubLink": "",
             "liveLink": "https://subicbaynews.com",
-            "expandedByDefault": true
+            "expandedByDefault": true,
+            "hidden": true
         },
         {
             "title": "Volunteer management system",
@@ -282,8 +283,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/calculator",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         }
     ]
 }

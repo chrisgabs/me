@@ -7,7 +7,7 @@ import featured from "./main-page/projects-showcase/data.json";
 import archive from "./projects-archive/data.json";
 import work from "./main-page/work-experience/data.json";
 import { visibleItems } from "./visibleItems";
-import type { AcademicExperience, TimelineItem, WorkItem } from "$lib/types";
+import type { AcademicExperience, ArchiveProject, TimelineItem, WorkItem } from "$lib/types";
 
 const ART = ["hex", "plm", "pipeline"];
 
@@ -77,9 +77,15 @@ describe("project data", () => {
     });
 
     it("archive projects carry no filter state", () => {
-        for (const project of archive.data) {
+        for (const project of [...archive.data, ...archive.inProgress]) {
             expect(project, "filter state belongs to the page").not.toHaveProperty("visible");
             expect(Array.isArray(project.filterTags), project.title).toBe(true);
         }
+    });
+
+    it("the archive hides Subic Bay News and shows 18 projects", () => {
+        const subic = archive.data.find((project) => project.title === "Subic Bay News");
+        expect(subic).toHaveProperty("hidden", true);
+        expect(visibleItems<ArchiveProject>(archive.data)).toHaveLength(18);
     });
 });
