@@ -1,11 +1,12 @@
 <script lang="ts">
     import Experience from "$lib/components/Experience.svelte";
-    import type { ExperienceEntry } from "$lib/types";
+    import { visibleItems } from "$lib/content/visibleItems";
+    import type { TimelineItem } from "$lib/types";
 
     interface Props {
         /** Shown beside the list on wide screens and above it on narrow ones. */
         label: string;
-        items: ExperienceEntry[];
+        items: TimelineItem[];
     }
 
     let { label, items }: Props = $props();
@@ -16,8 +17,8 @@
         <span class="overflow-auto text-xs font-semibold sm:w-28">{label}</span>
     </div>
     <ol class="flex flex-col gap-4 sm:border-l sm:border-gray-400 sm:pl-4">
-        {#each items as item}
-            <Experience title={item["title"]} descriptions={item["descriptions"]} link={item["link"]} />
+        {#each visibleItems(items) as item}
+            <Experience title={item["title"]} descriptions={item.bullets} link={item["link"]} />
         {/each}
     </ol>
 </div>

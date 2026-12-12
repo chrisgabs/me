@@ -1,10 +1,12 @@
 [
     {
         "title": "Automated Data Extraction and Web Scraping",
-        "descriptions": [
+        "year": "2022 — 2023",
+        "bullets": [
             "Collaborated with a start-up to construct a database encompassing information on over a hundred thousand companies",
             "Streamlined the data extraction process, seamlessly integrating the acquired information with the client's existing data infrastructure."
         ],
-        "link": "https://www.upwork.com/freelancers/~0102edbe161edab32d"
+        "link": "https://www.upwork.com/freelancers/~0102edbe161edab32d",
+        "linkLabel": "View on Upwork"
     }
 ]

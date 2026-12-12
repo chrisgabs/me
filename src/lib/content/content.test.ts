@@ -1,9 +1,11 @@
 // Checks the content JSON against the shapes the page expects (JSON imports are typed loosely,
 // so these tests catch a missing field or a typo in a value such as "art").
 import { describe, expect, it } from "vitest";
+import academic from "./main-page/academic-experience/data.json";
+import freelance from "./main-page/freelance-experience/data.json";
 import work from "./main-page/work-experience/data.json";
 import { visibleItems } from "./visibleItems";
-import type { WorkItem } from "$lib/types";
+import type { AcademicExperience, TimelineItem, WorkItem } from "$lib/types";
 
 const ART = ["hex", "plm", "pipeline"];
 
@@ -37,5 +39,27 @@ describe("work-experience/data.json", () => {
                 .filter((item) => item.end === "Present")
                 .map((item) => item.company),
         ).toEqual(["Angkas"]);
+    });
+});
+
+describe("academic and freelance data", () => {
+    const groups: Record<string, TimelineItem[]> = {
+        academicAchievements: (academic as AcademicExperience).academicAchievements,
+        researchWork: (academic as AcademicExperience).researchWork,
+        freelance: freelance as TimelineItem[],
+    };
+
+    it("has a title, year, bullets, link and link label on every item", () => {
+        for (const [group, items] of Object.entries(groups)) {
+            expect(items.length, group).toBeGreaterThan(0);
+            for (const item of items) {
+                for (const key of ["title", "year", "link", "linkLabel"] as const) {
+                    expect(typeof item[key], `${group}: ${item.title}.${key}`).toBe("string");
+                }
+                expect(item.bullets.length).toBeGreaterThan(0);
+                expect(item.title, "the year is a separate field").not.toMatch(/\(\d{4}\)|achieved in/);
+                expect(item.year).toMatch(/^\d{4}( — \d{4})?$/);
+            }
+        }
     });
 });

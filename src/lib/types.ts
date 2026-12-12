@@ -29,16 +29,22 @@ export interface WorkItem {
 }
 
 /** An item in academic-experience/data.json and freelance-experience/data.json */
-export interface ExperienceEntry {
+export interface TimelineItem {
     title: string;
-    descriptions: string[];
+    /** Shown above the title, e.g. "2023" or "2022 — 2023". */
+    year: string;
+    bullets: string[];
     link: string;
+    /** Text of the link button, e.g. "Paper". */
+    linkLabel: string;
+    /** Set to true to keep the entry in the file but not show it. */
+    hidden?: boolean;
 }
 
 /** academic-experience/data.json */
 export interface AcademicExperience {
-    academicAchievements: ExperienceEntry[];
-    researchWork: ExperienceEntry[];
+    academicAchievements: TimelineItem[];
+    researchWork: TimelineItem[];
 }
 
 /** An item in projects-showcase/data.json */

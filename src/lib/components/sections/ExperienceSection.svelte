@@ -5,13 +5,13 @@
     import workExperienceData from "$lib/content/main-page/work-experience/data.json";
     import academicExperienceData from "$lib/content/main-page/academic-experience/data.json";
     import freelanceExperienceData from "$lib/content/main-page/freelance-experience/data.json";
-    import type { AcademicExperience, ExperienceEntry, WorkItem } from "$lib/types";
+    import type { AcademicExperience, TimelineItem, WorkItem } from "$lib/types";
     import { visibleItems } from "$lib/content/visibleItems";
 
     // The WorkItem annotation checks the JSON shape; "art" is widened to string by the JSON import.
     const workExperience = visibleItems(workExperienceData as WorkItem[]);
     const academicExperience: AcademicExperience = academicExperienceData;
-    const freelanceExperience: ExperienceEntry[] = freelanceExperienceData;
+    const freelanceExperience: TimelineItem[] = freelanceExperienceData;
 </script>
 
 <section id="work" class="content-section">
