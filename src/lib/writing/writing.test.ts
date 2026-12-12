@@ -217,13 +217,13 @@ describe("posts in src/lib/content/writing", () => {
         for (const [path, raw] of Object.entries(files)) expect(() => parsePost(path, raw), path).not.toThrow();
     });
 
-    it("the Redis sample post stays hidden until its images exist", () => {
+    it("the Redis sample post is public", () => {
         const sample = parsePost(
             "/src/lib/content/writing/redis-zset-supply-demand-tracker.md",
             files["/src/lib/content/writing/redis-zset-supply-demand-tracker.md"],
         );
-        expect(sample.hidden).toBe(true);
+        expect(sample.hidden).toBe(false);
         expect(sample.readingMinutes).toBe(7);
-        expect(loadPosts(files).some((p) => p.slug === sample.slug)).toBe(false);
+        expect(loadPosts(files).some((p) => p.slug === sample.slug)).toBe(true);
     });
 });

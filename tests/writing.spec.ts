@@ -1,14 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Writing pages (REDESIGN_PLAN 2.4 to 2.6). The only post so far is hidden, so:
-// - a normal build is checked for hidden posts staying out (first describe);
-// - a build with VITE_SHOW_HIDDEN_POSTS=1 (npm run test:smoke runs one) checks the cards, the index
-//   and the post page with the Redis sample post (second describe).
+// Writing pages (REDESIGN_PLAN 2.4 to 2.6), checked with the Redis sample post, which is public.
+// npm run test:smoke runs this file on a build with VITE_SHOW_HIDDEN_POSTS=1 and on the normal build;
+// with no hidden posts both builds show the same thing, so every test runs in both. (Leaving hidden
+// posts out is covered by the unit tests in src/lib/writing/writing.test.ts.)
 
-// The project has no @types/node; Playwright runs specs in Node, where process exists.
-declare const process: { env: Record<string, string | undefined> };
-
-const SHOW_HIDDEN = process.env.VITE_SHOW_HIDDEN_POSTS === "1";
 const SLUG = "redis-zset-supply-demand-tracker";
 const TITLE = "Building a Real-Time Geospatial Supply and Demand Tracker with Redis ZSET";
 
@@ -23,35 +19,7 @@ function collectErrors(page: Page) {
     return errors;
 }
 
-test.describe("writing in a normal build (hidden posts stay out)", () => {
-    test.skip(SHOW_HIDDEN, "runs against the normal build");
-
-    test("home keeps the coming-soon line and links to no post", async ({ page }) => {
-        await page.goto("/");
-        const section = page.locator("#writing");
-        await expect(section).toContainText("// coming soon: my two cents on all things");
-        await expect(section.locator('a[href^="/writing"]')).toHaveCount(0);
-    });
-
-    test("/writing lists nothing", async ({ page }) => {
-        const errors = collectErrors(page);
-        await page.goto("/writing");
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText("Writing");
-        await expect(page.locator("header")).toContainText("[0]");
-        await expect(page.locator("main")).toContainText("// coming soon: my two cents on all things");
-        await expect(page.locator("main a")).toHaveCount(0);
-        expect(errors).toEqual([]);
-    });
-
-    test("the hidden post's page does not exist", async ({ page }) => {
-        const response = await page.goto(`/writing/${SLUG}`);
-        expect(response?.status()).toBe(404);
-    });
-});
-
-test.describe("writing with hidden posts shown (VITE_SHOW_HIDDEN_POSTS=1)", () => {
-    test.skip(!SHOW_HIDDEN, "needs a build with VITE_SHOW_HIDDEN_POSTS=1");
-
+test.describe("writing with the Redis post", () => {
     test("home shows the post card and links to /writing", async ({ page }) => {
         await page.goto("/");
         const section = page.locator("#writing");

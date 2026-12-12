@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import sectionsConfig from "../src/lib/content/main-page/sections.json" with { type: "json" };
 
 // Console errors that are expected in local preview and are not site bugs.
 // Keep this list short and explain every entry.
@@ -34,12 +35,12 @@ for (const path of ["/", "/projects", "/writing"]) {
 }
 
 test.describe("home page navigation", () => {
-    const sections = [
-        { label: "About", id: "about" },
-        { label: "Experience", id: "work" },
-        { label: "Projects", id: "projects" },
-        { label: "Writing", id: "writing" },
-    ];
+    // The visible sections in page order, as content/main-page/sections.json lists them.
+    const sections = (sectionsConfig.sections as { id: string; navLabel: string; hidden?: boolean }[])
+        .filter((section) => section.hidden !== true)
+        .map(({ navLabel, id }) => ({ label: navLabel, id }));
+    const first = sections[0];
+    const last = sections[sections.length - 1];
 
     /** The section nav shown at this width: the sidebar nav (900px+) or the sticky mobile nav. */
     const sectionNav = (page: Page) => page.locator('nav[aria-label="Sections"]').filter({ visible: true });
@@ -54,8 +55,8 @@ test.describe("home page navigation", () => {
         await page.goto("/");
     });
 
-    test("About is active on load", async ({ page }) => {
-        await expectActive(page, "about");
+    test(`${first.label} (the first section) is active on load`, async ({ page }) => {
+        await expectActive(page, first.id);
     });
 
     for (const { label, id } of sections) {
@@ -66,7 +67,7 @@ test.describe("home page navigation", () => {
         });
     }
 
-    for (const { id } of sections.slice(0, 3)) {
+    for (const { id } of sections.slice(0, -1)) {
         test(`scroll-spy highlights #${id} once its top passes a third of the viewport`, async ({ page }) => {
             await page.evaluate((id) => {
                 const top = document.getElementById(id)!.getBoundingClientRect().top + scrollY;
@@ -76,9 +77,9 @@ test.describe("home page navigation", () => {
         });
     }
 
-    test("Writing is active at the bottom of the page", async ({ page }) => {
+    test(`${last.label} (the last section) is active at the bottom of the page`, async ({ page }) => {
         await page.evaluate(() => scrollTo({ top: document.scrollingElement!.scrollHeight, behavior: "instant" }));
-        await expectActive(page, "writing");
+        await expectActive(page, last.id);
     });
 
     test("email menu opens and shows the address", async ({ page }) => {
