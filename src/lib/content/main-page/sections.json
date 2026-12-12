@@ -1,0 +1,8 @@
+{
+    "sections": [
+        { "id": "about", "navLabel": "About", "heading": "About" },
+        { "id": "work", "navLabel": "Experience", "heading": "Experience" },
+        { "id": "writing", "navLabel": "Writing", "heading": "Writing" },
+        { "id": "projects", "navLabel": "Projects", "heading": "Featured projects" }
+    ]
+}

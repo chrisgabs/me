@@ -1,0 +1,4 @@
+{
+    "languages": ["Golang", "Java", "Python", "JavaScript", "SQL"],
+    "technologies": ["GCP", "PostgreSQL", "Redis", "Kafka", "Kubernetes", "AWS", "Docker", "Git"]
+}
