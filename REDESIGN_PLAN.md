@@ -13,7 +13,8 @@ Goal: implement the approved Blueprint design in this SvelteKit site, keeping th
 > - Below 900px the layout follows the mobile mockup.
 > - The email stays a menu (compose or copy).
 > - "View all N projects" counts the visible archive items.
-> - `/projects` uses the layout proposed in phase G.
+> - `/projects` follows section 2.2 and `archive(-mobile).dc.html`; the lightbox follows section 2.3 and `lightbox(-mobile).dc.html`. Unlike the archive design, a card with no images or no links leaves out the empty row (the design's empty rows add a 14px gap).
+> - The `galleryExpandable` flag was removed: every project image opens the lightbox.
 
 Source of truth for the visuals: the "Portfolio redesign directions" design canvas, board **B. Blueprint** (link in chat, https://claude.ai/artifact/PjjCyqNnjABiTgEmJa7Piw). A copy of that board's source is saved at `docs/design/blueprint.dc.html` so it can be read without opening the canvas. It is a reference for markup, copy, colors and behavior, not code to paste: it uses a custom `{{hole}}` template syntax.
 

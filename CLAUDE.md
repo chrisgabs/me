@@ -8,7 +8,7 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - TypeScript, Vite 5
 - Tailwind CSS 3 (config in `tailwind.config.js`). Light only: there is no dark mode.
 - Fonts from `@fontsource` (imported in `src/routes/+layout.svelte`): Space Grotesk (`font-sans`) and IBM Plex Mono (`font-mono`), with the design's plain `sans-serif` / `monospace` fallbacks.
-- `bits-ui` 0.22 for the email dropdown and the gallery dialog; `ui/` keeps only the generated `button`, `carousel` (embla) and `dropdown-menu`. `lucide-svelte` (pinned to 0.415.0) is only imported by those generated files.
+- `bits-ui` 0.22 for the email dropdown; `ui/` keeps only the generated `button`, `carousel` (embla) and `dropdown-menu`. `lucide-svelte` (pinned to 0.415.0) is only imported by those generated files.
 - `@sveltejs/adapter-vercel`, deployed on Vercel (`@vercel/analytics`). Local builds set the runtime to `nodejs24.x` in `svelte.config.js` because the adapter rejects odd Node versions.
 - `@melt-ui/svelte` has an npm override in `package.json` (bits-ui 0.22 pins a version whose peer range stops below Svelte 5). Drop it when bits-ui is upgraded.
 
@@ -17,20 +17,22 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - `npm run build`: production build (must pass before finishing a task)
 - `npm run preview`: serve the production build
 - `npm run check`: svelte-kit sync + svelte-check (type check; must pass before finishing a task)
-- `npm run test:unit`: vitest (`src/**/*.test.ts`: avatar generator, hex grid, content shape, filters)
-- `npm run test:smoke`: Playwright smoke tests (desktop and mobile): navigation and scroll-spy, email menu, resume, tabs, projects, gallery dialog, `/projects` filters
-- `npm run test:a11y`: axe scan (desktop and mobile); fails on serious or critical violations
+- `npm run test:unit`: vitest (`src/**/*.test.ts`: avatar generator, hex grid, content shape, filters, lightbox navigation)
+- `npm run test:smoke`: Playwright smoke tests at 390, 768, 1024 and 1280: navigation and scroll-spy, email menu, resume, tabs, projects, the lightbox (keys, wrapping, focus trap, closing), the `/projects` archive (filters, expand and collapse, links, thumbnails)
+- `npm run test:a11y`: axe scan at all four widths (home tabs, email menu, lightbox, archive filtered and expanded); fails on serious or critical violations
 - `npm run test:screens:strict`: pixel-exact full-page screenshots at 390, 768, 1024 and 1280 against the local, gitignored baseline in `tests/screenshots/baseline/` (the pre-redesign images are in `baseline/pre-redesign/`). `npm run test:screens:update` rewrites the baseline; only do that for an intended visual change.
 - `npm run lint` (Prettier + ESLint; ESLint is at 0 problems, keep it there), `npm run format`
 
 ## Layout
 - `src/routes/+page.svelte`: main page shell (sidebar, mobile nav, the four sections)
-- `src/routes/projects/+page.svelte`: projects archive (filters, expandable rows)
+- `src/routes/projects/+page.svelte`: projects archive (filter and open state, header, list)
+- `src/routes/+layout.svelte`: fonts, analytics and the one shared `Lightbox`
 - `src/lib/components/`:
   - `blueprint/`: primitives (`Tag`, `LinkButton`, `CornerMarks`, `SectionHeader`, `StatusBadge`)
   - `layout/`: `Sidebar`, `SideNav`, `MobileNav`, `SidebarLinks`, `EmailMenu`, `TechStackSummary`
   - `sections/`: `AboutSection`, `ExperienceSection` (tabs), `ProjectsSection`, `WritingSection`
-  - `about/PixelAvatar`, `experience/` (timeline entries, `work-art/` line art and its reveal layer), `projects/ProjectCard`, `archive/` (`/projects` rows and filters), `utility/gallery` (carousel + dialog)
+  - `about/PixelAvatar`, `experience/` (timeline entries, `work-art/` line art and its reveal layer), `projects/ProjectCard`, `archive/` (`FilterRail` from 900px, `ArchiveToolbar` below it, `FilterOption`, `ArchiveCard`), `utility/gallery` (the home cards' carousel)
+  - `Lightbox.svelte` and `lightbox/` (`lightbox.svelte.ts` shared state: call `lightbox.open(images, title, index, opener)`; `lightboxNav.ts` wrapping, keys and swipes)
   - `ui/`: generated shadcn-svelte primitives (do not edit by hand)
 - `src/lib/actions/`: `eyeTracking`, `spotlight`, `autoplayWhenVisible`
 - `src/lib/navigation/`: section list and the `ScrollSpy` class (rAF scroll listener, click lock)
