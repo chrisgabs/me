@@ -56,7 +56,8 @@ const config = {
                 sm: "calc(var(--radius) - 4px)",
             },
             fontFamily: {
-                sans: ["Inter", ...fontFamily.sans],
+                sans: ["'Space Grotesk'", ...fontFamily.sans],
+                mono: ["'IBM Plex Mono'", ...fontFamily.mono],
             },
         },
     },
