@@ -10,10 +10,16 @@
     import { Separator } from "$lib/components/ui/separator";
     import { onMount } from "svelte";
     import SEO from "$lib/components/SEO.svelte";
-    import featuredProjects from "$lib/content/main-page/projects-showcase/data.json";
-    import workExperience from "$lib/content/main-page/work-experience/data.json";
-    import academicExperience from "$lib/content/main-page/academic-experience/data.json";
-    import freelanceExperience from "$lib/content/main-page/freelance-experience/data.json";
+    import featuredProjectsData from "$lib/content/main-page/projects-showcase/data.json";
+    import workExperienceData from "$lib/content/main-page/work-experience/data.json";
+    import academicExperienceData from "$lib/content/main-page/academic-experience/data.json";
+    import freelanceExperienceData from "$lib/content/main-page/freelance-experience/data.json";
+    import type { AcademicExperience, ExperienceEntry, FeaturedProject, WorkEntry } from "$lib/types";
+
+    const featuredProjects: FeaturedProject[] = featuredProjectsData;
+    const workExperience: WorkEntry[] = workExperienceData;
+    const academicExperience: AcademicExperience = academicExperienceData;
+    const freelanceExperience: ExperienceEntry[] = freelanceExperienceData;
 
     let previouslySelectedElement: HTMLElement | null = null;
     let aboutSectionY: number | null = null;
