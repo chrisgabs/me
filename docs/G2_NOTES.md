@@ -1,6 +1,131 @@
 # Phase G2 notes (writing)
 
-<!-- SUMMARY (written last) -->
+## Summary
+
+Phase G2 is done on `refactor/main-page`, all local and nothing pushed. Here is what was built:
+
+- **The home Writing section.** It shows the latest three posts, "// more posts on the way" when
+  there are fewer than three, and "View all writing →".
+- **The `/writing` index.** Posts are grouped by year, with a single-select tag filter.
+- **`/writing/[slug]` post pages.**
+  - Header, reading-progress bar, and the "On this page" scroll-spy (a rail from 900px, a box below).
+  - Prose styles, shiki code blocks with Copy, tables, figures, the Problem callout, and
+    previous/next cards.
+- **A Markdown pipeline** that runs only at prerender time.
+
+The Redis ZSET post is the first post. It stays `hidden: true`, so a normal build lists no posts,
+builds no post page, and the home page keeps its coming-soon line. Set `VITE_SHOW_HIDDEN_POSTS=1` to
+see it (see "Seeing hidden posts").
+
+### Commits (after `5ffa3b1`)
+
+| Commit | |
+| --- | --- |
+| `d4faa40` | Add writing design references; plan sections 2.4 to 2.7 (your edits, committed as they were) |
+| `2f0ccbc` | Add the writing loader and Markdown pipeline (+33 unit tests) |
+| `3609817` | Add the Redis ZSET sample post (hidden) |
+| `beb25d3` | Show the latest posts in the home Writing section |
+| `22557f6` | Add the /writing index with a tag filter |
+| `f3dc61d` | Add the post page (/writing/[slug]) |
+| `da3bce6` | Add the writing routes to the smoke tests |
+| `a063493` | Fix landmarks and keyboard scrolling on the writing pages |
+
+After every commit these all passed: `npm run check` (0/0), `npm run build`, smoke, unit, ESLint 0,
+Prettier clean. Final numbers:
+- smoke: 10 tests on the hidden-posts build plus 60 on the normal build (52 before)
+- unit: 65 (32 before)
+- `npm run test:a11y`: 6 passed
+
+### Packages (all build-time only; none reach the browser bundle, which was checked)
+
+- **Pipeline:** gray-matter 4.0.3, unified 11.0.5, remark-parse 11.0.0, remark-gfm 4.0.1,
+  remark-rehype 11.1.2, rehype-slug 6.0.0, rehype-stringify 10.0.1.
+- **Highlighting:** shiki 4.6.1, using the JavaScript regex engine.
+- **Tree helpers:** unist-util-visit 5.2.0, hast-util-to-string 3.0.1.
+- **Dev:** @types/hast 3.0.5, @types/mdast 4.0.4.
+
+### Remaining differences from the design, and why
+
+1. **Post text keeps its em dashes and curly quotes.** The board rewrites some sentences and abridges
+   the later sections. I fixed only what plan 2.7 lists and did not invent content (decision 9). As a
+   result, the article is longer than on the board.
+2. **Post tags are Redis, Go, H3.** The post board also shows "Backend"; the home and index boards
+   don't (decision 8).
+3. **Missing images use the solid gray slot.** The board draws one of its two placeholders dashed
+   (decision 5).
+4. **The index board's footnote and "Sample" entries are not shipped** (plan 2.5, decision 18).
+5. **There is no mobile board for `/writing`.** Below 900px it uses the archive page's mobile values
+   (decision 16).
+6. **The home section at 768px uses the site's existing 20px padding below 900px,** where the board
+   uses 4vw. This is the earlier site-wide decision.
+7. **Between 900 and 923px the rail stays beside the article.** The board's flex values would drop the
+   article below the rail there (decision 21).
+8. **The active filter chip has no hover color.** In the design, hover is invisible on chips
+   (decision 17).
+
+Everything else measured the same as the design in the position and style probes at 1280, 1024, 768
+and 390. The probes cover:
+- the home card, index header, filter, year group and card
+- the post's top bar, header, rail and box TOC, callout, h2 and h3, lists, table, code block,
+  figure, caption and inline code
+
+### What could not be verified
+
+- **Real images.** No image files exist yet, so the `<img>` path (lazy loading, border, caption) is
+  only unit-tested. Both figures show the gray slot. The files to add are in decision 10.
+- **More than one real post.** Previous/next cards, two year groups and multi-post filtering were
+  checked with a temporary second post, since deleted. The screenshots are `post-nav-*`.
+- **Real headings in the TOC.** The h3 sub-items in "On this page" appear only when a post has more
+  than 8 h2s, which is unit-tested only. The sample has 5.
+- **Copy in Safari and Firefox.** It was tested in Chromium only, where it puts the code on the
+  clipboard and shows "Copied" for 1.5s.
+- **A Vercel deployment.** The prerender output was checked locally, but nothing was deployed. Open
+  Graph tags were not checked with an external validator.
+- **The a11y suite's coverage.** It runs on the normal build, so it cannot see a post. I ran axe by
+  hand on the hidden-posts build (decision 26).
+
+### Manual review checklist
+
+Start with `VITE_SHOW_HIDDEN_POSTS=1 npm run dev`, or `VITE_SHOW_HIDDEN_POSTS=1 npm run build && npm
+run preview`.
+
+- [ ] **Home Writing card** at 1280 and 390:
+  - date in accent, title, description, tags, "7 min read →"
+  - hover turns the border and title accent
+  - "// more posts on the way", and "View all writing →" goes to `/writing`
+- [ ] **`/writing` tag filter:**
+  - "All" is on at first
+  - each chip shows only matching posts, and the "1 / 1" count updates
+  - one chip at a time; the 2025 year group
+- [ ] **The post's "On this page" rail while scrolling** (from 900px):
+  - the highlight moves as each section passes a third of the way down the screen
+  - clicking a link jumps to it and stays highlighted
+  - the last item is highlighted at the bottom
+  - "↑ Back to top" works
+  - the rail stays stuck while the article scrolls
+- [ ] **The box version below 900px:** "[01] …" numbering and the same highlight.
+- [ ] **Copy buttons** on each code block: the label changes to "Copied", then back.
+- [ ] **Tables and code blocks:**
+  - the table's mono header and first column
+  - at 390, the table scrolls sideways (also with the keyboard after Tab)
+  - long code lines scroll inside the block
+  - syntax colors in JSON and Go
+- [ ] **Problem callout:** corner marks, accent "PROBLEM" label, larger ink text.
+- [ ] **Mobile layouts at 390 and 768:** the post header, the TOC box above the callout, the index,
+  the home card stacking.
+- [ ] **Previous/next cards:** they only appear with two or more visible posts. Add a second post to
+  see "← Previous" (older, left) and "Next →" (newer, right).
+- [ ] **Reading-progress bar:** a 3px accent line at the very top that fills as you scroll.
+- [ ] **A normal build (`npm run build`):**
+  - the home page shows "// coming soon…"
+  - `/writing` is empty
+  - `/writing/redis-zset-supply-demand-tracker` is a 404
+- [ ] **Before publishing the post:**
+  - add the two images (decision 10)
+  - set `hidden: false`, or remove the line
+  - decide on the em dashes and the "Backend" tag
+
+Screenshots are in `screenshots/g2/`, not committed (decision 28).
 
 ## Starting state
 
