@@ -1,23 +1,15 @@
 <script lang="ts">
     // import { Button } from "$lib/components/ui/button";
-    import * as Tabs from "$lib/components/ui/tabs";
-    import WorkExperience from "$lib/components/WorkExperience.svelte";
-    import Experience from "$lib/components/Experience.svelte";
     import Project from "$lib/components/Project.svelte";
     import ProjectViewMore from "$lib/components/ProjectViewMore.svelte";
     import SEO from "$lib/components/SEO.svelte";
     import Sidebar from "$lib/components/sidebar/Sidebar.svelte";
     import AboutSection from "$lib/components/sections/AboutSection.svelte";
+    import ExperienceSection from "$lib/components/sections/ExperienceSection.svelte";
     import featuredProjectsData from "$lib/content/main-page/projects-showcase/data.json";
-    import workExperienceData from "$lib/content/main-page/work-experience/data.json";
-    import academicExperienceData from "$lib/content/main-page/academic-experience/data.json";
-    import freelanceExperienceData from "$lib/content/main-page/freelance-experience/data.json";
-    import type { AcademicExperience, ExperienceEntry, FeaturedProject, WorkEntry } from "$lib/types";
+    import type { FeaturedProject } from "$lib/types";
 
     const featuredProjects: FeaturedProject[] = featuredProjectsData;
-    const workExperience: WorkEntry[] = workExperienceData;
-    const academicExperience: AcademicExperience = academicExperienceData;
-    const freelanceExperience: ExperienceEntry[] = freelanceExperienceData;
 </script>
 
 <SEO
@@ -39,105 +31,7 @@
     >
         <AboutSection />
 
-        <section id="experience" class="content-section">
-            <div class="mb-7 w-full">
-                <h2 class="font-bold text-2xl">Experience</h2>
-            </div>
-
-            <Tabs.Root value="work" class="min-w-auto">
-                <Tabs.List class="text-muted-foreground justify-start rounded-none bg-transparent p-0">
-                    <Tabs.Trigger
-                        value="work"
-                        class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
-                        >Work</Tabs.Trigger
-                    >
-                    <Tabs.Trigger
-                        value="school"
-                        class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
-                        >Academic</Tabs.Trigger
-                    >
-                    <Tabs.Trigger
-                        value="freelance"
-                        class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
-                        >Freelance</Tabs.Trigger
-                    >
-                </Tabs.List>
-                <Tabs.Content value="work">
-                    <!-- <div class="mt-3 rounded-sm border shadow-sm p-4"> -->
-                    <div class="mt-5">
-                        <ol class="flex flex-col">
-                            {#each workExperience as experience, index}
-                                <WorkExperience
-                                    datePeriod={experience["date"]}
-                                    title={experience["title"]}
-                                    company={experience["company"]}
-                                    companyWebsite={experience["companyWebsite"]}
-                                    description={experience["description"]}
-                                    tags={experience["tags"]}
-                                    lastElement={index === workExperience.length - 1}
-                                />
-                            {/each}
-                        </ol>
-                    </div>
-                </Tabs.Content>
-                <Tabs.Content value="school">
-                    <div class="flex flex-col gap-4 mt-5">
-                        <div class="border-l border-gray-400 pl-4 sm:flex sm:flex-row sm:border-none sm:pl-0">
-                            <div
-                                class="inline-flex whitespace-nowrap mb-2 sm:w-28 sm:whitespace-normal sm:text-right sm:pr-4 sm:mt-2"
-                            >
-                                <span class="overflow-auto text-xs font-semibold sm:w-28">Academic Achievements</span>
-                            </div>
-                            <ol class="flex flex-col gap-4 sm:border-l sm:border-gray-400 sm:pl-4">
-                                {#each academicExperience["academicAchievements"] as achievement}
-                                    <Experience
-                                        title={achievement["title"]}
-                                        descriptions={achievement["descriptions"]}
-                                        link={achievement["link"]}
-                                    />
-                                {/each}
-                            </ol>
-                        </div>
-                        <div class="border-l border-gray-400 pl-4 sm:flex sm:flex-row sm:border-none sm:pl-0">
-                            <div
-                                class="inline-flex whitespace-nowrap mb-2 sm:w-28 sm:whitespace-normal sm:text-right sm:pr-4 sm:mt-2"
-                            >
-                                <span class="overflow-auto text-xs font-semibold sm:w-28">Research Work</span>
-                            </div>
-                            <ol class="flex flex-col gap-4 sm:border-l sm:border-gray-400 sm:pl-4">
-                                {#each academicExperience["researchWork"] as research}
-                                    <Experience
-                                        title={research["title"]}
-                                        descriptions={research["descriptions"]}
-                                        link={research["link"]}
-                                    />
-                                {/each}
-                            </ol>
-                        </div>
-                    </div>
-                </Tabs.Content>
-                <Tabs.Content value="freelance">
-                    <div class="flex flex-col gap-4 mt-5">
-                        <div class="border-l border-gray-400 pl-4 sm:flex sm:flex-row sm:border-none sm:pl-0">
-                            <div
-                                class="inline-flex whitespace-nowrap mb-2 sm:w-28 sm:whitespace-normal sm:text-right sm:pr-4 sm:mt-2"
-                            >
-                                <span class="overflow-auto text-xs font-semibold sm:w-28">2022 - 2023</span>
-                            </div>
-                            <ol class="flex flex-col gap-4 sm:border-l sm:border-gray-400 sm:pl-4">
-                                {#each freelanceExperience as freelance}
-                                    <Experience
-                                        title={freelance["title"]}
-                                        descriptions={freelance["descriptions"]}
-                                        link={freelance["link"]}
-                                    />
-                                {/each}
-                            </ol>
-                        </div>
-                    </div>
-                </Tabs.Content>
-            </Tabs.Root>
-        </section>
+        <ExperienceSection />
 
         <section id="projects" class="content-section">
             <div class="mb-7 w-full">
