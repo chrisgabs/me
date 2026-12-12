@@ -5,6 +5,10 @@ const config = {
     jit: true,
     darkMode: ["class"],
     content: ["./src/**/*.{html,js,svelte,ts}"],
+    future: {
+        // Hover styles only where a real pointer can hover (no sticky hover on touch).
+        hoverOnlyWhenSupported: true,
+    },
     safelist: ["dark"],
     theme: {
         container: {
