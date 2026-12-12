@@ -1,0 +1,16 @@
+# Generated or vendored
+build/
+.svelte-kit/
+node_modules/
+package-lock.json
+src/lib/components/ui/
+
+# Not source code
+docs/
+static/
+tests/screenshots/
+test-results/
+playwright-report/
+
+# Hand-written planning docs
+*.md
