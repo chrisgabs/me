@@ -44,7 +44,7 @@
     },
     "type": "module",
     "dependencies": {
-        "bits-ui": "^0.13.6",
+        "bits-ui": "^0.22.0",
         "clsx": "^2.1.0",
         "embla-carousel-svelte": "^8.0.0-rc22",
         "lucide-svelte": "^0.303.0",
