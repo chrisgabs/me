@@ -6,9 +6,9 @@
     import Experience from "$lib/components/Experience.svelte";
     import Project from "$lib/components/Project.svelte";
     import ProjectViewMore from "$lib/components/ProjectViewMore.svelte";
-    import { onMount } from "svelte";
     import SEO from "$lib/components/SEO.svelte";
     import { MapPin } from "lucide-svelte";
+    import SidebarNav from "$lib/components/sidebar/SidebarNav.svelte";
     import SocialLinks from "$lib/components/sidebar/SocialLinks.svelte";
     import TechStack from "$lib/components/sidebar/TechStack.svelte";
     import featuredProjectsData from "$lib/content/main-page/projects-showcase/data.json";
@@ -22,87 +22,7 @@
     const academicExperience: AcademicExperience = academicExperienceData;
     const freelanceExperience: ExperienceEntry[] = freelanceExperienceData;
 
-    let previouslySelectedElement: HTMLElement | null = null;
-    let aboutSectionY: number | null = null;
-    let workSectionY: number | null = null;
-    let projectsSectionY: number | null = null;
-    let writingSectionY: number | null = null;
-
     let clipboardMenuOpen: boolean = false;
-
-    onMount(async () => {
-        aboutSectionY = document.getElementById("about")?.getBoundingClientRect().y!;
-        workSectionY = document.getElementById("experience")?.getBoundingClientRect().y!;
-        projectsSectionY = document.getElementById("projects")?.getBoundingClientRect().y!;
-        writingSectionY = document.getElementById("writing")?.getBoundingClientRect().y!;
-
-        document.addEventListener("scroll", () => {
-            updateSelectedMenuItem();
-        });
-
-        window.addEventListener("resize", () => {
-            updateSelectedMenuItem();
-        });
-
-        updateSelectedMenuItem();
-    });
-
-    function updateSelectedMenuItem() {
-        aboutSectionY = document.getElementById("about")?.getBoundingClientRect().y!;
-        workSectionY = document.getElementById("experience")?.getBoundingClientRect().y!;
-        projectsSectionY = document.getElementById("projects")?.getBoundingClientRect().y!;
-        writingSectionY = document.getElementById("writing")?.getBoundingClientRect().y!;
-
-        const oneThirdsOfScreen: number = window.innerHeight / 3;
-        let currentlySelectedElement: HTMLElement | null = null;
-
-        if (aboutSectionY < oneThirdsOfScreen) {
-            currentlySelectedElement = document.getElementById("aboutMenuItem");
-        }
-        if (workSectionY < oneThirdsOfScreen) {
-            currentlySelectedElement = document.getElementById("experienceMenuItem");
-        }
-        if (projectsSectionY < oneThirdsOfScreen) {
-            currentlySelectedElement = document.getElementById("projectsMenuItem");
-        }
-        if (writingSectionY < window.innerHeight - window.innerHeight * 0.1) {
-            currentlySelectedElement = document.getElementById("writingMenuItem");
-        }
-
-        if (currentlySelectedElement !== null) {
-            highlightSelectedSection(previouslySelectedElement, currentlySelectedElement);
-            previouslySelectedElement = currentlySelectedElement;
-        }
-    }
-
-    function scrollToSection(target: MouseEvent, section: string) {
-        const elementCoords: DOMRect | undefined = document.getElementById(section)?.getBoundingClientRect();
-
-        if (target.currentTarget instanceof HTMLButtonElement) {
-            const childElement = target.currentTarget.children[0] as HTMLElement;
-            highlightSelectedSection(previouslySelectedElement as HTMLElement, childElement);
-            previouslySelectedElement = childElement;
-        }
-
-        if (elementCoords) {
-            let offset: number = -96; // in pixels (margin top)
-
-            window.scrollBy({
-                top: elementCoords.y + offset,
-                left: 0,
-                behavior: "smooth",
-            });
-        }
-    }
-
-    function highlightSelectedSection(previouslySelected: HTMLElement | null, currentlySelected: HTMLElement) {
-        if (previouslySelected !== null) {
-            previouslySelected.classList.remove("w-4");
-            previouslySelected.classList.add("w-px");
-        }
-        currentlySelected.classList.remove("w-px");
-        currentlySelected.classList.add("w-4");
-    }
 </script>
 
 <SEO
@@ -146,44 +66,7 @@
                     <TechStack />
                 </div>
 
-                <ul class="flex flex-col gap-2 mb-14">
-                    <li class="group">
-                        <button
-                            class="delay-150 w-40 flex flex-row gap-2 items-center"
-                            on:click={(e) => scrollToSection(e, "about")}
-                        >
-                            <div id="aboutMenuItem" class="h-4 w-px bg-slate-800 transition-all group-hover:w-3" />
-                            <p class="">About</p>
-                        </button>
-                    </li>
-                    <li class="group">
-                        <button
-                            class="delay-150 w-40 flex flex-row gap-2 items-center"
-                            on:click={(e) => scrollToSection(e, "experience")}
-                        >
-                            <div id="experienceMenuItem" class="h-4 w-px bg-slate-800 transition-all group-hover:w-3" />
-                            <p class="">Work</p>
-                        </button>
-                    </li>
-                    <li class="group">
-                        <button
-                            class="delay-150 w-40 flex flex-row gap-2 items-center"
-                            on:click={(e) => scrollToSection(e, "projects")}
-                        >
-                            <div id="projectsMenuItem" class="h-4 w-px bg-slate-800 transition-all group-hover:w-3" />
-                            <p class="">Projects</p>
-                        </button>
-                    </li>
-                    <li class="group">
-                        <button
-                            class="delay-150 w-40 flex flex-row gap-2 items-center"
-                            on:click={(e) => scrollToSection(e, "writing")}
-                        >
-                            <div id="writingMenuItem" class="h-4 w-px bg-slate-800 transition-all group-hover:w-3" />
-                            <p class="">Writing</p>
-                        </button>
-                    </li>
-                </ul>
+                <SidebarNav />
             </div>
 
             <SocialLinks bind:contactMenuOpen={clipboardMenuOpen} />
