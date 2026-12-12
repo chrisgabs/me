@@ -7,9 +7,14 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke.spec.ts --project=desktop",
+    "test:screens": "playwright test tests/screenshots.spec.ts",
+    "test:screens:update": "playwright test tests/screenshots.spec.ts --update-snapshots"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@sveltejs/adapter-auto": "^3.0.0",
     "@sveltejs/kit": "^2.0.0",
     "@sveltejs/vite-plugin-svelte": "^3.0.0",
