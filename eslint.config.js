@@ -30,7 +30,8 @@ export default ts.config(
         },
     },
     {
-        files: ["**/*.svelte"],
+        // Components and rune modules (*.svelte.ts) are parsed by the Svelte parser with TypeScript inside.
+        files: ["**/*.svelte", "**/*.svelte.ts"],
         languageOptions: {
             parserOptions: { parser: ts.parser },
         },
