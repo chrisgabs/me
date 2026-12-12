@@ -1,35 +1,35 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 4173;
 
 export default defineConfig({
-	testDir: 'tests',
-	// Baseline screenshots live in one flat, gitignored folder: <name>-<project>.png
-	snapshotPathTemplate: 'tests/screenshots/baseline/{arg}-{projectName}{ext}',
-	fullyParallel: true,
-	reporter: [['list'], ['html', { open: 'never' }]],
-	use: {
-		baseURL: `http://localhost:${PORT}`,
-		...devices['Desktop Chrome'],
-	},
-	expect: {
-		toHaveScreenshot: {
-			animations: 'disabled',
-			caret: 'hide',
-			// Absorb tiny font antialiasing differences between runs.
-			maxDiffPixelRatio: 0.001,
-		},
-	},
-	projects: [
-		{ name: 'mobile', use: { viewport: { width: 390, height: 844 } } },
-		{ name: 'tablet', use: { viewport: { width: 768, height: 1024 } } },
-		{ name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
-	],
-	// Tests run against the production build, not the dev server.
-	webServer: {
-		command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
-		url: `http://localhost:${PORT}`,
-		reuseExistingServer: true,
-		timeout: 180_000,
-	},
+    testDir: "tests",
+    // Baseline screenshots live in one flat, gitignored folder: <name>-<project>.png
+    snapshotPathTemplate: "tests/screenshots/baseline/{arg}-{projectName}{ext}",
+    fullyParallel: true,
+    reporter: [["list"], ["html", { open: "never" }]],
+    use: {
+        baseURL: `http://localhost:${PORT}`,
+        ...devices["Desktop Chrome"],
+    },
+    expect: {
+        toHaveScreenshot: {
+            animations: "disabled",
+            caret: "hide",
+            // Absorb tiny font antialiasing differences between runs.
+            maxDiffPixelRatio: 0.001,
+        },
+    },
+    projects: [
+        { name: "mobile", use: { viewport: { width: 390, height: 844 } } },
+        { name: "tablet", use: { viewport: { width: 768, height: 1024 } } },
+        { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
+    ],
+    // Tests run against the production build, not the dev server.
+    webServer: {
+        command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+        url: `http://localhost:${PORT}`,
+        reuseExistingServer: true,
+        timeout: 180_000,
+    },
 });
