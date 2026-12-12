@@ -1,5 +1,3 @@
-import { fontFamily } from "tailwindcss/defaultTheme";
-
 /** @type {import('tailwindcss').Config} */
 const config = {
     jit: true,
@@ -70,8 +68,9 @@ const config = {
                 sm: "calc(var(--radius) - 4px)",
             },
             fontFamily: {
-                sans: ["'Space Grotesk'", ...fontFamily.sans],
-                mono: ["'IBM Plex Mono'", ...fontFamily.mono],
+                // The design's exact stacks: symbols the fonts lack (↗ → ■) fall back to the same fonts as in the design.
+                sans: ["'Space Grotesk'", "sans-serif"],
+                mono: ["'IBM Plex Mono'", "monospace"],
             },
         },
     },
