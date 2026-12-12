@@ -27,7 +27,7 @@
     </div>
     <!-- <h1 class="text-4xl font-bold tracking-tight sm:text-5xl md:text-4xl"><ruby>Christian <rp>(</rp><rt>sdfasdfklj</rt><rp>)</rp>Bayquen</ruby></h1> -->
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl md:text-4xl">Christian Bayquen</h1>
-    <h2 class="mt-2 text-lg font-medium tracking-tight sm:text-xl">Software Enginner at Angkas</h2>
+    <h2 class="mt-2 text-lg font-medium tracking-tight sm:text-xl">Software Engineer at Angkas</h2>
     <p class="mt-8 max-w-xs leading-normal">
         I love automation, problem solving, and building meaningful applications with:
     </p>

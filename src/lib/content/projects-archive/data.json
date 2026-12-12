@@ -243,7 +243,7 @@
         {
             "title": "Roots calculator",
             "shortDescription": "Approximate the roots of an equation using bracketing methods",
-            "longDescription": "Bracketing methods you can use: Bisection, False Position, Newton Rhapson, Secant, Simple Fixed Point Iteration, Non-Linear.\n Built with Flask hosted on Heroku",
+            "longDescription": "Bracketing methods you can use: Bisection, False Position, Newton Raphson, Secant, Simple Fixed Point Iteration, Non-Linear.\n Built with Flask hosted on Heroku",
             "tags": ["Python", "Flask", "Heroku"],
             "filterTags": ["Python", "Flask", "Heroku", "Algorithms"],
             "images": ["/project-images/roots/1.webp", "/project-images/roots/2.webp", "/project-images/roots/3.webp"],
@@ -255,7 +255,7 @@
         {
             "title": "Vaccination Dashboard",
             "shortDescription": "Data visualization from scratch",
-            "longDescription": "Created back when I was still studying vanila JS and CSS.",
+            "longDescription": "Created back when I was still studying vanilla JS and CSS.",
             "tags": ["JS", "HTML", "CSS"],
             "filterTags": ["JS", "HTML", "CSS"],
             "images": [
