@@ -43,6 +43,12 @@ export const blueprintTheme: ThemeRegistration = {
             settings: { foreground: ACCENT },
         },
         { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: COMMENT } },
+        // Quotes take their string's color, as in the design ("id" in accent, "supply" in brown).
+        { scope: ["punctuation.definition.string"], settings: { foreground: STRING } },
+        {
+            scope: ["punctuation.support.type.property-name"],
+            settings: { foreground: ACCENT },
+        },
         // "bold" is the only weight a theme can set; it becomes 500 below.
         { scope: ["entity.name.function", "support.function"], settings: { fontStyle: "bold" } },
     ],

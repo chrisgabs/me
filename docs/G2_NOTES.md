@@ -74,3 +74,24 @@ Each entry: what was unclear, what I chose, why.
 7. **The callout.** Only when the first h2 of the post is "Problem"; its content runs to the next h2
    or `---`. It keeps the heading's id (`#problem`) and is not in "On this page" or the h2 numbering,
    matching the design.
+8. **Sample post front matter.** The description is the design's sentence ("Counting supply and
+   demand across thousands of H3 cells with one Redis sorted set per location, in Go."), replacing
+   "My first blog post". Tags are `Redis, Go, H3`: the home card and the index board show those three;
+   only the post board adds "Backend", and the index board's chips are computed from the posts'
+   tags, so the three-tag version is the one the data model produces.
+9. **Sample post content fixes (plan 2.7), nothing else changed:**
+   - "why theo data model" → "why the data model".
+   - The draft `### Implementation Details` block (a one-line intro and two bare lists of interface
+     names) that sat right before the real `## Implementation Details` section is removed; the design
+     goes straight from "Database Layer" to "[05] Implementation Details".
+   - The code fence holding only `[ Insert H3 diagram here ]` becomes an image embed,
+     `![[h3-resolutions.png|H3 hexagonal cells at different resolutions]]`, using the design's
+     caption. Until that file exists it shows the gray slot, as the design does.
+   - `![[Pasted image 20251206143957.png]]` gets the design's caption ("The four entities in the
+     system"). The file name is kept so the Obsidian export can be dropped in as is.
+   - Left as written: em dashes, curly quotes and the remaining wording. The design board rewrites
+     some of these (and abridges the later sections), but the plan lists only the issues above.
+10. **Images to add before un-hiding:**
+    `static/writing/redis-zset-supply-demand-tracker/Pasted image 20251206143957.png` and
+    `static/writing/redis-zset-supply-demand-tracker/h3-resolutions.png`. The empty last table row
+    is dropped by the pipeline (plan 2.7), not edited out.

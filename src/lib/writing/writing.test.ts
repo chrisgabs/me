@@ -203,3 +203,26 @@ describe("rendering", () => {
         expect(toc[0].children).toEqual([{ id: "sub-0", label: "Sub 0", children: [] }]);
     });
 });
+
+describe("posts in src/lib/content/writing", () => {
+    const files = import.meta.glob<string>("/src/lib/content/writing/*.md", {
+        query: "?raw",
+        import: "default",
+        eager: true,
+    });
+
+    it("all have valid front matter and kebab-case names", () => {
+        expect(Object.keys(files).length).toBeGreaterThan(0);
+        for (const [path, raw] of Object.entries(files)) expect(() => parsePost(path, raw), path).not.toThrow();
+    });
+
+    it("the Redis sample post stays hidden until its images exist", () => {
+        const sample = parsePost(
+            "/src/lib/content/writing/redis-zset-supply-demand-tracker.md",
+            files["/src/lib/content/writing/redis-zset-supply-demand-tracker.md"],
+        );
+        expect(sample.hidden).toBe(true);
+        expect(sample.readingMinutes).toBe(7);
+        expect(loadPosts(files).some((p) => p.slug === sample.slug)).toBe(false);
+    });
+});
