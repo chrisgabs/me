@@ -16,10 +16,18 @@
         /** Names the project in labels and alt text. */
         title?: string;
         galleryIsExpandable?: boolean;
+        /** Load the first slide right away at high priority (for a gallery that is the page's largest image). */
+        priority?: boolean;
         class?: string;
     }
 
-    let { images = [], title = "Project", galleryIsExpandable = true, class: className = "" }: Props = $props();
+    let {
+        images = [],
+        title = "Project",
+        galleryIsExpandable = true,
+        priority = false,
+        class: className = "",
+    }: Props = $props();
 
     let api: CarouselAPI | undefined = $state();
     let dialogApi: CarouselAPI | undefined = $state();
@@ -53,7 +61,8 @@
                         <img
                             src={image}
                             alt={alt(index)}
-                            loading="lazy"
+                            loading={priority && index === 0 ? "eager" : "lazy"}
+                            fetchpriority={priority && index === 0 ? "high" : "auto"}
                             decoding="async"
                             class="h-full w-full object-cover"
                         />

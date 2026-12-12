@@ -112,10 +112,11 @@
                     <p class="font-mono text-[14px] text-subtle">// no projects match these filters</p>
                 {/if}
                 <ul class="flex max-w-[760px] flex-col gap-6">
-                    {#each shown as project (project.title)}
+                    {#each shown as project, index (project.title)}
                         <li>
                             <ProjectRow
                                 {project}
+                                priority={index === 0}
                                 open={openRows.has(project.title)}
                                 ontoggle={() => toggle(openRows, project.title)}
                             />

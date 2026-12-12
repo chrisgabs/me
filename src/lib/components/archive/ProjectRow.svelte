@@ -6,7 +6,18 @@
     import Gallery from "$lib/components/utility/gallery.svelte";
     import type { ArchiveProject } from "$lib/types";
 
-    let { project, open, ontoggle }: { project: ArchiveProject; open: boolean; ontoggle: () => void } = $props();
+    let {
+        project,
+        open,
+        ontoggle,
+        priority = false,
+    }: {
+        project: ArchiveProject;
+        open: boolean;
+        ontoggle: () => void;
+        /** The first row: its first screenshot is the page's largest image, so load it right away. */
+        priority?: boolean;
+    } = $props();
 
     const id = $props.id();
 </script>
@@ -48,6 +59,7 @@
                             images={project.images}
                             title={project.title}
                             galleryIsExpandable={project.galleryExpandable}
+                            {priority}
                         />
                     </div>
                 {/if}
