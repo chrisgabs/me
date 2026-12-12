@@ -96,6 +96,16 @@
         }
     });
 
+    // Keep the current thumbnail in view when the strip scrolls sideways (mobile, or many images).
+    $effect(() => {
+        const current = panel?.querySelector<HTMLElement>(`[aria-label="Show image ${index + 1}"]`);
+        const strip = current?.parentElement;
+        if (!current || !strip || strip.scrollWidth <= strip.clientWidth) return;
+        const left = current.offsetLeft - strip.offsetLeft;
+        if (left < strip.scrollLeft || left + current.offsetWidth > strip.scrollLeft + strip.clientWidth)
+            strip.scrollTo({ left: left - 12, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    });
+
     const squareButton =
         "flex-none border border-ink bg-surface font-mono font-medium leading-[normal] text-ink transition-[color,border-color] duration-150 ease-[ease] hover:border-accent hover:text-accent";
 </script>
