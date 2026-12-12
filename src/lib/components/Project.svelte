@@ -49,7 +49,7 @@
             {#if githubLink !== ""}
                 <a
                     href={githubLink}
-                    target="”_blank”"
+                    target="_blank"
                     class="link after:ml-1 font-semibold text-sm hover:underline underline-offset-4"
                 >
                     Github
@@ -58,7 +58,7 @@
             {#if liveLink !== ""}
                 <a
                     href={liveLink}
-                    target="”_blank”"
+                    target="_blank"
                     class="link after:ml-1 font-semibold text-sm hover:underline underline-offset-4"
                 >
                     Live Demo
