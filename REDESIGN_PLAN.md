@@ -99,7 +99,7 @@ The accent is one constant (CSS variable `--accent`), used for every hover and h
 ### Sections
 - **About:** accent label, large statement ("Passionate about tackling challenges, automating processes, and building fun and meaningful applications."), one body paragraph, avatar on the right (wraps below on narrow screens). Left-aligned text, not justified.
 - **Experience** (nav label "Experience", id `work`): three tabs under the section header, **Work**, **Academic**, **Freelance** (mono uppercase, active tab in accent with a 2px underline; use real `role="tablist"`, `role="tab"`, `aria-selected`, and arrow-key support). The Work tab is a vertical timeline with a 1px ink rule on the left and square nodes (current role filled accent, others outlined). Each entry: mono date and location, `Role · Company ↗` (company is an accent link), bullets (with nested bullets), tags. The Academic tab has two labeled groups, "Academic achievements" (B.S. in Computer Science, Magna cum laude, Saint Louis University) and "Research work" (three papers, each with a year, bullets and a Paper link button). The Freelance tab has the Upwork data-extraction entry and a "View on Upwork" button. All tabs use the same timeline styling; only the Work tab has line-art backgrounds.
-- **Projects:** three cards in an auto-fit grid (min 240px), 1px ink border, four small square corner marks, a header bar ("PROJECT 01" and Live or Source), 16:10 image area, title, description, tags, bordered link buttons. Then "View all 13 projects →". Keep the existing image gallery/carousel inside the 16:10 area; the design only draws a placeholder there.
+- **Projects:** three cards in an auto-fit grid (min 240px), 1px ink border, four small square corner marks, a header bar ("PROJECT 01" and Live or Source), 16:10 image area, title, description, tags, bordered link buttons. Then "View all N projects →", where N is the number of visible archive items counted from the data (the design shows 13, the real count is 18 with SubicBayNews hidden). Keep the existing image gallery inside the 16:10 area; the design only draws a placeholder there. Clicking an image opens the lightbox in section 2.3.
 - **Writing:** "// coming soon: my two cents on all things" in mono.
 
 ### 2.1 Mobile layout (below 900px; mockup board "B4. Mobile (390px)")
@@ -111,6 +111,28 @@ The accent is one constant (CSS variable `--accent`), used for every hover and h
 - Work: the same timeline and bullets; **the line-art backgrounds are hidden** (below 760px).
 - Projects: one card per row. Writing unchanged.
 - Hover effects do not apply on touch; the avatar still regenerates on tap.
+
+### 2.2 Projects archive page (`/projects`), boards "B5. Projects archive" and "B6. Projects archive, mobile (390px)"
+Source of truth: `docs/design/archive.dc.html` and `docs/design/archive-mobile.dc.html`.
+- **Page shell.** Same grid background and bordered 1280px container as the home page. No sidebar. Header: a "← Home" bordered button (accent hover), `h1` "Projects archive" (40px desktop, 32px mobile, weight 600, tracking -0.02em), a teal mono count in brackets (`[18]`, the number of visible items, from data), and the existing intro line ("Here are some of the projects I've been working on since I learned how to code.").
+- **Desktop (900px and up).** Two columns under the header.
+  - Left filter rail: 260 to 300px wide, sticky (`top: 0`, scrolls internally), 1px ink right border. Contents: "Filters" label with a "Clear" button; "Languages" and "Tags" groups (from `constants.languages` and `constants.tags`) as square 16px checkboxes (filled accent with a small white square when on, 1px ink border); a divider; "Showing X of N"; an "Expand all" / "Collapse all" bordered button.
+  - Right list: one bordered white card per project, 16px gap.
+- **Mobile (below 900px).** Single column. A sticky toolbar under the header (bordered bottom): a "Filters +" button that shows the active count, e.g. "Filters − (2)", an "Expand all" button and "shown / total". Filters open in a white panel below the toolbar with the checkboxes in two columns and a "Clear filters" button. Cards use smaller padding, a 17px title and a 2-column image grid when open; link buttons are 8px 12px.
+- **Project card.** Header button (whole row clickable, `aria-expanded`): teal mono index (`01`), title (20px, 17px mobile), tag chips, and a `+` / `−` toggle at the right. Open state adds a 1px divider and: description, image thumbnails (open the lightbox), then link buttons ("GitHub ↗", and "Live site ↗" or "Paper ↗" for research items). Card border goes accent on hover (desktop). `expandedByDefault` from the JSON decides the initial open state.
+- **Filter semantics (unchanged from today).** No filter on shows everything; otherwise a project shows when any of its `filterTags` matches any enabled filter. Empty result shows `// no projects match these filters`.
+- **Data.** Items come from `projects-archive/data.json` through `visibleItems`; filter state lives in component state and never in the JSON (see 3.1). Hidden items (SubicBayNews) are excluded.
+- **Accessibility.** Checkboxes are real inputs (visually hidden) with labels, `aria-expanded` on card headers, focus rings in the accent.
+
+### 2.3 Image lightbox, boards "B7. Image lightbox (desktop)" and "B8. Image lightbox (mobile, 390px)"
+Source of truth: `docs/design/lightbox.dc.html` and `docs/design/lightbox-mobile.dc.html`. Replaces the old image popup; keeps its behavior (click an image to enlarge it and move between the project's images).
+- **Open.** Clicking any project image (home cards and archive cards) opens the lightbox at that image. The page behind is covered by a full-viewport overlay, `rgba(15,23,42,.72)`, fading in over 180ms.
+- **Panel.** Centered, `min(920px, 100% - 80px)` wide on desktop and `100% - 24px` on mobile, max height viewport minus 64px (24px on mobile), `#FAFAF7`, 1px ink border, four corner marks, enter animation 220ms (fade and 8px slide up). Clicking inside the panel never closes it.
+- **Top bar.** White, bottom 1px ink border: teal mono counter (`02 / 04`) then the project title, truncated with an ellipsis, and a 28px bordered close button (✕).
+- **Desktop stage.** 40px bordered ← and → buttons on both sides of a 16:10 image area (image `object-fit: contain` on the gray `#EEF1F5` slot background). Below it a thumbnail strip: 96px wide, 16:10, 1px border; the current one has an accent border and a 1px accent outline, the others sit at 60% opacity. Footer hints in mono: "← → to navigate" and "Esc to close".
+- **Mobile stage.** Image fills the panel width (4:3). Under it: ← and → buttons with a "swipe or use the arrows" hint between them. Thumbnail strip is 64px per thumb and scrolls sideways. Horizontal swipe on the image goes to the next or previous image.
+- **Behavior.** Arrow keys, buttons and thumbnails change the image; navigation wraps at both ends. `Esc`, the ✕ button or a click on the dark area closes it. Lock body scroll while open and restore it on close. Move focus into the dialog on open (the close button), trap Tab inside it, and return focus to the thumbnail that opened it. `role="dialog"`, `aria-modal="true"`, `aria-label="Image viewer"`; thumbnails have `aria-label="Show image N"` and `aria-current` on the active one. `prefers-reduced-motion`: no animation.
+- **Component.** `src/lib/components/Lightbox.svelte` takes `images`, `title`, `index` (bindable) and `onclose`; one shared instance, opened from `ProjectCard` and the archive card. Preload the neighbouring images. Reuse the existing gallery images as they are.
 
 ## 3. Content changes
 
@@ -183,12 +205,14 @@ Each phase ends with `npm run check` and `npm run build` passing, one commit per
 - `ProjectCard.svelte` (corner marks, header bar, 16:10 gallery, tags, link buttons) and the "View all projects" link; `WritingSection.svelte`.
 - Done when: cards match the design at 1280, 1024, 768 and 390 widths.
 
-### Phase G: Projects archive page
-- `/projects` was not mocked up. Apply the same tokens, section header, card and tag styles to it, and propose a layout before building (a short plan or a mockup).
+### Phase G: Projects archive page and lightbox
+- `src/routes/projects/+page.svelte` restyled to section 2.2, with the filter rail (`FilterRail.svelte`), a mobile toolbar and filter panel, and `ArchiveCard.svelte`. Keep the existing filter logic; filter state is separate from the data.
+- `Lightbox.svelte` per section 2.3, wired into the home project cards and the archive cards, with unit or component tests for index wrapping and keyboard handling.
+- Done when: filtering, expand and collapse all, and per-card toggles work; the archive matches boards B5 and B6 at 1280, 768 and 390px; the lightbox matches B7 and B8, works with keyboard only, locks scroll, restores focus, and respects reduced motion.
 
 ### Phase H: QA and cleanup
 - Compare screenshots of `/` against the design at 1280, 1024, 768 and 390 widths (Playwright); review differences by eye and accept or fix.
-- Accessibility: axe scan, keyboard-only pass through nav, avatar button and links, check contrast of any color changed, verify `aria-current`, reduced motion, and that decorative SVGs are `aria-hidden`.
+- Accessibility: axe scan, keyboard-only pass through nav, avatar button, filters, lightbox and links, check contrast of any color changed, verify `aria-current`, reduced motion, and that decorative SVGs are `aria-hidden`.
 - Performance: Lighthouse before and after (fonts, SVG weight, the 2MB gradient image in `static/`).
 - Update `CLAUDE.md` (stack, tokens, component layout) and delete unused components and icons.
 
