@@ -10,6 +10,8 @@
     import ProjectsSection from "$lib/components/sections/ProjectsSection.svelte";
     import WritingSection from "$lib/components/sections/WritingSection.svelte";
 
+    let { data } = $props();
+
     const spy = new ScrollSpy(SECTIONS.map((section) => section.id));
     onMount(() => spy.start());
 </script>
@@ -35,7 +37,7 @@
             <AboutSection />
             <ExperienceSection />
             <ProjectsSection />
-            <WritingSection />
+            <WritingSection posts={data.posts} />
         </main>
     </div>
 </div>

@@ -95,3 +95,20 @@ Each entry: what was unclear, what I chose, why.
     `static/writing/redis-zset-supply-demand-tracker/Pasted image 20251206143957.png` and
     `static/writing/redis-zset-supply-demand-tracker/h3-resolutions.png`. The empty last table row
     is dropped by the pipeline (plan 2.7), not edited out.
+11. **Post card layout below 560px.** The plan says the date and read time stack above the title; the
+    design's card is a wrapping flex row (date, text column, read time), which at 390px gives date,
+    then the text, then the read time at the bottom. The design wins for visuals, so the card copies
+    its markup exactly (verified to the pixel at 390, 1024 and 1280).
+12. **Home with no visible posts** (every normal build until the sample post is un-hidden): the
+    section shows only `// coming soon: my two cents on all things`, without the "View all writing"
+    button, so the home page looks exactly as before.
+13. **The home page is now prerendered** (`src/routes/+page.server.ts`), so the Writing cards are read
+    from the Markdown at build time rather than in a server function at request time. The page has no
+    per-request data, so nothing else changes.
+14. **An empty `/writing/[slug]`.** SvelteKit fails the build when a prerenderable route renders no
+    page; while every post is hidden that is the expected state. `svelte.config.js` tolerates that one
+    route (`prerender.handleUnseenRoutes`); any other unseen route still fails the build.
+15. **Order of the work.** `resolve()` is typed against existing routes, so the Writing section's links
+    needed `/writing` and `/writing/[slug]` to exist. The home-section commit therefore also adds the
+    two routes' server loads (prerender, entries, 404) with placeholder pages, filled in by the next
+    two commits.

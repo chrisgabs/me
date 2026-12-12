@@ -15,6 +15,14 @@ const config = {
         alias: {
             $lib: "./src/lib",
         },
+        prerender: {
+            // /writing/[slug] is prerendered from the visible posts; while every post is hidden it has
+            // no pages at all, which is expected. Any other unseen route still fails the build.
+            handleUnseenRoutes: ({ routes, message }) => {
+                if (routes.every((route) => route === "/writing/[slug]")) return;
+                throw new Error(message);
+            },
+        },
     },
 };
 
