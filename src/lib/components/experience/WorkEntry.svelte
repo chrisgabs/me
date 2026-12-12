@@ -21,7 +21,9 @@
         {item.role} ·
         <!-- External company site: resolve() is only for routes in this app. -->
         <!-- eslint-disable svelte/no-navigation-without-resolve -->
-        <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-accent">{item.company} ↗</a>
+        <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-accent">
+            {item.company} <span class="relative -top-[0.5em] text-[0.55em]">↗</span>
+        </a>
         <!-- eslint-enable svelte/no-navigation-without-resolve -->
     </h3>
     <BulletList items={item.bullets} />
