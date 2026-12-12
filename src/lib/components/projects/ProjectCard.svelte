@@ -24,11 +24,7 @@
     </div>
     <!-- box-content: as in the design, the 1px border sits below the 16:10 area. -->
     <div class="box-content aspect-[16/10] w-full overflow-hidden border-b border-ink bg-tint">
-        <Gallery
-            images={project.images}
-            title={project.title}
-            galleryIsExpandable={project.galleryExpandable ?? true}
-        />
+        <Gallery images={project.images} title={project.title} />
     </div>
     <div class="flex flex-1 flex-col gap-[10px] p-4">
         <h3 {id} class="text-[21px] font-semibold leading-[1.2]">{project.title}</h3>

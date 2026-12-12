@@ -163,17 +163,56 @@ test.describe("featured projects", () => {
         await expect(page).toHaveURL(/\/projects$/);
     });
 
-    test("gallery opens in a dialog and closes with Escape", async ({ page }) => {
+    test("a card's gallery opens the lightbox; arrows wrap, Escape closes and returns focus", async ({ page }) => {
         await page.goto("/");
         const opener = page.getByRole("button", { name: "Open the Gentoo gallery" });
         await opener.click();
-        const dialog = page.getByRole("dialog", { name: "Gentoo gallery" });
-        await expect(dialog).toBeVisible();
-        // Opening moves focus into the dialog (its first button); Escape works from then on.
-        await expect(dialog.getByRole("button", { name: "Close ✕" })).toBeFocused();
+        const viewer = page.getByRole("dialog", { name: "Image viewer" });
+        await expect(viewer).toBeVisible();
+        await expect(viewer).toHaveAttribute("aria-modal", "true");
+        await expect(viewer.getByRole("button", { name: "Close" })).toBeFocused();
+        await expect(viewer).toContainText("01 / 03 · Gentoo");
+        await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
+
+        await page.keyboard.press("ArrowLeft");
+        await expect(viewer).toContainText("03 / 03");
+        await expect(viewer.getByRole("button", { name: "Show image 3" })).toHaveAttribute("aria-current", "true");
+        await page.keyboard.press("ArrowRight");
+        await expect(viewer).toContainText("01 / 03");
+        await viewer.getByRole("button", { name: "Next image" }).click();
+        await expect(viewer).toContainText("02 / 03");
+        await expect(viewer.getByRole("img")).toHaveAttribute("alt", "Gentoo screenshot 2 of 3");
+        await viewer.getByRole("button", { name: "Show image 3" }).click();
+        await expect(viewer).toContainText("03 / 03");
+
         await page.keyboard.press("Escape");
-        await expect(dialog).toHaveCount(0);
+        await expect(viewer).toHaveCount(0);
         await expect(opener).toBeFocused();
+        await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+    });
+
+    test("the lightbox keeps Tab inside and closes from ✕ or the dark area", async ({ page }) => {
+        await page.goto("/");
+        const opener = page.getByRole("button", { name: "Open the Tictactoe gallery" });
+        await opener.click();
+        const viewer = page.getByRole("dialog", { name: "Image viewer" });
+        const close = viewer.getByRole("button", { name: "Close" });
+        await expect(close).toBeFocused();
+        for (let i = 0; i < 12; i++) {
+            await page.keyboard.press("Tab");
+            expect(await viewer.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+        }
+        await page.keyboard.press("Shift+Tab");
+        expect(await viewer.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+
+        await close.click();
+        await expect(viewer).toHaveCount(0);
+        await expect(opener).toBeFocused();
+
+        await opener.click();
+        await expect(viewer).toBeVisible();
+        await page.mouse.click(4, 4);
+        await expect(viewer).toHaveCount(0);
     });
 });
 

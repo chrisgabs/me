@@ -55,12 +55,7 @@
             <div class="border-t border-ink">
                 {#if project.images.length > 0}
                     <div class="box-content aspect-[16/10] w-full overflow-hidden border-b border-ink bg-tint">
-                        <Gallery
-                            images={project.images}
-                            title={project.title}
-                            galleryIsExpandable={project.galleryExpandable}
-                            {priority}
-                        />
+                        <Gallery images={project.images} title={project.title} {priority} />
                     </div>
                 {/if}
                 <div class="flex flex-col gap-[14px] p-4">
