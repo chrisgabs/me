@@ -3,18 +3,22 @@
 Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content site: one main page plus a projects archive page.
 
 ## Stack
-- SvelteKit 2 with Svelte 4 today. **Upgrading dependencies (including Svelte 5, bits-ui, Tailwind 4) is welcome** per `REFACTOR_PLAN.md`. Until the Svelte 5 migration is done, write Svelte 4 syntax (`export let`, `$:`) so the codebase stays consistent; after it, use runes.
+- SvelteKit 2 with Svelte 5. Write runes (`$props`, `$state`, `$derived`, `$effect`, `onclick` and callback props instead of `createEventDispatcher`). The generated `src/lib/components/ui/` still uses Svelte 4 syntax (legacy mode) until it is regenerated, so pass events to those components with `on:click`.
+- **Upgrading dependencies (including Tailwind 4 and bits-ui/shadcn-svelte 1.x) is welcome** per `REFACTOR_PLAN.md`.
 - TypeScript, Vite 5
 - Tailwind CSS 3 (config in `tailwind.config.js`, dark mode via `class`, colors from CSS variables in `src/app.css`)
-- shadcn-svelte style UI components built on `bits-ui` 0.13 (in `src/lib/components/ui/`), icons from `lucide-svelte`
-- `adapter-auto`, deployed on Vercel (`@vercel/analytics`)
+- shadcn-svelte style UI components built on `bits-ui` 0.22 (in `src/lib/components/ui/`), icons from `lucide-svelte` (pinned to 0.415.0: later versions change or drop icons the site uses)
+- `@sveltejs/adapter-vercel`, deployed on Vercel (`@vercel/analytics`). Local builds set the runtime to `nodejs24.x` in `svelte.config.js` because the adapter rejects odd Node versions.
+- `@melt-ui/svelte` has an npm override in `package.json` (bits-ui 0.22 pins a version whose peer range stops below Svelte 5). Drop it when bits-ui is upgraded.
 
 ## Commands
 - `npm run dev`: dev server
 - `npm run build`: production build (must pass before finishing a task)
 - `npm run preview`: serve the production build
 - `npm run check`: svelte-kit sync + svelte-check (type check; must pass before finishing a task)
-- There are no tests or linter yet.
+- `npm run test:smoke`: Playwright smoke test (desktop)
+- `npm run test:screens:strict`: pixel-exact screenshot comparison against the local, gitignored baseline in `tests/screenshots/baseline/`. `npm run test:screens:update` rewrites the baseline; only do that for an intended visual change.
+- `npm run lint` (Prettier + ESLint), `npm run format`
 
 ## Layout
 - `src/routes/+page.svelte`: main page (very large, ~43KB; prefer extracting components over adding to it)
@@ -42,5 +46,5 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - Follow `REFACTOR_PLAN.md`, one step at a time, and stop for review after each step.
 
 ## Known quirks
-- `components.json` points at `src/app.pcss`, but the stylesheet is `src/app.css`. Fix before running the shadcn-svelte CLI.
+- `SEO.svelte` and `ProjectStructuredData.svelte` ship their JSON-LD as literal `JSON.stringify(...)` text (expressions in a raw `<script>` are not evaluated), so the structured data is invalid.
 - `vite.config.ts` `server.fs.allow` only lists the resume PDF.
