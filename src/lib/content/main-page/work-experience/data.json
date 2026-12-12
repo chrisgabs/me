@@ -1,38 +1,87 @@
 [
     {
-        "date": "May 2024 - Present",
-        "title": "Software Engineer",
         "company": "Angkas",
-        "companyWebsite": "https://www.angkas.com/",
-        "description": "Build and maintain scalable backend systems for the leading transportation platform in the Philippines to support thousands of trips created per minute. Collaborate on designing and deploying microservices and event-driven architectures, ensuring high availability and reliability for Angkas’ services.",
+        "url": "https://www.angkas.com/",
+        "role": "Software Engineer",
+        "start": "May 2024",
+        "end": "Present",
+        "location": "Makati City (Hybrid)",
+        "bullets": [
+            {
+                "text": "Architected core backend systems powering trip management, pricing, and matchmaking of thousands of trips per second by engineering:",
+                "children": [
+                    "Real-time driver location and customer demand tracking infrastructure across the Philippines.",
+                    "High-throughput fleet management and matchmaking services to optimize supply efficiency.",
+                    "A dynamic pricing engine responsive to live supply and demand metrics.",
+                    "Feature gating and experimentation platform integrations."
+                ]
+            },
+            {
+                "text": "Stabilized core production services to achieve predictable zero-downtime deployments and eliminate off-hours paging by standardizing:",
+                "children": [
+                    "Error handling protocols, proactive telemetry monitoring, and root-cause analysis (RCA) procedures for production incidents.",
+                    "Code quality standards, engineering practices, and testing infrastructure.",
+                    "Configuration management to eliminate risk of human error during configuration updates."
+                ]
+            },
+            {
+                "text": "Consistently ranked as the highest-performing individual contributor based on annual OKR results since joining the company."
+            }
+        ],
         "tags": ["Golang", "GCP"],
-        "lastElement": false
+        "art": "hex"
     },
     {
-        "date": "June 2023 - May 2024",
-        "title": "Applications Developer",
         "company": "Oracle",
-        "companyWebsite": "https://www.oracle.com/ph/",
-        "description": "Developed and maintained an enterprise product lifecycle management application, effectively addressing customer concerns. Demonstrated proficiency in collaborating within a team and communicating with our customers.",
-        "tags": ["Java", "PLSQL", "Agile PLM", "WebLogic"],
-        "lastElement": false
+        "url": "https://www.oracle.com/ph/",
+        "role": "Associate Applications Engineer",
+        "start": "Jun 2023",
+        "end": "May 2024",
+        "location": "Makati City (Hybrid)",
+        "bullets": [
+            {
+                "text": "Maintained a Java EE business-critical enterprise Product Lifecycle Management (PLM) application used by the largest businesses in the world, ensuring system stability and performance."
+            },
+            {
+                "text": "Owned end-to-end triage and resolution of production defects, conducting root-cause analysis on complex business logic and performance issues."
+            },
+            {
+                "text": "Acted as the technical point of contact for enterprise clients, directly communicating resolution progress and timelines."
+            }
+        ],
+        "tags": ["Java EE", "PLSQL", "Agile PLM", "WebLogic"],
+        "art": "plm"
     },
     {
-        "date": "Jun - Aug 2022",
-        "title": "Software Developer Intern",
         "company": "Trend Micro",
-        "companyWebsite": "https://www.trendmicro.com/",
-        "description": "Worked with the core tech infrastructure team to upgrade an internal data visualization tool, leveraging AWS for deployment. Embraced Agile methodologies to enhance efficiency and ensure the seamless transition of software into production-ready status.",
-        "tags": ["Python", "AWS", "Apache Superset"],
-        "lastElement": false
+        "url": "https://www.trendmicro.com/",
+        "role": "Cloud Engineer Intern",
+        "start": "Jun",
+        "end": "Aug 2022",
+        "location": "Pasig City (Remote)",
+        "bullets": [
+            {
+                "text": "Led a zero-downtime migration and upgrade of internal Apache Superset analytics platforms, maintaining continuous data visualization and dashboard integrity for internal engineering teams."
+            },
+            {
+                "text": "Created AWS CloudFormation templates to provision cloud infrastructure as code, and co-engineered the CI/CD pipeline migration from CircleCI to GitHub Actions, reducing build and deployment overhead."
+            }
+        ],
+        "tags": ["Python", "AWS", "CloudFormation", "GitHub Actions", "Apache Superset"],
+        "art": "pipeline"
     },
     {
-        "date": "May - July 2019",
-        "title": "Wordpress Developer",
         "company": "SubicBayNews",
-        "companyWebsite": "https://subicbaynews.com/",
-        "description": "Successfully migrated subicbaynews.com to WordPress 5.2, migrating its database and implementing essential plug-ins for enhanced functionality and user engagement.",
+        "url": "https://subicbaynews.com/",
+        "role": "Wordpress Developer",
+        "start": "May",
+        "end": "Jul 2019",
+        "bullets": [
+            {
+                "text": "Successfully migrated subicbaynews.com to WordPress 5.2, migrating its database and implementing essential plug-ins for enhanced functionality and user engagement."
+            }
+        ],
         "tags": ["Wordpress"],
-        "lastElement": true
+        "hidden": true
     }
 ]

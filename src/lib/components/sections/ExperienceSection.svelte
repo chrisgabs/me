@@ -5,9 +5,11 @@
     import workExperienceData from "$lib/content/main-page/work-experience/data.json";
     import academicExperienceData from "$lib/content/main-page/academic-experience/data.json";
     import freelanceExperienceData from "$lib/content/main-page/freelance-experience/data.json";
-    import type { AcademicExperience, ExperienceEntry, WorkEntry } from "$lib/types";
+    import type { AcademicExperience, ExperienceEntry, WorkItem } from "$lib/types";
+    import { visibleItems } from "$lib/content/visibleItems";
 
-    const workExperience: WorkEntry[] = workExperienceData;
+    // The WorkItem annotation checks the JSON shape; "art" is widened to string by the JSON import.
+    const workExperience = visibleItems(workExperienceData as WorkItem[]);
     const academicExperience: AcademicExperience = academicExperienceData;
     const freelanceExperience: ExperienceEntry[] = freelanceExperienceData;
 </script>
@@ -44,11 +46,11 @@
                 <ol class="flex flex-col">
                     {#each workExperience as experience, index}
                         <WorkExperience
-                            datePeriod={experience["date"]}
-                            title={experience["title"]}
-                            company={experience["company"]}
-                            companyWebsite={experience["companyWebsite"]}
-                            description={experience["description"]}
+                            datePeriod="{experience.start} — {experience.end}"
+                            title={experience.role}
+                            company={experience.company}
+                            companyWebsite={experience.url}
+                            description={experience.bullets.map((bullet) => bullet.text).join(" ")}
                             tags={experience["tags"]}
                             lastElement={index === workExperience.length - 1}
                         />

@@ -1,16 +1,31 @@
 // Shapes of the content JSON files in src/lib/content/main-page/.
 // Annotating the JSON imports with these types makes svelte-check flag any drift in the data.
 
+/** Line art drawn behind a work entry: H3 hex grid, PLM tree, or CI/CD pipeline. */
+export type WorkArt = "hex" | "plm" | "pipeline";
+
+/** A bullet point; `children` are nested bullets. */
+export interface Bullet {
+    text: string;
+    children?: string[];
+}
+
 /** An item in work-experience/data.json */
-export interface WorkEntry {
-    date: string;
-    title: string;
+export interface WorkItem {
     company: string;
-    companyWebsite: string;
-    description: string;
+    url: string;
+    role: string;
+    /** e.g. "May 2024", or just "Jun" when the end has the same year. */
+    start: string;
+    /** e.g. "May 2024" or "Present" (the current role). */
+    end: string;
+    location?: string;
+    bullets: Bullet[];
     tags: string[];
-    /** Unused by the page, which computes "last" from the list index. */
-    lastElement: boolean;
+    /** Entries without art render without a background. */
+    art?: WorkArt;
+    /** Set to true to keep the entry in the file but not show it. */
+    hidden?: boolean;
 }
 
 /** An item in academic-experience/data.json and freelance-experience/data.json */
