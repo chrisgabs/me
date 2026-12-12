@@ -1,57 +1,36 @@
 <script lang="ts">
-    import { Button } from "$lib/components/ui/button";
-    import ProjectSmall from "$lib/components/project-collapsible-element/+page.svelte";
-    import * as Collapsible from "$lib/components/ui/collapsible";
-    import { Separator } from "$lib/components/ui/separator";
-    import { onMount } from "svelte";
-    import projectsArchive from "$lib/content/projects-archive/data.json";
-    import FilterOption from "$lib/components/utility/checkbox.svelte";
+    import { resolve } from "$app/paths";
+    import { SvelteSet } from "svelte/reactivity";
+    import FilterGroup from "$lib/components/archive/FilterGroup.svelte";
+    import ProjectRow from "$lib/components/archive/ProjectRow.svelte";
+    import LinkButton from "$lib/components/blueprint/LinkButton.svelte";
+    import archive from "$lib/content/projects-archive/data.json";
+    import { matchesFilters } from "$lib/content/archiveFilter";
     import { visibleItems } from "$lib/content/visibleItems";
     import type { ArchiveProject } from "$lib/types";
+    import { cn } from "$lib/utils";
 
-    const projects = visibleItems<ArchiveProject>(projectsArchive.data);
+    const projects = visibleItems<ArchiveProject>(archive.data);
 
-    let expanded: boolean = $state(true);
-    let filtersPermanentlyOpen: boolean = $state(false);
-    let filterIsOpen: boolean = $state(false);
+    /** Filter options that are on (any match shows a project). */
+    const active = new SvelteSet<string>();
+    /** Titles of the open rows; rows start open unless expandedByDefault is false. */
+    const openRows = new SvelteSet<string>(projects.filter((p) => p.expandedByDefault !== false).map((p) => p.title));
+    /** The filter panel below 900px (always shown from 900px up). */
+    let filtersOpen = $state(false);
 
-    let filters: { [key: string]: boolean } = $state({});
+    const shown = $derived(projects.filter((project) => matchesFilters(project, active)));
+    const allOpen = $derived(shown.length > 0 && shown.every((project) => openRows.has(project.title)));
 
-    // Filter tags that are switched on. With none on, every project is shown; otherwise a project is
-    // shown when any of its filterTags is on.
-    let enabledTags: string[] = $derived(Object.keys(filters).filter((key) => filters[key]));
-
-    function isVisible(project: { filterTags: string[] }): boolean {
-        return enabledTags.length === 0 || enabledTags.some((tag) => project.filterTags.includes(tag));
+    function toggle(set: SvelteSet<string>, value: string) {
+        if (set.has(value)) set.delete(value);
+        else set.add(value);
     }
 
-    onMount(() => {
-        projectsArchive["constants"]["languages"].forEach((lang) => {
-            filters[lang] = false;
-        });
-        projectsArchive["constants"]["tags"].forEach((lang) => {
-            filters[lang] = false;
-        });
-
-        updateFilterState();
-        window.addEventListener("resize", () => {
-            updateFilterState();
-        });
-
-        document.getElementById("controls")?.addEventListener("click", (e) => {
-            filtersPermanentlyOpen = false;
-        });
-    });
-
-    function updateFilterState() {
-        const screenWidth: number = window.innerWidth;
-        if (screenWidth >= 768) {
-            filtersPermanentlyOpen = true;
-            filterIsOpen = true;
-        } else {
-            filtersPermanentlyOpen = false;
-            filterIsOpen = false;
-        }
+    /** Expand or collapse every row (this overrides each row's own state). */
+    function setAll(open: boolean) {
+        openRows.clear();
+        if (open) for (const project of projects) openRows.add(project.title);
     }
 </script>
 
@@ -59,122 +38,90 @@
     <title>Christian Bayquen - Projects</title>
 </svelte:head>
 
-<!-- <div class="xl:hidden sm:block md:sticky left-0 top-0 bg-slate-950 sm:bg-slate-500 md:bg-yellow-500 lg:bg-yellow-300 xl:bg-slate-50 w-full h-[5px]"></div> -->
-
-<div
-    class="flex flex-col w-full h-full px-12 sm:max-w-2xl sm:mx-auto md:min-w-fit md:mx-auto lg:mx-auto lg:justify-between xl:px-20"
->
-    <!-- <button class="sticky top-4 left-0 w-10 h-10 rounded-lg bg-slate-300">
-
-    </button> -->
-
-    <header class="flex flex-col gap-3 pt-24 mb-16">
-        <a href="/" class="flex gap-2 items-center font-semibold text-sm">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-move-left"
-            >
-                <path d="M6 8L2 12L6 16" /><path d="M2 12H22" />
-            </svg>
-            Home
-        </a>
-        <h1 class="text-4xl font-bold tracking-tight">Projects Archive</h1>
-        <!-- <h2 class="mt-2 text-lg font-medium tracking-tight sm:text-xl">Applications Engineer at Oracle</h2> -->
-        <p class="max-w-xs leading-normal">
-            Here are some of the projects I've been working on since I've learned how to code.
-        </p>
-    </header>
-
-    <div class="flex flex-col gap-6 md:flex-row md:min-w-fit">
-        <Collapsible.Root
-            bind:open={filterIsOpen}
-            bind:disabled={filtersPermanentlyOpen}
-            id="filters"
-            class="flex flex-col w-full gap-4 md:w-fit md:gap-0"
+<div class="min-h-screen font-sans leading-[normal] text-ink min-[900px]:px-[clamp(12px,3vw,40px)]">
+    <div class="mx-auto min-h-screen max-w-[1280px] bg-paper min-[900px]:border-x min-[900px]:border-ink">
+        <header
+            class="border-b border-ink px-5 pb-8 pt-7 min-[900px]:px-[clamp(20px,4vw,48px)] min-[900px]:pb-10 min-[900px]:pt-14"
         >
-            <div id="controls" class="flex justify-between md:flex-col">
-                <Collapsible.Trigger
-                    class="inline-flex items-center w-fit justify-center text-sm font-medium whitespace-nowrap ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 border-l border-t border-b-4 border-r-4 border-slate-700 md:hover:bg-inherit md:border-none md:p-0 md:text-2xl md:font-bold"
-                >
-                    Filters
-                </Collapsible.Trigger>
-                <Button
-                    variant="outline"
-                    class="rounded-none md:hidden border border-b-4 border-r-4 border-slate-700"
-                    on:click={() => (expanded = !expanded)}
-                >
-                    {#if expanded}
-                        Collapse All Projects
-                    {:else}
-                        Expand All Projects
-                    {/if}
-                </Button>
-            </div>
-
-            <Collapsible.Content class="flex flex-col gap-4 px-1 md:pt-2 md:max-w-48">
-                <div class="flex flex-col gap-2">
-                    <h3 class="font-bold text-sm">Languages</h3>
-                    <div class="flex gap-4 flex-wrap">
-                        {#each projectsArchive["constants"]["languages"] as language (language)}
-                            <FilterOption bind:checked={filters[language]} label={language} />
-                        {/each}
-                    </div>
-                </div>
-
-                <div class="flex flex-col gap-2">
-                    <h3 class="font-bold text-sm">Tags</h3>
-                    <div class="flex flex-col gap-4">
-                        {#each projectsArchive["constants"]["tags"] as tag (tag)}
-                            <FilterOption bind:checked={filters[tag]} label={tag} />
-                        {/each}
-                    </div>
-                </div>
-            </Collapsible.Content>
-
-            <Separator class="hidden md:flex my-6" />
-
-            <Button
-                variant="outline"
-                class="rounded-none hidden md:flex w-fit border-l border-t border-b-4 border-r-4 border-slate-700"
-                on:click={() => (expanded = !expanded)}
+            <LinkButton href={resolve("/")}>← cbayquen.com</LinkButton>
+            <p
+                aria-hidden="true"
+                class="mt-8 flex items-center gap-[14px] font-mono text-[12px] font-medium uppercase leading-[normal] tracking-[.08em]"
             >
-                {#if expanded}
-                    Collapse All Projects
-                {:else}
-                    Expand All Projects
-                {/if}
-            </Button>
-        </Collapsible.Root>
+                <span class="tracking-normal text-accent">[—]</span>
+                <span>Archive</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </p>
+            <h1 class="mt-5 text-[40px] font-bold leading-[1.05] tracking-[-0.03em]">{archive.title}</h1>
+            <p class="mt-3 max-w-[560px] text-[16px] leading-[1.65] text-copy">{archive.intro}</p>
+        </header>
 
-        <Separator orientation="horizontal" class="md:hidden" />
-        <Separator orientation="vertical" class="hidden md:flex h-96 w-px" />
-
-        <content class="flex grow flex-col gap-6 pb-12 w-full md:w-[32rem] lg:w-[36rem] transition-all">
-            <!-- TODO: Turn this into an accordion -->
-            {#each projects as project (project.title)}
-                {#if isVisible(project)}
-                    <ProjectSmall
-                        bind:allCollapsibleOpen={expanded}
-                        title={project["title"]}
-                        shortDescription={project["shortDescription"]}
-                        longDescription={project["longDescription"]}
-                        images={project["images"]}
-                        tags={project["tags"]}
-                        githubLink={project["githubLink"]}
-                        liveLink={project["liveLink"]}
-                        galleryIsExpandable={project["galleryExpandable"]}
-                        expandedByDefault={project["expandedByDefault"]}
+        <div class="flex flex-col min-[900px]:flex-row">
+            <aside
+                aria-label="Filters"
+                class="border-b border-ink px-5 py-6 min-[900px]:sticky min-[900px]:top-0 min-[900px]:max-h-screen min-[900px]:w-[280px] min-[900px]:flex-none min-[900px]:self-start min-[900px]:overflow-y-auto min-[900px]:border-b-0 min-[900px]:px-7 min-[900px]:py-10"
+            >
+                <button
+                    type="button"
+                    aria-expanded={filtersOpen}
+                    aria-controls="filter-panel"
+                    onclick={() => (filtersOpen = !filtersOpen)}
+                    class="mb-4 border border-ink bg-surface px-3 py-2 font-mono text-[12px] font-medium leading-[normal] hover:border-accent hover:text-accent min-[900px]:hidden"
+                >
+                    Filters ({active.size}) {filtersOpen ? "▴" : "▾"}
+                </button>
+                <div
+                    id="filter-panel"
+                    class={cn("mb-6 flex flex-col gap-5 min-[900px]:mb-8", !filtersOpen && "max-[899px]:hidden")}
+                >
+                    <FilterGroup
+                        label="Languages"
+                        options={archive.constants.languages}
+                        {active}
+                        ontoggle={(option) => toggle(active, option)}
                     />
+                    <FilterGroup
+                        label="Tags"
+                        options={archive.constants.tags}
+                        {active}
+                        ontoggle={(option) => toggle(active, option)}
+                    />
+                    <div>
+                        <LinkButton
+                            disabled={active.size === 0}
+                            onclick={() => active.clear()}
+                            class="disabled:cursor-default disabled:border-line disabled:text-subtle"
+                        >
+                            Clear filters
+                        </LinkButton>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-3 min-[900px]:flex-col min-[900px]:items-start">
+                    <LinkButton onclick={() => setAll(!allOpen)}>{allOpen ? "Collapse all" : "Expand all"}</LinkButton>
+                    <p class="font-mono text-[12px] text-subtle" aria-live="polite">
+                        Showing {shown.length} of {projects.length}
+                    </p>
+                </div>
+            </aside>
+
+            <main
+                class="min-w-0 flex-1 px-5 pb-16 pt-8 min-[900px]:border-l min-[900px]:border-ink min-[900px]:px-[clamp(20px,4vw,48px)] min-[900px]:pt-10"
+            >
+                {#if shown.length === 0}
+                    <p class="font-mono text-[14px] text-subtle">// no projects match these filters</p>
                 {/if}
-            {/each}
-        </content>
+                <ul class="flex max-w-[760px] flex-col gap-6">
+                    {#each shown as project (project.title)}
+                        <li>
+                            <ProjectRow
+                                {project}
+                                open={openRows.has(project.title)}
+                                ontoggle={() => toggle(openRows, project.title)}
+                            />
+                        </li>
+                    {/each}
+                </ul>
+            </main>
+        </div>
     </div>
 </div>
