@@ -173,3 +173,68 @@ test.describe("featured projects", () => {
         await expect(opener).toBeFocused();
     });
 });
+
+test.describe("/projects archive", () => {
+    test.beforeEach(async ({ page }) => {
+        await page.goto("/projects");
+        await page.waitForLoadState("networkidle");
+    });
+
+    const rows = (page: import("@playwright/test").Page) => page.locator("main > ul > li");
+
+    async function openFilters(page: import("@playwright/test").Page) {
+        const toggle = page.getByRole("button", { name: /^Filters \(\d+\)/ });
+        if (await toggle.isVisible()) {
+            await toggle.click();
+            await expect(toggle).toHaveAttribute("aria-expanded", "true");
+        }
+    }
+
+    test("filters show projects matching any selected option", async ({ page }) => {
+        await expect(rows(page)).toHaveCount(19);
+        await expect(page.getByText("Showing 19 of 19")).toBeVisible();
+        await openFilters(page);
+        const golang = page.getByRole("button", { name: "Golang", exact: true });
+        await golang.click();
+        await expect(golang).toHaveAttribute("aria-pressed", "true");
+        await expect(rows(page)).toHaveCount(4);
+        await page.getByRole("button", { name: "Java", exact: true }).click();
+        await expect(rows(page)).toHaveCount(10);
+        await expect(page.getByText("Showing 10 of 19")).toBeVisible();
+        await golang.click();
+        await expect(golang).toHaveAttribute("aria-pressed", "false");
+        await expect(rows(page)).toHaveCount(6);
+        await page.getByRole("button", { name: "Clear filters" }).click();
+        await expect(rows(page)).toHaveCount(19);
+        await expect(page.getByRole("button", { name: "Clear filters" })).toBeDisabled();
+    });
+
+    test("rows expand and collapse, one at a time and all at once", async ({ page }) => {
+        const first = rows(page)
+            .first()
+            .getByRole("button", { name: "Point of Sale System for Brew Coffee", exact: true });
+        await expect(first).toHaveAttribute("aria-expanded", "true");
+        await first.click();
+        await expect(first).toHaveAttribute("aria-expanded", "false");
+        await expect(page.getByRole("button", { name: "Expand all" })).toBeVisible();
+        await page.getByRole("button", { name: "Expand all" }).click();
+        await expect(first).toHaveAttribute("aria-expanded", "true");
+        await page.getByRole("button", { name: "Collapse all" }).click();
+        await expect(page.locator('main [aria-expanded="true"]')).toHaveCount(0);
+        // Keyboard: Enter toggles a row.
+        await first.focus();
+        await page.keyboard.press("Enter");
+        await expect(first).toHaveAttribute("aria-expanded", "true");
+        await expect(
+            rows(page)
+                .first()
+                .getByRole("link", { name: /on GitHub|live demo/ }),
+        ).toHaveCount(0);
+        await expect(rows(page).first()).toContainText("point of sale system for a small coffee shop");
+    });
+
+    test("back link goes home", async ({ page }) => {
+        await page.getByRole("link", { name: "← cbayquen.com" }).click();
+        await expect(page).toHaveURL(/\/$/);
+    });
+});
