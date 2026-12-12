@@ -8,7 +8,7 @@
     import { fade } from "svelte/transition";
     import * as Carousel from "$lib/components/ui/carousel/index.js";
     import type { CarouselAPI } from "$lib/components/ui/carousel/context.js";
-    import { cn, flyAndScale } from "$lib/utils";
+    import { cn, flyAndScale, prefersReducedMotion } from "$lib/utils";
 
     interface Props {
         images?: string[];
@@ -70,12 +70,18 @@
 {/snippet}
 
 {#if galleryIsExpandable}
+    <!-- The card clips overflow and the slides (transformed) paint over an outline, so the focus
+         ring is an inset ring on an overlay above them: accent with a white inner line. -->
     <button
         bind:this={opener}
         type="button"
         aria-label="Open the {title} gallery"
         onclick={open}
-        class={cn("group relative block h-full w-full cursor-zoom-in text-left", className)}
+        class={cn(
+            "group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-none",
+            "after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:content-[''] focus-visible:after:shadow-[inset_0_0_0_2px_rgb(var(--accent)),inset_0_0_0_4px_rgb(var(--bp-surface))]",
+            className,
+        )}
     >
         {@render slides()}
     </button>
@@ -89,7 +95,7 @@
     <Dialog.Portal>
         <Dialog.Overlay
             transition={fade}
-            transitionConfig={{ duration: 150 }}
+            transitionConfig={{ duration: prefersReducedMotion() ? 0 : 150 }}
             class="fixed inset-0 z-50 bg-paper/80 backdrop-blur-sm"
         />
         <Dialog.Content
@@ -129,8 +135,20 @@
             </Carousel.Root>
             {#if images.length > 1}
                 <div class="flex gap-2">
-                    <button type="button" class={squareButton} onclick={() => dialogApi?.scrollPrev()}>← Prev</button>
-                    <button type="button" class={squareButton} onclick={() => dialogApi?.scrollNext()}>Next →</button>
+                    <button
+                        type="button"
+                        class={squareButton}
+                        onclick={() => dialogApi?.scrollPrev(prefersReducedMotion())}
+                    >
+                        ← Prev
+                    </button>
+                    <button
+                        type="button"
+                        class={squareButton}
+                        onclick={() => dialogApi?.scrollNext(prefersReducedMotion())}
+                    >
+                        Next →
+                    </button>
                 </div>
             {/if}
         </Dialog.Content>

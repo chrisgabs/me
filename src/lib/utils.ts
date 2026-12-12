@@ -14,6 +14,11 @@ type FlyAndScaleParams = {
     duration?: number;
 };
 
+/** True when the user asks for reduced motion (always false during SSR). */
+export function prefersReducedMotion(): boolean {
+    return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export const flyAndScale = (
     node: Element,
     params: FlyAndScaleParams = { y: -8, x: 0, start: 0.95, duration: 150 },
@@ -37,6 +42,8 @@ export const flyAndScale = (
             return str + `${key}:${style[key]};`;
         }, "");
     };
+
+    if (prefersReducedMotion()) return { duration: 0 };
 
     return {
         duration: params.duration ?? 200,
