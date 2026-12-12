@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blueprint mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.nav a:hover{color:var(--acc,#0F766E)}
+.tag{font:400 12px 'IBM Plex Mono',monospace;border:1px solid #CBD2DC;background:#FFFFFF;padding:3px 8px;color:#334155}
+.cn{position:absolute;width:7px;height:7px;background:#FAFAF7;border:1px solid #0F172A}
+.card:hover{border-color:var(--acc,#0F766E)}
+.bg{position:absolute;right:0;top:0;bottom:0;width:38%;opacity:.2;transition:opacity .35s ease;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,#000 100%)}
+@media (max-width:760px){.bg{display:none}}
+.wk:hover .bg{opacity:.38}
+.bg svg{display:block;width:100%;height:100%}
+
+.lnk{transition:color .15s,border-color .15s}
+.lnk:hover{color:var(--acc,#0F766E);border-color:var(--acc,#0F766E)}
+.bl{margin:10px 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-width:680px}
+.bl ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.bl li{position:relative;padding-left:18px;font:400 15px/1.55 'Space Grotesk',sans-serif;color:#334155}
+.bl li:before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;background:#0F172A}
+.bl ul li:before{background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box}
+</style>
+</helmet>
+<div style="--acc:{{accent}};background-color:#FAFAF7;background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);background-size:32px 32px;color:#0F172A;font-family:'Space Grotesk',system-ui,sans-serif;min-height:4880px;box-sizing:border-box">
+<header style="padding:28px 20px 28px;border-bottom:1px solid #0F172A">
+<div style="display:inline-flex;align-items:center;gap:8px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid #0F172A;padding:5px 9px;margin-bottom:22px;background:#FFFFFF"><span style="width:7px;height:7px;background:#16A34A"></span>Ready to connect</div>
+<h1 style="margin:0;font:700 40px/1.05 'Space Grotesk',sans-serif;letter-spacing:-0.03em">Christian<br>Bayquen</h1>
+<p style="margin:12px 0 0;font:500 16px/1.4 'Space Grotesk',sans-serif">Software Engineer at Angkas</p>
+<p style="margin:6px 0 0;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Philippines · PH</p>
+<div style="margin-top:22px;display:flex;flex-direction:column;gap:14px">
+<div><div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#55607A;margin-bottom:8px">Languages</div><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div></div>
+<div><div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#55607A;margin-bottom:8px">Technologies</div><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">GCP</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Kafka</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Git</span></div></div>
+</div>
+<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:8px"><a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:8px 12px;background:#FFFFFF;min-height:20px">Resume</a><a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:8px 12px;background:#FFFFFF;min-height:20px">GitHub</a><a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:8px 12px;background:#FFFFFF;min-height:20px">LinkedIn</a><a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:8px 12px;background:#FFFFFF;min-height:20px">Email</a></div>
+</header>
+<nav aria-label="Sections" style="position:sticky;top:0;z-index:5;background:#FAFAF7;border-bottom:1px solid #0F172A;display:flex;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase">
+<a href="#about" style="flex:1;text-align:center;padding:14px 0;color:{{accent}};border-bottom:2px solid {{accent}};margin-bottom:-1px">About</a>
+<a href="#work" style="flex:1;text-align:center;padding:14px 0;color:#55607A">Experience</a>
+<a href="#projects" style="flex:1;text-align:center;padding:14px 0;color:#55607A">Projects</a>
+<a href="#writing" style="flex:1;text-align:center;padding:14px 0;color:#55607A">Writing</a>
+</nav>
+<main style="min-width:0">
+<section id="about" style="padding:40px 20px 40px;border-bottom:1px solid #0F172A">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:24px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[01]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">About</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<p style="margin:0;font:500 22px/1.3 'Space Grotesk',sans-serif;letter-spacing:-0.015em">Passionate about tackling challenges, automating processes, and building fun and meaningful applications.</p>
+<p style="margin:18px 0 0;font:400 16px/1.65 'Space Grotesk',sans-serif;color:#334155">I'm currently situated in the Philippines, where I build innovative and scalable software solutions to improve transportation and create job opportunities for the Filipino people. Connect with me to collaborate and create impactful software together.</p>
+<div style="margin-top:28px;display:flex;justify-content:center"><div style="position:relative;width:196px;height:196px;box-sizing:border-box;padding:10px;border:1px solid #0F172A;background:#FFFFFF"><span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span><svg viewBox="0 0 7 7" width="176" height="176" role="img" aria-label="Pixel avatar generated from the name Christian Bayquen" shape-rendering="crispEdges" style="display:block"><rect x="2.06" y="0.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="3.06" y="0.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="4.06" y="0.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="1.06" y="1.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="2.06" y="1.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="3.06" y="1.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="4.06" y="1.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="5.06" y="1.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="1.06" y="2.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="3.06" y="2.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="5.06" y="2.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="1.06" y="3.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="2.06" y="3.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="3.06" y="3.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="4.06" y="3.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="5.06" y="3.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="2.06" y="4.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="3.06" y="4.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="4.06" y="4.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="1.06" y="5.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="2.06" y="5.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="3.06" y="5.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="4.06" y="5.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="5.06" y="5.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="0.06" y="6.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="1.06" y="6.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="2.06" y="6.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="3.06" y="6.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="4.06" y="6.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="5.06" y="6.06" width="0.88" height="0.88" fill="{{accent}}"/><rect x="6.06" y="6.06" width="0.88" height="0.88" fill="{{accent}}"/></svg></div></div>
+</section>
+<section id="work" style="padding:48px clamp(20px,4vw,48px);border-bottom:1px solid #0F172A">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:32px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[02]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">Experience</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<div role="tablist" aria-label="Experience" style="display:flex;border-bottom:1px solid #CBD2DC;margin:-8px 0 28px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase">
+<span role="tab" aria-selected="true" style="margin:0 20px -1px 0;padding:10px 0;border-bottom:2px solid {{accent}};color:{{accent}}">Work</span><span role="tab" aria-selected="false" style="margin:0 20px -1px 0;padding:10px 0;color:#55607A">Academic</span><span role="tab" aria-selected="false" style="margin:0 20px -1px 0;padding:10px 0;color:#55607A">Freelance</span>
+</div>
+<div style="border-left:1px solid #0F172A;margin-left:4px;display:flex;flex-direction:column;gap:40px">
+
+<div style="position:relative;padding-left:28px;isolation:isolate;min-height:0px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:{{accent}}"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">May 2024 — Present · Makati City (Hybrid)</div>
+<div style="margin-top:6px;font:600 21px/1.25 'Space Grotesk',sans-serif">Software Engineer · <a href="https://www.angkas.com/" style="color:{{accent}}">Angkas ↗</a></div>
+<ul class="bl">
+<li>Architected core backend systems powering trip management, pricing, and matchmaking of thousands of trips per second by engineering:
+<ul>
+<li>Real-time driver location and customer demand tracking infrastructure across the Philippines.</li>
+<li>High-throughput fleet management and matchmaking services to optimize supply efficiency.</li>
+<li>A dynamic pricing engine responsive to live supply and demand metrics.</li>
+<li>Feature gating and experimentation platform integrations.</li>
+</ul></li>
+<li>Stabilized core production services to achieve predictable zero-downtime deployments and eliminate off-hours paging by standardizing:
+<ul>
+<li>Error handling protocols, proactive telemetry monitoring, and root-cause analysis (RCA) procedures for production incidents.</li>
+<li>Code quality standards, engineering practices, and testing infrastructure.</li>
+<li>Configuration management to eliminate risk of human error during configuration updates.</li>
+</ul></li>
+<li>Consistently ranked as the highest-performing individual contributor based on annual OKR results since joining the company.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">GCP</span></div>
+</div>
+
+<div style="position:relative;padding-left:28px;isolation:isolate;min-height:0px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Jun 2023 — May 2024 · Makati City (Hybrid)</div>
+<div style="margin-top:6px;font:600 21px/1.25 'Space Grotesk',sans-serif">Associate Applications Engineer · <a href="https://www.oracle.com/ph/" style="color:{{accent}}">Oracle ↗</a></div>
+<ul class="bl">
+<li>Maintained a Java EE business-critical enterprise Product Lifecycle Management (PLM) application used by the largest businesses in the world, ensuring system stability and performance.</li>
+<li>Owned end-to-end triage and resolution of production defects, conducting root-cause analysis on complex business logic and performance issues.</li>
+<li>Acted as the technical point of contact for enterprise clients, directly communicating resolution progress and timelines.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Java EE</span><span class="tag">PLSQL</span><span class="tag">Agile PLM</span><span class="tag">WebLogic</span></div>
+</div>
+
+<div style="position:relative;padding-left:28px;isolation:isolate;min-height:0px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Jun — Aug 2022 · Pasig City (Remote)</div>
+<div style="margin-top:6px;font:600 21px/1.25 'Space Grotesk',sans-serif">Cloud Engineer Intern · <a href="https://www.trendmicro.com/" style="color:{{accent}}">Trend Micro ↗</a></div>
+<ul class="bl">
+<li>Led a zero-downtime migration and upgrade of internal Apache Superset analytics platforms, maintaining continuous data visualization and dashboard integrity for internal engineering teams.</li>
+<li>Created AWS CloudFormation templates to provision cloud infrastructure as code, and co-engineered the CI/CD pipeline migration from CircleCI to GitHub Actions, reducing build and deployment overhead.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">CloudFormation</span><span class="tag">GitHub Actions</span><span class="tag">Apache Superset</span></div>
+</div>
+
+</div>
+</section>
+
+
+<section id="projects" style="padding:48px clamp(20px,4vw,48px);border-bottom:1px solid #0F172A">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:32px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[03]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">Featured projects</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+
+<div class="card" style="position:relative;border:1px solid #0F172A;background:#FFFFFF;display:flex;flex-direction:column">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #0F172A;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase"><span>Project 01</span><span style="color:{{accent}}">Live</span></div>
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 10;background:#EEF1F5;border-bottom:1px solid #0F172A;display:flex;align-items:center;justify-content:center;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Tictactoe screenshot</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="font:600 21px/1.2 'Space Grotesk',sans-serif">Tictactoe</div>
+<p style="margin:0;font:400 14px/1.6 'Space Grotesk',sans-serif;color:#334155">A two player experience across multiple rooms, with live moves over WebSocket.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">SvelteKit</span><span class="tag">AWS</span></div>
+<div style="margin-top:auto;display:flex;gap:8px;padding-top:6px"><a class="lnk" href="https://github.com/chrisgabs/tictactoe2" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">GitHub</a><a class="lnk" href="https://game.cbayquen.com" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">Live demo</a></div>
+</div></div>
+
+<div class="card" style="position:relative;border:1px solid #0F172A;background:#FFFFFF;display:flex;flex-direction:column">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #0F172A;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase"><span>Project 02</span><span style="color:#55607A">Source</span></div>
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 10;background:#EEF1F5;border-bottom:1px solid #0F172A;display:flex;align-items:center;justify-content:center;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Gentoo screenshot</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="font:600 21px/1.2 'Space Grotesk',sans-serif">Gentoo</div>
+<p style="margin:0;font:400 14px/1.6 'Space Grotesk',sans-serif;color:#334155">A twitter clone integrated with an internally developed BERT hate speech classifier.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">NextJS</span><span class="tag">PostgreSQL</span></div>
+<div style="margin-top:auto;display:flex;gap:8px;padding-top:6px"><a class="lnk" href="https://github.com/ABCD-EDU/gentoo-webapp" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">GitHub</a></div>
+</div></div>
+
+<div class="card" style="position:relative;border:1px solid #0F172A;background:#FFFFFF;display:flex;flex-direction:column">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #0F172A;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase"><span>Project 03</span><span style="color:#55607A">Source</span></div>
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 10;background:#EEF1F5;border-bottom:1px solid #0F172A;display:flex;align-items:center;justify-content:center;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Visualizer screenshot</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="font:600 21px/1.2 'Space Grotesk',sans-serif">Graph algorithms visualizer</div>
+<p style="margin:0;font:400 14px/1.6 'Space Grotesk',sans-serif;color:#334155">Dijkstra's path finding, DFS and BFS on a radially drawn graph.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Java</span><span class="tag">Swing</span></div>
+<div style="margin-top:auto;display:flex;gap:8px;padding-top:6px"><a class="lnk" href="https://github.com/ABCD-EDU/dijkstra-algorithm-visualizer" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">GitHub</a></div>
+</div></div>
+
+</div>
+<a class="lnk" href="#" style="display:inline-block;margin-top:28px;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:8px 12px;background:#FFFFFF">View all 13 projects →</a>
+</section>
+
+
+<section id="writing" style="padding:48px clamp(20px,4vw,48px) 64px">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:24px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[04]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">Writing</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<p style="margin:0;font:400 14px 'IBM Plex Mono',monospace;color:#55607A">// coming soon: my two cents on all things</p>
+</section>
+
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#0F766E","#1D4ED8","#B45309","#9D174D"]},"$preview":{"width":390,"height":4880}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#0F766E' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blueprint direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.nav a:hover{color:var(--acc,#0F766E)}
+.tag{font:400 12px 'IBM Plex Mono',monospace;border:1px solid #CBD2DC;background:#FFFFFF;padding:3px 8px;color:#334155}
+.cn{position:absolute;width:7px;height:7px;background:#FAFAF7;border:1px solid #0F172A}
+.card:hover{border-color:var(--acc,#0F766E)}
+.bg{position:absolute;right:0;top:0;bottom:0;width:38%;opacity:.2;transition:opacity .35s ease;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,#000 100%)}
+@media (max-width:760px){.bg{display:none}}
+.wk:hover .bg{opacity:.38}
+.bg svg{display:block;width:100%;height:100%}
+@media (min-width:900px){.side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto}}
+.lnk{transition:color .15s,border-color .15s}
+.lnk:hover{color:var(--acc,#0F766E);border-color:var(--acc,#0F766E)}
+.bl{margin:10px 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-width:680px}
+.bl ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.bl li{position:relative;padding-left:18px;font:400 15px/1.55 'Space Grotesk',sans-serif;color:#334155}
+.bl li:before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;background:#0F172A}
+.bl ul li:before{background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box}
+</style>
+</helmet>
+<div style="--acc:{{accent}};background-color:#FAFAF7;background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);background-size:32px 32px;color:#0F172A;font-family:'Space Grotesk',system-ui,sans-serif;min-height:2560px;box-sizing:border-box;padding:0 clamp(12px,3vw,40px)">
+<div style="display:flex;flex-wrap:wrap;max-width:1280px;margin:0 auto;background:#FAFAF7;border-left:1px solid #0F172A;border-right:1px solid #0F172A;min-height:2560px">
+
+<header class="side" style="flex:1 1 280px;max-width:320px;box-sizing:border-box;padding:56px 28px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;border-right:1px solid #0F172A">
+<div>
+<div style="display:inline-flex;align-items:center;gap:8px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid #0F172A;padding:5px 9px;margin-bottom:28px;background:#FFFFFF"><span style="width:7px;height:7px;background:#16A34A"></span>Ready to connect</div>
+<h1 style="margin:0;font:700 40px/1.05 'Space Grotesk',sans-serif;letter-spacing:-0.03em">Christian<br>Bayquen</h1>
+<p style="margin:14px 0 0;font:500 16px/1.4 'Space Grotesk',sans-serif">Software Engineer at Angkas</p>
+<p style="margin:6px 0 0;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Philippines · PH</p>
+<div style="margin-top:26px;display:flex;flex-direction:column;gap:16px">
+<div>
+<div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#55607A;margin-bottom:8px">Languages</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
+</div>
+<div>
+<div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#55607A;margin-bottom:8px">Technologies</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">GCP</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Kafka</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Git</span></div>
+</div>
+</div>
+<nav class="nav" aria-label="Sections" style="margin-top:40px;display:flex;flex-direction:column;border-top:1px solid #CBD2DC;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase">
+<sc-for list="{{navItems}}" as="item" hint-placeholder-count="4"><a href="{{item.href}}" onClick="{{item.go}}" style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #CBD2DC;color:{{item.color}};transition:color .15s"><span>{{item.label}}</span><span>{{item.marker}}</span></a></sc-for>
+</nav>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">Resume</a>
+<a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">GitHub</a>
+<a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">LinkedIn</a>
+<a class="lnk" href="#" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">Email</a>
+</div>
+</header>
+
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box">
+
+<section id="about" style="padding:56px clamp(20px,4vw,48px) 48px;border-bottom:1px solid #0F172A">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:28px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[01]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">About</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:1 1 320px;min-width:0">
+<p style="margin:0;font:500 26px/1.3 'Space Grotesk',sans-serif;letter-spacing:-0.015em">Passionate about tackling challenges, automating processes, and building fun and meaningful applications.</p>
+<p style="margin:22px 0 0;font:400 16px/1.65 'Space Grotesk',sans-serif;color:#334155;max-width:560px">I'm currently situated in the Philippines, where I build innovative and scalable software solutions to improve transportation and create job opportunities for the Filipino people. Connect with me to collaborate and create impactful software together.</p>
+</div>
+<div style="width:196px">
+<div style="position:relative">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<button type="button" onClick="{{regen}}" onMouseLeave="{{leave}}" title="Click to regenerate" aria-label="Pixel avatar, click to generate a new one" style="display:block;width:196px;height:196px;padding:10px;box-sizing:border-box;border:1px solid #0F172A;background:#FFFFFF;cursor:pointer;margin:0">
+<span style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%;height:100%">
+<sc-for list="{{cells}}" as="cell" hint-placeholder-count="49"><span onMouseEnter="{{cell.enter}}" style="display:block;aspect-ratio:1 / 1;background:{{cell.bg}};opacity:{{cell.op}};transform:scale({{cell.sc}});box-shadow:{{cell.sh}};transition:opacity .35s ease {{cell.delay}}ms,transform .35s ease {{cell.delay}}ms,background .18s ease,box-shadow .18s ease"></span></sc-for>
+</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="work" style="padding:48px clamp(20px,4vw,48px);border-bottom:1px solid #0F172A">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:32px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[02]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">Experience</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<div role="tablist" aria-label="Experience" style="display:flex;border-bottom:1px solid #CBD2DC;margin:-8px 0 32px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="appearance:none;background:transparent;border:0;border-bottom:2px solid {{t.line}};margin:0 20px -1px 0;padding:10px 0;cursor:pointer;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{t.color}}">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{isWork}}" hint-placeholder-val="{{true}}">
+<div style="border-left:1px solid #0F172A;margin-left:4px;display:flex;flex-direction:column;gap:40px">
+
+<div class="wk" style="position:relative;padding-left:28px;isolation:isolate;min-height:0px">
+<div class="bg"><svg viewBox="0 0 480 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><polygon points="0.0,-26.0 -22.5,-13.0 -45.0,-26.0 -45.0,-52.0 -22.5,-65.0 -0.0,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="45.0,-26.0 22.5,-13.0 -0.0,-26.0 0.0,-52.0 22.5,-65.0 45.0,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="90.1,-26.0 67.5,-13.0 45.0,-26.0 45.0,-52.0 67.5,-65.0 90.1,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="135.1,-26.0 112.6,-13.0 90.1,-26.0 90.1,-52.0 112.6,-65.0 135.1,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="180.1,-26.0 157.6,-13.0 135.1,-26.0 135.1,-52.0 157.6,-65.0 180.1,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="225.2,-26.0 202.6,-13.0 180.1,-26.0 180.1,-52.0 202.6,-65.0 225.2,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="270.2,-26.0 247.7,-13.0 225.2,-26.0 225.2,-52.0 247.7,-65.0 270.2,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="315.2,-26.0 292.7,-13.0 270.2,-26.0 270.2,-52.0 292.7,-65.0 315.2,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="360.3,-26.0 337.7,-13.0 315.2,-26.0 315.2,-52.0 337.7,-65.0 360.3,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="405.3,-26.0 382.8,-13.0 360.3,-26.0 360.3,-52.0 382.8,-65.0 405.3,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="450.3,-26.0 427.8,-13.0 405.3,-26.0 405.3,-52.0 427.8,-65.0 450.3,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="495.4,-26.0 472.8,-13.0 450.3,-26.0 450.3,-52.0 472.8,-65.0 495.4,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="540.4,-26.0 517.9,-13.0 495.4,-26.0 495.4,-52.0 517.9,-65.0 540.4,-52.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="-22.5,13.0 -45.0,26.0 -67.5,13.0 -67.5,-13.0 -45.0,-26.0 -22.5,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="22.5,13.0 0.0,26.0 -22.5,13.0 -22.5,-13.0 -0.0,-26.0 22.5,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="67.5,13.0 45.0,26.0 22.5,13.0 22.5,-13.0 45.0,-26.0 67.5,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="112.6,13.0 90.1,26.0 67.5,13.0 67.5,-13.0 90.1,-26.0 112.6,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="157.6,13.0 135.1,26.0 112.6,13.0 112.6,-13.0 135.1,-26.0 157.6,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="202.6,13.0 180.1,26.0 157.6,13.0 157.6,-13.0 180.1,-26.0 202.6,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="247.7,13.0 225.2,26.0 202.6,13.0 202.6,-13.0 225.2,-26.0 247.7,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="292.7,13.0 270.2,26.0 247.7,13.0 247.7,-13.0 270.2,-26.0 292.7,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="337.7,13.0 315.2,26.0 292.7,13.0 292.7,-13.0 315.2,-26.0 337.7,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="382.8,13.0 360.3,26.0 337.7,13.0 337.7,-13.0 360.3,-26.0 382.8,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="427.8,13.0 405.3,26.0 382.8,13.0 382.8,-13.0 405.3,-26.0 427.8,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="472.8,13.0 450.3,26.0 427.8,13.0 427.8,-13.0 450.3,-26.0 472.8,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="517.9,13.0 495.4,26.0 472.8,13.0 472.8,-13.0 495.4,-26.0 517.9,-13.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="0.0,52.0 -22.5,65.0 -45.0,52.0 -45.0,26.0 -22.5,13.0 -0.0,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="45.0,52.0 22.5,65.0 -0.0,52.0 0.0,26.0 22.5,13.0 45.0,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="90.1,52.0 67.5,65.0 45.0,52.0 45.0,26.0 67.5,13.0 90.1,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="135.1,52.0 112.6,65.0 90.1,52.0 90.1,26.0 112.6,13.0 135.1,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="180.1,52.0 157.6,65.0 135.1,52.0 135.1,26.0 157.6,13.0 180.1,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="225.2,52.0 202.6,65.0 180.1,52.0 180.1,26.0 202.6,13.0 225.2,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="270.2,52.0 247.7,65.0 225.2,52.0 225.2,26.0 247.7,13.0 270.2,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="315.2,52.0 292.7,65.0 270.2,52.0 270.2,26.0 292.7,13.0 315.2,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="360.3,52.0 337.7,65.0 315.2,52.0 315.2,26.0 337.7,13.0 360.3,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="405.3,52.0 382.8,65.0 360.3,52.0 360.3,26.0 382.8,13.0 405.3,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="450.3,52.0 427.8,65.0 405.3,52.0 405.3,26.0 427.8,13.0 450.3,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="495.4,52.0 472.8,65.0 450.3,52.0 450.3,26.0 472.8,13.0 495.4,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="540.4,52.0 517.9,65.0 495.4,52.0 495.4,26.0 517.9,13.0 540.4,26.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="-22.5,91.0 -45.0,104.0 -67.5,91.0 -67.5,65.0 -45.0,52.0 -22.5,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="22.5,91.0 0.0,104.0 -22.5,91.0 -22.5,65.0 -0.0,52.0 22.5,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="67.5,91.0 45.0,104.0 22.5,91.0 22.5,65.0 45.0,52.0 67.5,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="112.6,91.0 90.1,104.0 67.5,91.0 67.5,65.0 90.1,52.0 112.6,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="157.6,91.0 135.1,104.0 112.6,91.0 112.6,65.0 135.1,52.0 157.6,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="202.6,91.0 180.1,104.0 157.6,91.0 157.6,65.0 180.1,52.0 202.6,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="247.7,91.0 225.2,104.0 202.6,91.0 202.6,65.0 225.2,52.0 247.7,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="292.7,91.0 270.2,104.0 247.7,91.0 247.7,65.0 270.2,52.0 292.7,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="337.7,91.0 315.2,104.0 292.7,91.0 292.7,65.0 315.2,52.0 337.7,65.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="382.8,91.0 360.3,104.0 337.7,91.0 337.7,65.0 360.3,52.0 382.8,65.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="427.8,91.0 405.3,104.0 382.8,91.0 382.8,65.0 405.3,52.0 427.8,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="472.8,91.0 450.3,104.0 427.8,91.0 427.8,65.0 450.3,52.0 472.8,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="517.9,91.0 495.4,104.0 472.8,91.0 472.8,65.0 495.4,52.0 517.9,65.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="0.0,130.0 -22.5,143.0 -45.0,130.0 -45.0,104.0 -22.5,91.0 -0.0,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="45.0,130.0 22.5,143.0 -0.0,130.0 0.0,104.0 22.5,91.0 45.0,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="90.1,130.0 67.5,143.0 45.0,130.0 45.0,104.0 67.5,91.0 90.1,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="135.1,130.0 112.6,143.0 90.1,130.0 90.1,104.0 112.6,91.0 135.1,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="180.1,130.0 157.6,143.0 135.1,130.0 135.1,104.0 157.6,91.0 180.1,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="225.2,130.0 202.6,143.0 180.1,130.0 180.1,104.0 202.6,91.0 225.2,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="270.2,130.0 247.7,143.0 225.2,130.0 225.2,104.0 247.7,91.0 270.2,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="315.2,130.0 292.7,143.0 270.2,130.0 270.2,104.0 292.7,91.0 315.2,104.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="360.3,130.0 337.7,143.0 315.2,130.0 315.2,104.0 337.7,91.0 360.3,104.0" fill="{{accent}}" fill-opacity="0.3" stroke="#94A3B8" stroke-width="1"/><polygon points="405.3,130.0 382.8,143.0 360.3,130.0 360.3,104.0 382.8,91.0 405.3,104.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="450.3,130.0 427.8,143.0 405.3,130.0 405.3,104.0 427.8,91.0 450.3,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="495.4,130.0 472.8,143.0 450.3,130.0 450.3,104.0 472.8,91.0 495.4,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="540.4,130.0 517.9,143.0 495.4,130.0 495.4,104.0 517.9,91.0 540.4,104.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="-22.5,169.0 -45.0,182.0 -67.5,169.0 -67.5,143.0 -45.0,130.0 -22.5,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="22.5,169.0 0.0,182.0 -22.5,169.0 -22.5,143.0 -0.0,130.0 22.5,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="67.5,169.0 45.0,182.0 22.5,169.0 22.5,143.0 45.0,130.0 67.5,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="112.6,169.0 90.1,182.0 67.5,169.0 67.5,143.0 90.1,130.0 112.6,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="157.6,169.0 135.1,182.0 112.6,169.0 112.6,143.0 135.1,130.0 157.6,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="202.6,169.0 180.1,182.0 157.6,169.0 157.6,143.0 180.1,130.0 202.6,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="247.7,169.0 225.2,182.0 202.6,169.0 202.6,143.0 225.2,130.0 247.7,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="292.7,169.0 270.2,182.0 247.7,169.0 247.7,143.0 270.2,130.0 292.7,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="337.7,169.0 315.2,182.0 292.7,169.0 292.7,143.0 315.2,130.0 337.7,143.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="382.8,169.0 360.3,182.0 337.7,169.0 337.7,143.0 360.3,130.0 382.8,143.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="427.8,169.0 405.3,182.0 382.8,169.0 382.8,143.0 405.3,130.0 427.8,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="472.8,169.0 450.3,182.0 427.8,169.0 427.8,143.0 450.3,130.0 472.8,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="517.9,169.0 495.4,182.0 472.8,169.0 472.8,143.0 495.4,130.0 517.9,143.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="0.0,208.0 -22.5,221.0 -45.0,208.0 -45.0,182.0 -22.5,169.0 -0.0,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="45.0,208.0 22.5,221.0 -0.0,208.0 0.0,182.0 22.5,169.0 45.0,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="90.1,208.0 67.5,221.0 45.0,208.0 45.0,182.0 67.5,169.0 90.1,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="135.1,208.0 112.6,221.0 90.1,208.0 90.1,182.0 112.6,169.0 135.1,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="180.1,208.0 157.6,221.0 135.1,208.0 135.1,182.0 157.6,169.0 180.1,182.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="225.2,208.0 202.6,221.0 180.1,208.0 180.1,182.0 202.6,169.0 225.2,182.0" fill="{{accent}}" fill-opacity="0.3" stroke="#94A3B8" stroke-width="1"/><polygon points="270.2,208.0 247.7,221.0 225.2,208.0 225.2,182.0 247.7,169.0 270.2,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="315.2,208.0 292.7,221.0 270.2,208.0 270.2,182.0 292.7,169.0 315.2,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="360.3,208.0 337.7,221.0 315.2,208.0 315.2,182.0 337.7,169.0 360.3,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="405.3,208.0 382.8,221.0 360.3,208.0 360.3,182.0 382.8,169.0 405.3,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="450.3,208.0 427.8,221.0 405.3,208.0 405.3,182.0 427.8,169.0 450.3,182.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="495.4,208.0 472.8,221.0 450.3,208.0 450.3,182.0 472.8,169.0 495.4,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="540.4,208.0 517.9,221.0 495.4,208.0 495.4,182.0 517.9,169.0 540.4,182.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="-22.5,247.0 -45.0,260.0 -67.5,247.0 -67.5,221.0 -45.0,208.0 -22.5,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="22.5,247.0 0.0,260.0 -22.5,247.0 -22.5,221.0 -0.0,208.0 22.5,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="67.5,247.0 45.0,260.0 22.5,247.0 22.5,221.0 45.0,208.0 67.5,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="112.6,247.0 90.1,260.0 67.5,247.0 67.5,221.0 90.1,208.0 112.6,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="157.6,247.0 135.1,260.0 112.6,247.0 112.6,221.0 135.1,208.0 157.6,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="202.6,247.0 180.1,260.0 157.6,247.0 157.6,221.0 180.1,208.0 202.6,221.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="247.7,247.0 225.2,260.0 202.6,247.0 202.6,221.0 225.2,208.0 247.7,221.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="292.7,247.0 270.2,260.0 247.7,247.0 247.7,221.0 270.2,208.0 292.7,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="337.7,247.0 315.2,260.0 292.7,247.0 292.7,221.0 315.2,208.0 337.7,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="382.8,247.0 360.3,260.0 337.7,247.0 337.7,221.0 360.3,208.0 382.8,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="427.8,247.0 405.3,260.0 382.8,247.0 382.8,221.0 405.3,208.0 427.8,221.0" fill="{{accent}}" fill-opacity="0.3" stroke="#94A3B8" stroke-width="1"/><polygon points="472.8,247.0 450.3,260.0 427.8,247.0 427.8,221.0 450.3,208.0 472.8,221.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="517.9,247.0 495.4,260.0 472.8,247.0 472.8,221.0 495.4,208.0 517.9,221.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="0.0,286.0 -22.5,299.0 -45.0,286.0 -45.0,260.0 -22.5,247.0 -0.0,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="45.0,286.0 22.5,299.0 -0.0,286.0 0.0,260.0 22.5,247.0 45.0,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="90.1,286.0 67.5,299.0 45.0,286.0 45.0,260.0 67.5,247.0 90.1,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="135.1,286.0 112.6,299.0 90.1,286.0 90.1,260.0 112.6,247.0 135.1,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="180.1,286.0 157.6,299.0 135.1,286.0 135.1,260.0 157.6,247.0 180.1,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="225.2,286.0 202.6,299.0 180.1,286.0 180.1,260.0 202.6,247.0 225.2,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="270.2,286.0 247.7,299.0 225.2,286.0 225.2,260.0 247.7,247.0 270.2,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="315.2,286.0 292.7,299.0 270.2,286.0 270.2,260.0 292.7,247.0 315.2,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="360.3,286.0 337.7,299.0 315.2,286.0 315.2,260.0 337.7,247.0 360.3,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="405.3,286.0 382.8,299.0 360.3,286.0 360.3,260.0 382.8,247.0 405.3,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="450.3,286.0 427.8,299.0 405.3,286.0 405.3,260.0 427.8,247.0 450.3,260.0" fill="{{accent}}" fill-opacity="0.14" stroke="#94A3B8" stroke-width="1"/><polygon points="495.4,286.0 472.8,299.0 450.3,286.0 450.3,260.0 472.8,247.0 495.4,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="540.4,286.0 517.9,299.0 495.4,286.0 495.4,260.0 517.9,247.0 540.4,260.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="-22.5,325.0 -45.0,338.0 -67.5,325.0 -67.5,299.0 -45.0,286.0 -22.5,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="22.5,325.0 0.0,338.0 -22.5,325.0 -22.5,299.0 -0.0,286.0 22.5,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="67.5,325.0 45.0,338.0 22.5,325.0 22.5,299.0 45.0,286.0 67.5,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="112.6,325.0 90.1,338.0 67.5,325.0 67.5,299.0 90.1,286.0 112.6,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="157.6,325.0 135.1,338.0 112.6,325.0 112.6,299.0 135.1,286.0 157.6,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="202.6,325.0 180.1,338.0 157.6,325.0 157.6,299.0 180.1,286.0 202.6,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="247.7,325.0 225.2,338.0 202.6,325.0 202.6,299.0 225.2,286.0 247.7,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="292.7,325.0 270.2,338.0 247.7,325.0 247.7,299.0 270.2,286.0 292.7,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="337.7,325.0 315.2,338.0 292.7,325.0 292.7,299.0 315.2,286.0 337.7,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="382.8,325.0 360.3,338.0 337.7,325.0 337.7,299.0 360.3,286.0 382.8,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="427.8,325.0 405.3,338.0 382.8,325.0 382.8,299.0 405.3,286.0 427.8,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="472.8,325.0 450.3,338.0 427.8,325.0 427.8,299.0 450.3,286.0 472.8,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="517.9,325.0 495.4,338.0 472.8,325.0 472.8,299.0 495.4,286.0 517.9,299.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="0.0,364.0 -22.5,377.0 -45.0,364.0 -45.0,338.0 -22.5,325.0 -0.0,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="45.0,364.0 22.5,377.0 -0.0,364.0 0.0,338.0 22.5,325.0 45.0,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="90.1,364.0 67.5,377.0 45.0,364.0 45.0,338.0 67.5,325.0 90.1,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="135.1,364.0 112.6,377.0 90.1,364.0 90.1,338.0 112.6,325.0 135.1,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="180.1,364.0 157.6,377.0 135.1,364.0 135.1,338.0 157.6,325.0 180.1,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="225.2,364.0 202.6,377.0 180.1,364.0 180.1,338.0 202.6,325.0 225.2,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="270.2,364.0 247.7,377.0 225.2,364.0 225.2,338.0 247.7,325.0 270.2,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="315.2,364.0 292.7,377.0 270.2,364.0 270.2,338.0 292.7,325.0 315.2,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="360.3,364.0 337.7,377.0 315.2,364.0 315.2,338.0 337.7,325.0 360.3,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="405.3,364.0 382.8,377.0 360.3,364.0 360.3,338.0 382.8,325.0 405.3,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="450.3,364.0 427.8,377.0 405.3,364.0 405.3,338.0 427.8,325.0 450.3,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="495.4,364.0 472.8,377.0 450.3,364.0 450.3,338.0 472.8,325.0 495.4,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="540.4,364.0 517.9,377.0 495.4,364.0 495.4,338.0 517.9,325.0 540.4,338.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="-22.5,403.0 -45.0,416.0 -67.5,403.0 -67.5,377.0 -45.0,364.0 -22.5,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="22.5,403.0 0.0,416.0 -22.5,403.0 -22.5,377.0 -0.0,364.0 22.5,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="67.5,403.0 45.0,416.0 22.5,403.0 22.5,377.0 45.0,364.0 67.5,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="112.6,403.0 90.1,416.0 67.5,403.0 67.5,377.0 90.1,364.0 112.6,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="157.6,403.0 135.1,416.0 112.6,403.0 112.6,377.0 135.1,364.0 157.6,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="202.6,403.0 180.1,416.0 157.6,403.0 157.6,377.0 180.1,364.0 202.6,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="247.7,403.0 225.2,416.0 202.6,403.0 202.6,377.0 225.2,364.0 247.7,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="292.7,403.0 270.2,416.0 247.7,403.0 247.7,377.0 270.2,364.0 292.7,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="337.7,403.0 315.2,416.0 292.7,403.0 292.7,377.0 315.2,364.0 337.7,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="382.8,403.0 360.3,416.0 337.7,403.0 337.7,377.0 360.3,364.0 382.8,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="427.8,403.0 405.3,416.0 382.8,403.0 382.8,377.0 405.3,364.0 427.8,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="472.8,403.0 450.3,416.0 427.8,403.0 427.8,377.0 450.3,364.0 472.8,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="517.9,403.0 495.4,416.0 472.8,403.0 472.8,377.0 495.4,364.0 517.9,377.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="0.0,442.0 -22.5,455.0 -45.0,442.0 -45.0,416.0 -22.5,403.0 -0.0,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="45.0,442.0 22.5,455.0 -0.0,442.0 0.0,416.0 22.5,403.0 45.0,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="90.1,442.0 67.5,455.0 45.0,442.0 45.0,416.0 67.5,403.0 90.1,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="135.1,442.0 112.6,455.0 90.1,442.0 90.1,416.0 112.6,403.0 135.1,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="180.1,442.0 157.6,455.0 135.1,442.0 135.1,416.0 157.6,403.0 180.1,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="225.2,442.0 202.6,455.0 180.1,442.0 180.1,416.0 202.6,403.0 225.2,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="270.2,442.0 247.7,455.0 225.2,442.0 225.2,416.0 247.7,403.0 270.2,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="315.2,442.0 292.7,455.0 270.2,442.0 270.2,416.0 292.7,403.0 315.2,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="360.3,442.0 337.7,455.0 315.2,442.0 315.2,416.0 337.7,403.0 360.3,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="405.3,442.0 382.8,455.0 360.3,442.0 360.3,416.0 382.8,403.0 405.3,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="450.3,442.0 427.8,455.0 405.3,442.0 405.3,416.0 427.8,403.0 450.3,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="495.4,442.0 472.8,455.0 450.3,442.0 450.3,416.0 472.8,403.0 495.4,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="540.4,442.0 517.9,455.0 495.4,442.0 495.4,416.0 517.9,403.0 540.4,416.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="-22.5,481.0 -45.0,494.0 -67.5,481.0 -67.5,455.0 -45.0,442.0 -22.5,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="22.5,481.0 0.0,494.0 -22.5,481.0 -22.5,455.0 -0.0,442.0 22.5,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="67.5,481.0 45.0,494.0 22.5,481.0 22.5,455.0 45.0,442.0 67.5,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="112.6,481.0 90.1,494.0 67.5,481.0 67.5,455.0 90.1,442.0 112.6,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="157.6,481.0 135.1,494.0 112.6,481.0 112.6,455.0 135.1,442.0 157.6,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="202.6,481.0 180.1,494.0 157.6,481.0 157.6,455.0 180.1,442.0 202.6,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="247.7,481.0 225.2,494.0 202.6,481.0 202.6,455.0 225.2,442.0 247.7,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="292.7,481.0 270.2,494.0 247.7,481.0 247.7,455.0 270.2,442.0 292.7,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="337.7,481.0 315.2,494.0 292.7,481.0 292.7,455.0 315.2,442.0 337.7,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="382.8,481.0 360.3,494.0 337.7,481.0 337.7,455.0 360.3,442.0 382.8,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="427.8,481.0 405.3,494.0 382.8,481.0 382.8,455.0 405.3,442.0 427.8,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="472.8,481.0 450.3,494.0 427.8,481.0 427.8,455.0 450.3,442.0 472.8,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polygon points="517.9,481.0 495.4,494.0 472.8,481.0 472.8,455.0 495.4,442.0 517.9,455.0" fill="none" stroke="#94A3B8" stroke-width="1"/><polyline points="100,40 145,66 190,40 235,66 280,92 325,118 370,92 415,118" fill="none" stroke="{{accent}}" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="145" cy="66" r="3.5" fill="#0F172A"/><circle cx="325" cy="118" r="3.5" fill="#0F172A"/><circle cx="190" cy="210" r="3.5" fill="#0F172A"/><circle cx="415" cy="235" r="3.5" fill="#0F172A"/><circle cx="280" cy="92" r="3.5" fill="#0F172A"/><text x="448" y="286" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#55607A">H3 · hex grid</text></svg></div>
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:{{accent}}"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">May 2024 — Present · Makati City (Hybrid)</div>
+<div style="margin-top:6px;font:600 21px/1.25 'Space Grotesk',sans-serif">Software Engineer · <a href="https://www.angkas.com/" style="color:{{accent}}">Angkas ↗</a></div>
+<ul class="bl">
+<li>Architected core backend systems powering trip management, pricing, and matchmaking of thousands of trips per second by engineering:
+<ul>
+<li>Real-time driver location and customer demand tracking infrastructure across the Philippines.</li>
+<li>High-throughput fleet management and matchmaking services to optimize supply efficiency.</li>
+<li>A dynamic pricing engine responsive to live supply and demand metrics.</li>
+<li>Feature gating and experimentation platform integrations.</li>
+</ul></li>
+<li>Stabilized core production services to achieve predictable zero-downtime deployments and eliminate off-hours paging by standardizing:
+<ul>
+<li>Error handling protocols, proactive telemetry monitoring, and root-cause analysis (RCA) procedures for production incidents.</li>
+<li>Code quality standards, engineering practices, and testing infrastructure.</li>
+<li>Configuration management to eliminate risk of human error during configuration updates.</li>
+</ul></li>
+<li>Consistently ranked as the highest-performing individual contributor based on annual OKR results since joining the company.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">GCP</span></div>
+</div>
+
+<div class="wk" style="position:relative;padding-left:28px;isolation:isolate;min-height:0px">
+<div class="bg"><svg viewBox="0 0 480 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="310" y="20" width="100" height="30" fill="{{accent}}" fill-opacity="0.18" stroke="{{accent}}" stroke-width="1"/><path d="M360 50L360 75" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M240 75L500 75" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M190 75L190 100" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="150" y="100" width="80" height="28" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M320 75L320 100" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="280" y="100" width="80" height="28" fill="{{accent}}" fill-opacity="0.18" stroke="{{accent}}" stroke-width="1"/><path d="M450 75L450 100" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="410" y="100" width="80" height="28" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M190 128L190 150" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M150 150L230 150" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M320 128L320 150" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M290 150L350 150" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M450 128L450 150" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M420 150L480 150" stroke="#94A3B8" stroke-width="1" fill="none"/><path d="M150 150L150 175" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="122" y="175" width="56" height="24" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M230 150L230 175" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="202" y="175" width="56" height="24" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M290 150L290 175" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="262" y="175" width="56" height="24" fill="{{accent}}" fill-opacity="0.18" stroke="{{accent}}" stroke-width="1"/><path d="M350 150L350 175" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="322" y="175" width="56" height="24" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M420 150L420 175" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="392" y="175" width="56" height="24" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M480 150L480 175" stroke="#94A3B8" stroke-width="1" fill="none"/><rect x="452" y="175" width="56" height="24" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M150 240L210 240L224 256L210 272L150 272L164 256Z" fill="none" fill-opacity="0.18" stroke="#94A3B8" stroke-width="1"/><path d="M235 240L295 240L309 256L295 272L235 272L249 256Z" fill="none" fill-opacity="0.18" stroke="#94A3B8" stroke-width="1"/><path d="M320 240L380 240L394 256L380 272L320 272L334 256Z" fill="{{accent}}" fill-opacity="0.18" stroke="{{accent}}" stroke-width="1"/><path d="M405 240L465 240L479 256L465 272L405 272L419 256Z" fill="none" fill-opacity="0.18" stroke="#94A3B8" stroke-width="1"/><text x="448" y="292" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#55607A">PLM · structure + lifecycle</text></svg></div>
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Jun 2023 — May 2024 · Makati City (Hybrid)</div>
+<div style="margin-top:6px;font:600 21px/1.25 'Space Grotesk',sans-serif">Associate Applications Engineer · <a href="https://www.oracle.com/ph/" style="color:{{accent}}">Oracle ↗</a></div>
+<ul class="bl">
+<li>Maintained a Java EE business-critical enterprise Product Lifecycle Management (PLM) application used by the largest businesses in the world, ensuring system stability and performance.</li>
+<li>Owned end-to-end triage and resolution of production defects, conducting root-cause analysis on complex business logic and performance issues.</li>
+<li>Acted as the technical point of contact for enterprise clients, directly communicating resolution progress and timelines.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Java EE</span><span class="tag">PLSQL</span><span class="tag">Agile PLM</span><span class="tag">WebLogic</span></div>
+</div>
+
+<div class="wk" style="position:relative;padding-left:28px;isolation:isolate;min-height:0px">
+<div class="bg"><svg viewBox="0 0 480 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="82" y="40" width="76" height="40" rx="4" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M158 60L177 60M171 54L177 60L171 66" stroke="#94A3B8" fill="none" stroke-width="1"/><rect x="177" y="40" width="76" height="40" rx="4" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M253 60L272 60M266 54L272 60L266 66" stroke="#94A3B8" fill="none" stroke-width="1"/><rect x="272" y="40" width="76" height="40" rx="4" fill="#FAFAF7" fill-opacity="1" stroke="#94A3B8" stroke-width="1"/><path d="M348 60L367 60M361 54L367 60L361 66" stroke="#94A3B8" fill="none" stroke-width="1"/><rect x="367" y="40" width="76" height="40" rx="4" fill="{{accent}}" fill-opacity="0.18" stroke="{{accent}}" stroke-width="1"/><path d="M140 150c-18 0-28-12-28-24s10-22 26-22c4-16 18-26 36-26 20 0 34 12 38 28 18 0 30 10 30 22s-12 22-28 22z" fill="none" stroke="#94A3B8" stroke-width="1"/><rect x="300" y="210" width="14" height="40" fill="none" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1"/><rect x="322" y="180" width="14" height="70" fill="none" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1"/><rect x="344" y="195" width="14" height="55" fill="none" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1"/><rect x="366" y="155" width="14" height="95" fill="none" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1"/><rect x="388" y="170" width="14" height="80" fill="none" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1"/><rect x="410" y="130" width="14" height="120" fill="{{accent}}" fill-opacity="0.25" stroke="{{accent}}" stroke-width="1"/><rect x="432" y="150" width="14" height="100" fill="none" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1"/><path d="M296 250H460M296 250V120" stroke="#94A3B8" stroke-width="1" fill="none"/><polyline points="306,196 328,166 350,181 372,141 394,156 416,116 438,136" fill="none" stroke="#0F172A" stroke-width="1.2"/><text x="448" y="292" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#55607A">IaC · CI/CD · dashboards</text></svg></div>
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Jun — Aug 2022 · Pasig City (Remote)</div>
+<div style="margin-top:6px;font:600 21px/1.25 'Space Grotesk',sans-serif">Cloud Engineer Intern · <a href="https://www.trendmicro.com/" style="color:{{accent}}">Trend Micro ↗</a></div>
+<ul class="bl">
+<li>Led a zero-downtime migration and upgrade of internal Apache Superset analytics platforms, maintaining continuous data visualization and dashboard integrity for internal engineering teams.</li>
+<li>Created AWS CloudFormation templates to provision cloud infrastructure as code, and co-engineered the CI/CD pipeline migration from CircleCI to GitHub Actions, reducing build and deployment overhead.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">CloudFormation</span><span class="tag">GitHub Actions</span><span class="tag">Apache Superset</span></div>
+</div>
+
+</div>
+</sc-if>
+<sc-if value="{{isAcademic}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:44px">
+<div><div style="display:flex;align-items:center;gap:12px;margin:0 0 24px"><span style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#55607A">Academic achievements</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<div style="border-left:1px solid #0F172A;margin-left:4px;display:flex;flex-direction:column;gap:36px">
+<div style="position:relative;padding-left:28px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">2023</div>
+<div style="margin-top:6px;font:600 20px/1.3 'Space Grotesk',sans-serif;max-width:700px">B.S. in Computer Science</div>
+<ul class="bl"><li>Graduated with great distinction (Magna cum laude)</li><li>Conferred by Saint Louis University (Baguio City, PH)</li></ul>
+<a class="lnk" href="https://www.slu.edu.ph/" style="display:inline-block;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">Saint Louis University ↗</a>
+</div>
+</div></div>
+<div><div style="display:flex;align-items:center;gap:12px;margin:0 0 24px"><span style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#55607A">Research work</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<div style="border-left:1px solid #0F172A;margin-left:4px;display:flex;flex-direction:column;gap:36px">
+<div style="position:relative;padding-left:28px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">2022</div>
+<div style="margin-top:6px;font:600 20px/1.3 'Space Grotesk',sans-serif;max-width:700px">Detection and Categorization of Hateful Speech in Social Media by Fine Tuning BERT Model for Multitask Classification</div>
+<ul class="bl"><li>Accepted into Computing Conference 2023 London, UK and was up for publication in Springer series “Lecture Notes in Networks and Systems.”</li><li>Challenges conventional approaches by introducing a hierarchical and multitask architecture for a single BERT model in the task of text classification.</li></ul>
+<a class="lnk" href="https://drive.google.com/file/d/1Rd3-cQgpCzxOvZ_D3MD1n9QL85T0NnFL/view?usp=sharing" style="display:inline-block;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">Paper ↗</a>
+</div>
+<div style="position:relative;padding-left:28px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">2023</div>
+<div style="margin-top:6px;font:600 20px/1.3 'Space Grotesk',sans-serif;max-width:700px">A Zero-Shot Approach to Upsampling Single Channel Speech Separation Using a Diffusion Model</div>
+<ul class="bl"><li>The study demonstrates the effectiveness of integrating a diffusion upscaling model for post-processing, showcasing the potential for practical applications in real-time audio separation in production environments.</li></ul>
+<a class="lnk" href="https://drive.google.com/file/d/1Cdlp6OPGYly_OmYrnLY8UAdu11pTSbx4/view?usp=sharing" style="display:inline-block;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">Paper ↗</a>
+</div>
+<div style="position:relative;padding-left:28px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">2023</div>
+<div style="margin-top:6px;font:600 20px/1.3 'Space Grotesk',sans-serif;max-width:700px">Extracting Topics and Sentiments from Baguio City Social Media Using BERTopic and Vader Lexicon-based Sentiment Analysis</div>
+<ul class="bl"><li>Accepted for presentation at the International Conference in IT Education (ICITE2023).</li><li>Developed an innovative approach to analyze social media data related to Baguio City, employing BERTopic for topic modeling and a customized VADER sentiment analysis with dual-language support.</li></ul>
+<a class="lnk" href="https://drive.google.com/file/d/1BTL9-er0tnToFYi3wlqAspClYw1i9S0h/view?usp=sharing" style="display:inline-block;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">Paper ↗</a>
+</div>
+</div></div>
+</div>
+</sc-if>
+<sc-if value="{{isFreelance}}" hint-placeholder-val="{{false}}">
+<div style="border-left:1px solid #0F172A;margin-left:4px;display:flex;flex-direction:column;gap:36px">
+<div style="position:relative;padding-left:28px">
+<span style="position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#FAFAF7;border:1px solid #0F172A;box-sizing:border-box"></span>
+<div style="font:400 12px 'IBM Plex Mono',monospace;color:#55607A">2022 — 2023</div>
+<div style="margin-top:6px;font:600 20px/1.3 'Space Grotesk',sans-serif;max-width:700px">Automated Data Extraction and Web Scraping</div>
+<ul class="bl"><li>Collaborated with a start-up to construct a database encompassing information on over a hundred thousand companies</li><li>Streamlined the data extraction process, seamlessly integrating the acquired information with the client's existing data infrastructure.</li></ul>
+<a class="lnk" href="https://www.upwork.com/freelancers/~0102edbe161edab32d" style="display:inline-block;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">View on Upwork ↗</a>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section id="projects" style="padding:48px clamp(20px,4vw,48px);border-bottom:1px solid #0F172A">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:32px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[03]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">Featured projects</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+
+<div class="card" style="position:relative;border:1px solid #0F172A;background:#FFFFFF;display:flex;flex-direction:column">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #0F172A;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase"><span>Project 01</span><span style="color:{{accent}}">Live</span></div>
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 10;background:#EEF1F5;border-bottom:1px solid #0F172A;display:flex;align-items:center;justify-content:center;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Tictactoe screenshot</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="font:600 21px/1.2 'Space Grotesk',sans-serif">Tictactoe</div>
+<p style="margin:0;font:400 14px/1.6 'Space Grotesk',sans-serif;color:#334155">A two player experience across multiple rooms, with live moves over WebSocket.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">SvelteKit</span><span class="tag">AWS</span></div>
+<div style="margin-top:auto;display:flex;gap:8px;padding-top:6px"><a class="lnk" href="https://github.com/chrisgabs/tictactoe2" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">GitHub</a><a class="lnk" href="https://game.cbayquen.com" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">Live demo</a></div>
+</div></div>
+
+<div class="card" style="position:relative;border:1px solid #0F172A;background:#FFFFFF;display:flex;flex-direction:column">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #0F172A;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase"><span>Project 02</span><span style="color:#55607A">Source</span></div>
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 10;background:#EEF1F5;border-bottom:1px solid #0F172A;display:flex;align-items:center;justify-content:center;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Gentoo screenshot</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="font:600 21px/1.2 'Space Grotesk',sans-serif">Gentoo</div>
+<p style="margin:0;font:400 14px/1.6 'Space Grotesk',sans-serif;color:#334155">A twitter clone integrated with an internally developed BERT hate speech classifier.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Golang</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">NextJS</span><span class="tag">PostgreSQL</span></div>
+<div style="margin-top:auto;display:flex;gap:8px;padding-top:6px"><a class="lnk" href="https://github.com/ABCD-EDU/gentoo-webapp" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">GitHub</a></div>
+</div></div>
+
+<div class="card" style="position:relative;border:1px solid #0F172A;background:#FFFFFF;display:flex;flex-direction:column">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #0F172A;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase"><span>Project 03</span><span style="color:#55607A">Source</span></div>
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 10;background:#EEF1F5;border-bottom:1px solid #0F172A;display:flex;align-items:center;justify-content:center;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Visualizer screenshot</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="font:600 21px/1.2 'Space Grotesk',sans-serif">Graph algorithms visualizer</div>
+<p style="margin:0;font:400 14px/1.6 'Space Grotesk',sans-serif;color:#334155">Dijkstra's path finding, DFS and BFS on a radially drawn graph.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Java</span><span class="tag">Swing</span></div>
+<div style="margin-top:auto;display:flex;gap:8px;padding-top:6px"><a class="lnk" href="https://github.com/ABCD-EDU/dijkstra-algorithm-visualizer" style="font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px">GitHub</a></div>
+</div></div>
+
+</div>
+<a class="lnk" href="#" style="display:inline-block;margin-top:28px;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:8px 12px;background:#FFFFFF">View all 13 projects →</a>
+</section>
+
+<section id="writing" style="padding:48px clamp(20px,4vw,48px) 64px">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:24px"><span style="font:500 12px 'IBM Plex Mono',monospace;color:{{accent}}">[04]</span><span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase">Writing</span><span style="flex:1;height:1px;background:#CBD2DC"></span></div>
+<p style="margin:0;font:400 14px 'IBM Plex Mono',monospace;color:#55607A">// coming soon: my two cents on all things</p>
+</section>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#0F766E","#1D4ED8","#B45309","#9D174D"]},"salt":{"editor":"int","default":0,"min":0,"max":9999,"step":1},"$preview":{"width":1280,"height":2560}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.t1 = setTimeout(() => this.setState({ built: true }), 150);
+this.t2 = setTimeout(() => this.setState({ settled: true }), 1100);
+this.onScroll = () => {
+if (this.lockUntil && Date.now() < this.lockUntil) return;
+const ids = ['about', 'work', 'projects', 'writing'];
+const thr = window.innerHeight / 3;
+let cur = 'about';
+for (const id of ids) {
+const el = document.getElementById(id);
+if (el && el.getBoundingClientRect().top <= thr) cur = id;
+}
+const doc = document.scrollingElement || document.documentElement;
+if (doc.scrollHeight > window.innerHeight + 8 && doc.scrollTop + window.innerHeight >= doc.scrollHeight - 4) cur = 'writing';
+if (cur !== (this.state || {}).active) this.setState({ active: cur });
+};
+document.addEventListener('scroll', this.onScroll, true);
+window.addEventListener('resize', this.onScroll);
+this.onScroll();
+}
+componentWillUnmount() {
+clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
+document.removeEventListener('scroll', this.onScroll, true);
+window.removeEventListener('resize', this.onScroll);
+}
+renderVals() {
+const s = this.state || {};
+const accent = this.props.accent ?? '#0F766E';
+let h = 0x811c9dc5;
+for (const ch of 'Christian Bayquen') { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+const seed = (s.seed ?? (h + (Number(this.props.salt) || 0))) >>> 0;
+const built = !!s.built;
+const settled = !!s.settled;
+const hx = s.hx ?? -9;
+const hy = s.hy ?? -9;
+const hex = accent.replace('#', '');
+const r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b = parseInt(hex.slice(4, 6), 16);
+const rgba = (a) => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+let t = seed >>> 0;
+const rnd = () => { t = (t + 0x6D2B79F5) >>> 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const p = (q) => rnd() < q;
+const half = [
+[0, 0, p(0.55), 1],
+[0, p(0.6), 1, 1],
+[0, 1, 0, 1],
+[0, 1, 1, p(0.5)],
+[0, p(0.3), p(0.7), 1],
+[p(0.3), 1, 1, 1],
+[1, 1, 1, p(0.85)]
+];
+const grid = half.map((q) => { const a = q.map((v) => !!v); return [a[0], a[1], a[2], a[3], a[2], a[1], a[0]]; });
+const cells = [];
+for (let y = 0; y < 7; y++) {
+for (let x = 0; x < 7; x++) {
+const on = grid[y][x];
+const d = Math.hypot(x - hx, y - hy);
+const near = d <= 1.6;
+const delay = settled ? 0 : Math.round(Math.hypot(x - 3, y - 3) * 45);
+let bg = 'transparent', op = 1, sc = 1, sh = 'none';
+if (on) {
+bg = accent;
+op = built ? 1 : 0;
+sc = built ? (near ? 1.12 : 1) : 0.3;
+if (near) sh = '0 0 0 3px ' + rgba(0.28);
+} else if (near) {
+bg = rgba(Math.max(0.08, 0.26 - d * 0.1));
+}
+cells.push({ bg, op, sc, sh, delay, enter: () => this.setState({ hx: x, hy: y }) });
+}
+}
+const active = s.active ?? 'about';
+const tab = s.tab ?? 'work';
+const tabs = [['work', 'Work'], ['academic', 'Academic'], ['freelance', 'Freelance']].map(([id, label]) => ({
+label,
+selected: tab === id,
+color: tab === id ? accent : '#55607A',
+line: tab === id ? accent : 'transparent',
+pick: () => this.setState({ tab: id })
+}));
+const navItems = [['about', 'About', '01'], ['work', 'Experience', '02'], ['projects', 'Projects', '03'], ['writing', 'Writing', '04']].map(([id, label, num]) => ({
+href: '#' + id,
+label,
+marker: id === active ? num + ' ■' : num,
+color: id === active ? accent : '#55607A',
+go: () => {
+this.lockUntil = Date.now() + 900;
+this.setState({ active: id });
+clearTimeout(this.t3);
+this.t3 = setTimeout(() => this.onScroll && this.onScroll(), 950);
+}
+}));
+return {
+cells,
+navItems,
+tabs,
+isWork: tab === 'work',
+isAcademic: tab === 'academic',
+isFreelance: tab === 'freelance',
+accent,
+leave: () => this.setState({ hx: -9, hy: -9 }),
+regen: () => {
+clearTimeout(this.t1); clearTimeout(this.t2);
+this.setState({ seed: Math.floor(Math.random() * 4294967296), built: false, settled: false });
+this.t1 = setTimeout(() => this.setState({ built: true }), 60);
+this.t2 = setTimeout(() => this.setState({ settled: true }), 1000);
+}
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+# Redesign plan: "Blueprint" direction
+
+Goal: implement the approved Blueprint design in this SvelteKit site, keeping the flat, minimal, thin-line feel.
+
+Source of truth for the visuals: the "Portfolio redesign directions" design canvas, board **B. Blueprint** (link in chat, https://claude.ai/artifact/PjjCyqNnjABiTgEmJa7Piw). A copy of that board's source is saved at `docs/design/blueprint.dc.html` so it can be read without opening the canvas. It is a reference for markup, copy, colors and behavior, not code to paste: it uses a custom `{{hole}}` template syntax.
+
+This plan builds on `REFACTOR_PLAN.md` (structure and dependency upgrades). Read both before starting.
+
+## 1. Recommended order
+
+1. **`REFACTOR_PLAN.md` Phase 0** (safety net: baseline, Playwright, lint).
+2. **`REFACTOR_PLAN.md` Phase 1** (split `+page.svelte` into components, extract icons).
+3. **`REFACTOR_PLAN.md` Phase 3 steps 1 to 3** (safe updates, Svelte 4 to 5, bits-ui and shadcn). Tailwind 4 stays optional.
+4. **This plan, phases A to H.** New code is written for Svelte 5 (runes) so nothing has to be migrated twice.
+
+Why this order: the redesign replaces most of the markup, so doing the structural refactor and the Svelte 5 migration first means the new components start on the final stack. The existing screenshot baseline will *intentionally* stop matching once the redesign starts; from then on compare against the design instead (see Phase H).
+
+If you would rather see the new look sooner, the alternative is to skip step 3 and write the redesign in Svelte 4 syntax, then let the Svelte 5 migration tool convert it. This works, but costs one extra review pass.
+
+## 2. Design spec
+
+### Tokens
+| Token | Value | Use |
+| --- | --- | --- |
+| background | `#FAFAF7` | page and panels |
+| grid lines | `rgba(15,23,42,.045)`, 32px squares | page background pattern |
+| ink | `#0F172A` | headings, borders, corner marks |
+| text | `#334155` | body copy |
+| muted | `#55607A` | secondary text, dates, labels |
+| line | `#CBD2DC` | hairlines, tag borders |
+| surface | `#FFFFFF` | tags, buttons, cards |
+| accent | `#0F766E` (teal) | active nav, links, highlights, hover |
+| status | `#16A34A` | "Ready to connect" square |
+
+The accent is one constant (CSS variable `--accent`), used for every hover and highlight. All text pairs above meet 4.5:1 contrast on their backgrounds; keep it that way if colors change.
+
+### Type
+- **Space Grotesk** (400, 500, 600, 700) for headings and body.
+- **IBM Plex Mono** (400, 500) for labels, dates, tags, nav, buttons.
+- Replaces Inter (`tailwind.config.js` currently sets `fontFamily.sans` to Inter). Use `font-display: swap`; self-hosting (for example `@fontsource`) is preferred over the Google Fonts link.
+
+### Layout
+- Centered container, max width 1280px, 1px ink borders on its left and right edges, on top of the grid background.
+- Two columns: left pane 280 to 320px, right pane fluid (`min-width: 0`).
+- At 900px and up the left pane is `position: sticky; top: 0; height: 100vh` (use `100svh` on mobile browsers), with the identity and nav at the top and the four link buttons (Resume, GitHub, LinkedIn, Email) pinned to the bottom of the viewport. The pane scrolls internally if the window is very short.
+- Below 900px the panes stack and the left pane scrolls with the page.
+
+### Left pane (top to bottom)
+1. Badge: green square plus "Ready to connect" (mono, uppercase, bordered).
+2. Name "Christian Bayquen" (700, about 40px, tight tracking), role "Software Engineer at Angkas", "Philippines · PH" in mono. The inline tech icon row and the "I love automation..." tagline are **removed**.
+3. Tech stack summary with two labeled groups:
+   - Languages: Golang, Java, Python, JavaScript, SQL.
+   - Technologies: GCP, PostgreSQL, Redis, Kafka, Kubernetes, AWS, Docker, Git.
+4. Section nav: About 01, Work 02, Projects 03, Writing 04 (mono, uppercase, hairline rows).
+5. Bottom: Resume, GitHub, LinkedIn, Email as bordered mono buttons.
+
+### Section header
+`[01]` in accent, label in mono uppercase, then a hairline filling the rest of the row.
+
+### Behaviors
+- **Nav active state.** The active item is accent-colored with a `■` after its number. Clicking an item sets it active immediately and smooth-scrolls to the section; while that scroll runs, scroll-spy is paused for about 900ms so the highlight does not flicker. While scrolling, the active section is the last one whose top has passed one third of the viewport height; at the very bottom of the page it is always Writing. Add `aria-current="true"` on the active link.
+  - Implement as a Svelte action or a small store using `IntersectionObserver` (replaces the current `getBoundingClientRect` scroll handler, which also never removes its listeners).
+- **Hover.** Bordered buttons, nav links and project card borders all switch to the accent (text and border) on hover. No dark fill and no white text.
+- **Pixel avatar** (About section, replaces the photo):
+  - 7 by 7 grid, 196px square box with 10px padding and 3px gaps, corner marks on the box.
+  - Shape: a head-and-shoulders template, mirrored left to right from 4 columns. Fixed parts: eye gaps, a narrow neck, wide shoulders. Random parts (per seed): hair on top, cheek/chin cells, shoulder edges.
+  - Template rows (columns 0 to 3, mirrored; `p(x)` is true with probability x):
+    `[0,0,p(.55),1]`, `[0,p(.6),1,1]`, `[0,1,0,1]`, `[0,1,1,p(.5)]`, `[0,p(.3),p(.7),1]`, `[p(.3),1,1,1]`, `[1,1,1,p(.85)]`.
+  - Seed: initial view is always derived from the name "Christian Bayquen" with FNV-1a, plus an optional integer `salt` (default 0) for picking a different starting avatar. PRNG: mulberry32.
+  - Build-in on load: filled cells scale from 0.3 and fade in, delayed by `distance from center * 45ms`.
+  - Cursor glow: cells within 1.6 cells of the pointer get a soft accent halo and scale 1.12; empty cells nearby get a faint accent tint.
+  - Click: the whole avatar is a `<button>` that picks a new random seed and replays the build-in. Title "Click to regenerate". No caption.
+  - `prefers-reduced-motion`: skip build-in and glow animation, keep click regeneration.
+- **Work backgrounds.** Each work entry has a thin-line SVG on its right side (38% width), 20% opacity at rest, 38% on entry hover (350ms ease), faded to transparent toward the text with a CSS mask, `aria-hidden`, `pointer-events: none`, hidden below 760px:
+  - Angkas: H3-style hexagon grid with a few shaded accent clusters (demand), a dashed route and driver dots.
+  - Oracle: product-structure tree with lifecycle chevrons (PLM).
+  - Trend Micro: four-step pipeline, cloud outline, small bar and line dashboard.
+  - Entries without an `art` value (for example the hidden SubicBayNews entry if it is ever shown again) simply render without a background.
+  - Generate the hex grid in TypeScript (a `hexGrid.ts` helper) instead of shipping hundreds of hand-written polygons.
+
+### Sections
+- **About:** accent label, large statement ("Passionate about tackling challenges, automating processes, and building fun and meaningful applications."), one body paragraph, avatar on the right (wraps below on narrow screens). Left-aligned text, not justified.
+- **Experience** (nav label "Experience", id `work`): three tabs under the section header, **Work**, **Academic**, **Freelance** (mono uppercase, active tab in accent with a 2px underline; use real `role="tablist"`, `role="tab"`, `aria-selected`, and arrow-key support). The Work tab is a vertical timeline with a 1px ink rule on the left and square nodes (current role filled accent, others outlined). Each entry: mono date and location, `Role · Company ↗` (company is an accent link), bullets (with nested bullets), tags. The Academic tab has two labeled groups, "Academic achievements" (B.S. in Computer Science, Magna cum laude, Saint Louis University) and "Research work" (three papers, each with a year, bullets and a Paper link button). The Freelance tab has the Upwork data-extraction entry and a "View on Upwork" button. All tabs use the same timeline styling; only the Work tab has line-art backgrounds.
+- **Projects:** three cards in an auto-fit grid (min 240px), 1px ink border, four small square corner marks, a header bar ("PROJECT 01" and Live or Source), 16:10 image area, title, description, tags, bordered link buttons. Then "View all 13 projects →". Keep the existing image gallery/carousel inside the 16:10 area; the design only draws a placeholder there.
+- **Writing:** "// coming soon: my two cents on all things" in mono.
+
+### 2.1 Mobile layout (below 900px; mockup board "B4. Mobile (390px)")
+- Single column, no sticky sidebar. Top block, in order: badge, name, role, "Philippines · PH", tech stack groups (Languages, Technologies), then the four link buttons (Resume, GitHub, LinkedIn, Email) wrapped in a row. The block is as tall as its content, not a full-screen intro.
+- A **sticky horizontal section nav** sits directly under it: four equal items (About, Work, Projects, Writing), mono uppercase 11px, the active item in accent with a 2px accent underline. Same scroll-spy and click behavior as desktop.
+- Experience tabs (Work, Academic, Freelance) stay as a row under the section header.
+- Sections use 20px side padding; section headers, tags, buttons and corner marks are unchanged.
+- About: statement (22px), paragraph, then the pixel avatar centered below the text.
+- Work: the same timeline and bullets; **the line-art backgrounds are hidden** (below 760px).
+- Projects: one card per row. Writing unchanged.
+- Hover effects do not apply on touch; the avatar still regenerates on tap.
+
+## 3. Content changes
+
+Source for copy: the updated resume (uploaded in chat) and the design file.
+
+### 3.1 Keep the JSON-per-section workflow, with one uniform hide/show flag
+
+The site is edited by changing JSON files in `src/lib/content/` (one per section). That stays. What exists today, so we do not guess:
+- There is **no manual hide/show flag** in the current JSON. The `"visible"` field on every item in `projects-archive/data.json` is *runtime filter state*: `routes/projects/+page.svelte` overwrites it whenever a language filter is toggled, so setting it by hand would not stick.
+- `"lastElement"` in `work-experience/data.json` is a layout flag (the timeline's last item has no bottom rule); the page already computes the same thing from the list index.
+
+New convention for every content JSON file:
+- Each item may have `"hidden": true`. If the field is missing or `false` the item is shown. Hidden items stay in the file, so showing them again is a one-word edit.
+- One helper, `src/lib/content/visibleItems.ts`, filters a list with `item.hidden !== true`. Every section renders through it, so no component needs its own check.
+- The projects archive keeps its filter state, but it moves out of the JSON shape: compute `matchesFilter` in the page (derived value) so it can never collide with `hidden`. Remove `"visible"` from the JSON.
+- Remove `lastElement` from the JSON and use CSS (`:last-child`) or the list index instead.
+- The same flag applies to every item in: work, featured projects, archive projects, academic achievements, research work, and freelance.
+- Tech stack lists are plain strings, so to hide one, delete it from the array. (If you later want a flag there too, switch an entry to `{ "name": "Kafka", "hidden": true }` and have the helper accept both forms.)
+
+### 3.2 Specific edits
+
+1. **Work data** (`src/lib/content/main-page/work-experience/data.json`): change the shape to:
+   `{ company, url, role, start, end, location, bullets: [{ text, children?: string[] }], tags: string[], art?: "hex" | "plm" | "pipeline", hidden?: boolean }`
+   - Angkas: Software Engineer, May 2024 to present, Makati City (Hybrid). Resume bullets: core backend systems (with 4 sub-bullets), production stabilization (with 3 sub-bullets), top-performing individual contributor.
+   - Oracle: Associate Applications Engineer, Jun 2023 to May 2024, Makati City (Hybrid). 3 bullets.
+   - Trend Micro: Cloud Engineer Intern, Jun to Aug 2022, Pasig City (Remote). 2 bullets. Tags include CloudFormation and GitHub Actions.
+   - **SubicBayNews: keep the entry in the JSON but set `"hidden": true`** (decision: removed from the site, kept for later).
+   - **Academic and Freelance** (`academic-experience/data.json`, `freelance-experience/data.json`) stay as they are, rendered in the new tabs. Add year fields (`year`) to the academic and research items so the timeline can show them; today the year is inside the title text (for example "(2022)"). Fix the typo "seamleassly" in the freelance entry (should be "seamlessly").
+2. **Tech stack data:** new `src/lib/content/main-page/tech-stack.json` with `languages` and `technologies` arrays (lists in section 2). Kafka is included on the site; it is **not** on the current resume PDF.
+3. **Resume PDF:** replace `static/resume_bayquen.pdf` with the new resume (done in the repo working tree already; commit it with the rest). It does not mention Kafka, so re-export it from your resume source when you add Kafka there.
+4. **Email:** the Email button keeps the site's address, `cbayquen.dev@gmail.com` (not the one on the resume).
+5. **Typos and bugs:** "Enginner" to "Engineer"; replace curly quotes in `target=”_blank”` with `target="_blank" rel="noopener noreferrer"`; "cliboard" in the copied-to-clipboard text.
+6. Remove the inline tech-icon row and the old "I love automation..." line from the header.
+7. **About copy:** use the shorter version from the design (statement plus one paragraph). The longer paragraphs are dropped.
+8. **Research and Education:** not added as sections.
+
+## 4. Implementation phases
+
+Each phase ends with `npm run check` and `npm run build` passing, one commit per sub-step, and a stop for review.
+
+### Phase A: Tokens and global styles
+- Add the tokens to `tailwind.config.js` (or the Tailwind 4 theme) and CSS variables in `src/app.css`, including `--accent`.
+- Install the fonts, drop Inter, set Space Grotesk as the sans family and IBM Plex Mono as mono.
+- Add the grid page background and base focus-visible ring (2px accent, offset 2px).
+- Shared primitives: `Tag.svelte`, `LinkButton.svelte` (bordered mono button), `CornerMarks.svelte`, `SectionHeader.svelte`.
+- Done when: a scratch page shows all primitives matching the design, including hover.
+
+### Phase B: Layout shell, sidebar, nav
+- `Sidebar.svelte` with identity, tech stack summary (from `tech-stack.json`), nav, and pinned link buttons; sticky behavior at 900px and up.
+- `src/lib/actions/scrollSpy.ts` plus `SideNav.svelte` with click and scroll highlight, `aria-current`, and the 900ms click lock.
+- Done when: highlight follows both clicks and scrolling, link buttons stay at the bottom of the viewport while the right pane scrolls, and keyboard navigation works.
+
+### Phase C: Content data
+- Update the JSON files as described in section 3, add `visibleItems.ts` and use it in every section, and remove `lastElement` and the archive's `visible` field from the JSON.
+- Add a unit test for `visibleItems` (missing flag, `false`, `true`).
+- Add TypeScript types for the new shapes in `src/lib/types.ts`.
+- Done when: existing pages still build with the new data shape (components adapted).
+
+### Phase D: About and pixel avatar
+- `AboutSection.svelte` and `PixelAvatar.svelte` following the avatar spec above, with a unit test for the pattern generator (same name and salt always gives the same grid; every seed has the eye gaps and shoulders).
+- Done when: the first view is the same on every load, click regenerates, glow and build-in match the design, and reduced motion is respected.
+
+### Phase E: Experience section
+- `ExperienceSection.svelte` with accessible tabs (Work, Academic, Freelance), `WorkEntry.svelte` (timeline, nested bullets, tags) and `AcademicEntry.svelte` / `FreelanceEntry.svelte` (or one shared `TimelineEntry.svelte`).
+- `src/lib/components/work-art/` with `HexGridArt`, `PlmTreeArt`, `PipelineArt`, and the `hexGrid.ts` helper; the opacity, mask, hover and hide-below-760px rules.
+- Done when: opacity levels and the hover fade match the design, text stays readable over the art, and the art is hidden on phones.
+
+### Phase F: Projects and Writing (including the mobile layout)
+- `ProjectCard.svelte` (corner marks, header bar, 16:10 gallery, tags, link buttons) and the "View all projects" link; `WritingSection.svelte`.
+- Done when: cards match the design at 1280, 1024, 768 and 390 widths.
+
+### Phase G: Projects archive page
+- `/projects` was not mocked up. Apply the same tokens, section header, card and tag styles to it, and propose a layout before building (a short plan or a mockup).
+
+### Phase H: QA and cleanup
+- Compare screenshots of `/` against the design at 1280, 1024, 768 and 390 widths (Playwright); review differences by eye and accept or fix.
+- Accessibility: axe scan, keyboard-only pass through nav, avatar button and links, check contrast of any color changed, verify `aria-current`, reduced motion, and that decorative SVGs are `aria-hidden`.
+- Performance: Lighthouse before and after (fonts, SVG weight, the 2MB gradient image in `static/`).
+- Update `CLAUDE.md` (stack, tokens, component layout) and delete unused components and icons.
+
+## 5. Decisions
+
+Answered:
+1. SubicBayNews: hidden on the site, kept in the JSON with `"hidden": true`.
+2. Research and Education: not added as sections.
+3. About copy: the shorter one from the design.
+4. Email: the site's address, `cbayquen.dev@gmail.com`.
+5. Kafka: added to the site's tech stack; resume PDF replaced with the new one.
+6. Mobile layout: mockup made (board "B4. Mobile (390px)"); spec in section 2.1.
+7. Hide/show: keep the JSON-per-section workflow with a uniform `hidden` flag (section 3.1).
+8. Academic and Freelance tabs: kept (shown in the design as tabs next to Work).
+
+Still open:
+- **Avatar salt.** Keep 0 (pure name seed) unless you pick another value.
+- **Tailwind 4 upgrade:** before this plan (cleaner token setup) or skip for now?
+- **Dark mode** does not exist today and is out of scope.
+
+## 6. Suggested prompts for Claude Code
+
+- "Read CLAUDE.md, REFACTOR_PLAN.md and REDESIGN_PLAN.md. Do Phase A only. Show me the diff before committing."
+- "Do Phase B. Use docs/design/blueprint.dc.html as the visual reference. Stop when check and build pass."
+- Repeat one phase at a time, reviewing each diff like a pull request.
