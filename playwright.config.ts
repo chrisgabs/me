@@ -24,6 +24,7 @@ export default defineConfig({
     projects: [
         { name: "mobile", use: { viewport: { width: 390, height: 844 } } },
         { name: "tablet", use: { viewport: { width: 768, height: 1024 } } },
+        { name: "laptop", use: { viewport: { width: 1024, height: 768 } } },
         { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
     ],
     // Tests run against the production build, not the dev server.
