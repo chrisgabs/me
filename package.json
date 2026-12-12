@@ -2,6 +2,9 @@
     "name": "me",
     "version": "0.0.1",
     "private": true,
+    "engines": {
+        "node": "25.x || 26.x"
+    },
     "scripts": {
         "dev": "vite dev",
         "build": "vite build",
