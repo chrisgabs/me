@@ -1,16 +1,18 @@
 <script lang="ts">
-    import type { Snippet } from "svelte";
     import Tag from "$lib/components/blueprint/Tag.svelte";
     import BulletList from "$lib/components/experience/BulletList.svelte";
     import TimelineNode from "$lib/components/experience/TimelineNode.svelte";
+    import WorkArtLayer from "$lib/components/experience/work-art/WorkArtLayer.svelte";
     import type { WorkItem } from "$lib/types";
 
-    let { item, art }: { item: WorkItem; art?: Snippet } = $props();
+    let { item }: { item: WorkItem } = $props();
 </script>
 
 <!-- isolate: the line-art layer (z-index -1) stays behind this entry's text only. -->
 <li class="relative isolate pl-7">
-    {@render art?.()}
+    {#if item.art}
+        <WorkArtLayer art={item.art} />
+    {/if}
     <TimelineNode current={item.end === "Present"} />
     <p class="font-mono text-[12px] font-normal leading-[normal] text-subtle">
         {item.start} — {item.end}{item.location ? ` · ${item.location}` : ""}
