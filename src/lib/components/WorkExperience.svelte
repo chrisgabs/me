@@ -25,8 +25,8 @@
         </div>
         <div>
             <h3 class="mb-1 flex-wrap">
-                <span class=" font-bold text-lg leading-normal sm:text-xl md:text-lg"
-                    >{title}
+                <span class=" font-bold text-lg leading-normal sm:text-xl md:text-lg">
+                    {title}
                     {#if companyWebsite !== ""}
                         <a
                             href={companyWebsite}

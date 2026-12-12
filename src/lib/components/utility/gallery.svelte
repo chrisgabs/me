@@ -72,10 +72,11 @@
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    ><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path
-                        d="M21 7.8V3m0 0h-4.8M21 3l-6 6"
-                    /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg
                 >
+                    <path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path
+                        d="M21 7.8V3m0 0h-4.8M21 3l-6 6"
+                    /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" />
+                </svg>
             </div>
         {/if}
     </Carousel.Root>
@@ -130,8 +131,10 @@
                                 stroke="currentColor"
                                 stroke-width="1.5"
                                 stroke-linecap="round"
-                                stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg
+                                stroke-linejoin="round"
                             >
+                                <path d="m15 18-6-6 6-6" />
+                            </svg>
                         </button>
                         <button
                             class="p-1 px-2 flex items-center justify-center bg-white rounded-lg opacity-70 border border-b-2 border-gray-400 hover:opacity-100"
@@ -150,8 +153,10 @@
                                 stroke="currentColor"
                                 stroke-width="1.5"
                                 stroke-linecap="round"
-                                stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg
+                                stroke-linejoin="round"
                             >
+                                <path d="m9 18 6-6-6-6" />
+                            </svg>
                         </button>
                     </div>
                 {/if}
@@ -169,8 +174,10 @@
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        class="lucide lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg
+                        class="lucide lucide-x"
                     >
+                        <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+                    </svg>
                 </Dialog.Close>
             </Carousel.Root>
         </Dialog.Content>

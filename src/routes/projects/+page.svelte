@@ -95,8 +95,10 @@
                 stroke-width="1"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-move-left"><path d="M6 8L2 12L6 16" /><path d="M2 12H22" /></svg
+                class="lucide lucide-move-left"
             >
+                <path d="M6 8L2 12L6 16" /><path d="M2 12H22" />
+            </svg>
             Home
         </a>
         <h1 class="text-4xl font-bold tracking-tight">Projects Archive</h1>
