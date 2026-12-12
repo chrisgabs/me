@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.cn{position:absolute;width:7px;height:7px;background:#FAFAF7;border:1px solid #0F172A}
+.tag{font:400 12px 'IBM Plex Mono',monospace;border:1px solid #CBD2DC;background:#FFFFFF;padding:3px 8px;color:#334155}
+.lnk{transition:color .15s,border-color .15s}
+.lnk:hover{color:var(--acc,#0F766E);border-color:var(--acc,#0F766E)}
+.post{transition:border-color .15s}
+.post:hover{border-color:var(--acc,#0F766E)}
+.post:hover .pt{color:var(--acc,#0F766E)}
+.toc a:hover{color:var(--acc,#0F766E)}
+.pr h2{display:flex;align-items:center;gap:14px;margin:56px 0 20px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;scroll-margin-top:24px}
+.pr h2 .n{color:var(--acc,#0F766E)}
+.pr h2:after{content:'';flex:1;height:1px;background:#CBD2DC}
+.pr h3{margin:36px 0 12px;font:600 22px/1.3 'Space Grotesk',sans-serif;letter-spacing:-0.01em;scroll-margin-top:24px}
+.pr p{margin:0 0 18px;font:400 17px/1.75 'Space Grotesk',sans-serif;color:#334155}
+.pr ul,.pr ol{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pr ul li{position:relative;padding-left:20px;font:400 17px/1.7 'Space Grotesk',sans-serif;color:#334155}
+.pr ul li:before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;background:#0F172A}
+.pr ol{counter-reset:s}
+.pr ol li{position:relative;padding-left:32px;font:400 17px/1.7 'Space Grotesk',sans-serif;color:#334155;counter-increment:s}
+.pr ol li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:3px;font:500 12px 'IBM Plex Mono',monospace;color:var(--acc,#0F766E)}
+.pr code{font:400 14px 'IBM Plex Mono',monospace;background:#F1F5F9;border:1px solid #CBD2DC;padding:1px 6px;color:#0F172A}
+.pr strong{color:#0F172A;font-weight:600}
+.cb{position:relative;margin:8px 0 26px;background:#FFFFFF;border:1px solid #0F172A}
+.cb .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid #0F172A;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:#FAFAF7}
+.cb pre{margin:0;padding:16px 18px;overflow-x:auto;font:400 13px/1.7 'IBM Plex Mono',monospace;color:#0F172A}
+.k{color:var(--acc,#0F766E)}
+.s{color:#92400E}
+.c{color:#55607A}
+.f{font-weight:500}
+.tb{margin:8px 0 26px;overflow-x:auto;border:1px solid #0F172A;background:#FFFFFF}
+.tb table{border-collapse:collapse;width:100%;min-width:520px}
+.tb th{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:9px 12px;border-bottom:1px solid #0F172A;background:#FAFAF7}
+.tb td{font:400 15px/1.5 'Space Grotesk',sans-serif;color:#334155;padding:9px 12px;border-bottom:1px solid #CBD2DC;vertical-align:top}
+.tb td:first-child{font:500 13px 'IBM Plex Mono',monospace;color:#0F172A}
+.tb tr:last-child td{border-bottom:0}
+.slot{background:#EEF1F5;border:1px solid #CBD2DC;display:flex;align-items:center;justify-content:center;font:400 12px 'IBM Plex Mono',monospace;color:#55607A}
+@media (max-width:899px){.rail{display:none}}
+</style>
+</helmet>
+<div style="--acc:{{accent}};background-color:#FAFAF7;background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);background-size:32px 32px;color:#0F172A;font-family:'Space Grotesk',system-ui,sans-serif;min-height:5400px;box-sizing:border-box;padding:0 clamp(12px,3vw,40px)">
+<div style="position:sticky;top:0;z-index:20;height:3px;background:#CBD2DC"><div style="height:3px;width:{{progress}}%;background:{{accent}}"></div></div>
+<div style="max-width:1280px;margin:0 auto;background:#FAFAF7;border-left:1px solid #0F172A;border-right:1px solid #0F172A;min-height:5400px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(20px,4vw,48px);border-bottom:1px solid #0F172A">
+<a class="lnk" href="#" style="display:inline-flex;align-items:center;gap:8px;font:500 12px 'IBM Plex Mono',monospace;border:1px solid #0F172A;padding:6px 10px;background:#FFFFFF">← All writing</a>
+<a href="/" style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase">Christian Bayquen</a>
+</div>
+<header style="padding:40px clamp(20px,4vw,48px);border-bottom:1px solid #0F172A">
+<div style="display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12px 'IBM Plex Mono',monospace;color:{{accent}};margin-bottom:18px"><span>2025-11-16</span><span style="color:#55607A">7 min read</span></div>
+<h1 style="margin:0;max-width:880px;font:600 40px/1.15 'Space Grotesk',sans-serif;letter-spacing:-0.02em">Building a Real-Time Geospatial Supply and Demand Tracker with Redis ZSET</h1>
+<p style="margin:16px 0 0;max-width:680px;font:400 18px/1.6 'Space Grotesk',sans-serif;color:#334155">Counting supply and demand across thousands of H3 cells with one Redis sorted set per location, in Go.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:20px"><span class="tag">Redis</span><span class="tag">Go</span><span class="tag">H3</span><span class="tag">Backend</span></div>
+</header>
+<div style="display:flex;flex-wrap:wrap;gap:32px;padding:48px clamp(20px,4vw,48px) 64px">
+<aside class="rail" style="flex:0 0 240px;box-sizing:border-box;padding:0 24px 0 0">
+<div style="position:sticky;top:32px">
+<div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#55607A;margin-bottom:14px">On this page</div>
+<nav class="toc" style="display:flex;flex-direction:column;border-left:1px solid #CBD2DC">
+<sc-for list="{{toc}}" as="t" hint-placeholder-count="5"><a href="{{t.href}}" style="padding:7px 0 7px 14px;margin-left:-1px;border-left:2px solid {{t.line}};font:400 14px/1.4 'Space Grotesk',sans-serif;color:{{t.color}}">{{t.label}}</a></sc-for>
+</nav>
+<a class="lnk" href="#" style="display:inline-block;margin-top:28px;font:500 11px 'IBM Plex Mono',monospace;border:1px solid #CBD2DC;padding:6px 10px;background:#FFFFFF;color:#55607A">↑ Back to top</a>
+</div>
+</aside>
+<article style="flex:1 1 520px;min-width:0">
+
+<div class="pr" style="max-width:720px">
+<section id="problem" style="margin-top:0">
+<div style="position:relative;border:1px solid #0F172A;background:#FFFFFF;padding:18px 20px">
+<span class="cn" style="left:-4px;top:-4px"></span><span class="cn" style="right:-4px;top:-4px"></span><span class="cn" style="left:-4px;bottom:-4px"></span><span class="cn" style="right:-4px;bottom:-4px"></span>
+<div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:{{accent}};margin-bottom:8px">Problem</div>
+<p style="margin:0;font:500 18px/1.55 'Space Grotesk',sans-serif;color:#0F172A">Build a high-performance read/write system capable of monitoring count-based metrics across thousands of geospatial locations.</p>
+</div>
+</section>
+
+<h2 id="introduction"><span class="n">[01]</span>Introduction</h2>
+<p>Real-time geospatial systems are difficult to build because they demand low-latency reads, high-throughput writes, and a consistent way to maintain state across large geographic areas. In my case, I needed to track different types of countable units, commonly referred to as supply and demand, across thousands of locations, with continuous updates occurring every second. Traditional relational databases were not designed to handle this level of write volume while maintaining strict latency requirements.</p>
+<p>Redis, and in particular Redis Sorted Sets (ZSET), became the core foundation of the solution. In this blog, I will walk through how I implemented a real-time geospatial tracking system in Go using Redis ZSET, why the data model fits this use case, and some of the key lessons learned throughout the process.</p>
+<p>My goal is to provide a practical guide for engineers who may be implementing something similar.</p>
+
+<h2 id="setup"><span class="n">[02]</span>The Setup and Assumptions</h2>
+<ul>
+<li>There will be 4 major entities in the system as visualized in this diagram:</li>
+</ul>
+<figure style="margin:8px 0 26px"><div class="slot" data-picture-slot style="aspect-ratio:16 / 8">system diagram</div><figcaption style="margin-top:8px;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Fig. 1 The four entities in the system</figcaption></figure>
+<ul>
+<li>We will be focusing on the application's implementation and how it interfaces with the three other components.</li>
+<li>The system is event-driven. A Go application consumes events from a message broker such as Kafka or RabbitMQ.</li>
+<li>Each event represents a change in the state of a unit. The event model resembles the following:</li>
+</ul>
+<div class="tb"><table><thead><tr><th>Attribute</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td>id</td><td>uuid</td><td>Unique identifier of the unit</td></tr>
+<tr><td>type</td><td>string</td><td>Logical category of the unit (e.g., vehicle, request, delivery-agent, etc.)</td></tr>
+<tr><td>longitude</td><td>float</td><td>Geographic coordinate</td></tr>
+<tr><td>latitude</td><td>float</td><td>Geographic coordinate</td></tr>
+<tr><td>action</td><td>string</td><td>Indicates whether the event adds or removes a unit (e.g., increase, decrease)</td></tr>
+</tbody></table></div>
+<p><strong>Sample event:</strong></p>
+<div class="cb"><div class="bar"><span>json</span><span style="color:#55607A">Copy</span></div><pre>{
+  <span class="k">"id"</span>: <span class="s">"0000000"</span>,
+  <span class="k">"type"</span>: <span class="s">"supply"</span>,
+  <span class="k">"longitude"</span>: <span class="s">"14.55855399312343"</span>,
+  <span class="k">"latitude"</span>: <span class="s">"121.02289384835474"</span>,
+  <span class="k">"action"</span>: <span class="s">"increase"</span>
+}</pre></div>
+<ul>
+<li>In some implementations, an event may omit latitude and longitude entirely and instead reference a location identifier directly. For this blog, I will include coordinates to demonstrate how geographic grouping is performed.</li>
+</ul>
+
+<h2 id="glossary"><span class="n">[03]</span>Glossary Context</h2>
+<p><strong>Real-time</strong></p>
+<ul>
+<li>A system that processes and updates information with minimal delay relative to when events occur.</li>
+<li>The threshold for what qualifies as "real-time" varies by use case. I will describe the specific performance requirements of this implementation in later sections.</li>
+</ul>
+<p><strong>Countable Units (Supply and Demand)</strong></p>
+<ul>
+<li>A unit representing any entity contributing to a metric. In ride-hailing scenarios, this might be available drivers (supply) and customer requests (demand).</li>
+<li>A single unit of one type may satisfy multiple units of another type, depending on business rules.</li>
+<li>For the purpose of this system, the only requirement is the ability to answer a simple question: for a given location, how many units of each type are currently present?</li>
+</ul>
+
+<h2 id="tools"><span class="n">[04]</span>Tools Used</h2>
+<h3>Location Indexing</h3>
+<p>To aggregate real-time events by geographic area, I first needed a method to map coordinates to a consistent, indexable "location." I chose Uber's H3 system.</p>
+<ul>
+<li>H3 is a discrete global grid system that partitions the Earth into hexagonal cells.</li>
+<li>It provides a lightweight interface for converting latitude and longitude into an H3 index.</li>
+<li>Cell size can be tuned by selecting different H3 resolutions, allowing the system to operate at varying levels of geographic precision.</li>
+</ul>
+<figure style="margin:8px 0 26px"><div class="slot" data-picture-slot style="aspect-ratio:16 / 8;border-style:dashed">H3 diagram (placeholder)</div><figcaption style="margin-top:8px;font:400 12px 'IBM Plex Mono',monospace;color:#55607A">Fig. 2 H3 hexagonal cells at different resolutions</figcaption></figure>
+<h3>Database Layer</h3>
+<p>As described in the introduction, Redis served as the primary data store, with Redis Sorted Sets (ZSET) used to maintain the counts for each location.</p>
+<ul>
+<li>Redis is an in-memory key-value store optimized for high-throughput, low-latency operations, making it well-suited for real-time workloads.</li>
+<li>A ZSET stores unique members ordered by a numeric score.</li>
+<li>This ordering enables efficient increments, decrements, range queries, and filtered lookups, capabilities essential for tracking dynamic counts.</li>
+</ul>
+
+<h2 id="impl"><span class="n">[05]</span>Implementation Details</h2>
+<p>To simplify how we reason about the system, the application is divided into two conceptual layers: the application layer and the database layer. Each layer exposes a small set of interfaces that describe the behaviors required for real-time geospatial counting.</p>
+<h3>Application Interfaces</h3>
+<ul>
+<li><strong>RegisterUnit(ctx, event)</strong> accepts an incoming event, computes its location index, and forwards the update to the database layer.</li>
+<li><strong>GetReading(ctx, locationIndex)</strong> retrieves the current counts for all tracked metric types within a given location.</li>
+</ul>
+<h3>Mapping Events to Location Keys</h3>
+<p>Each incoming event contains enough information for the application to determine which location it belongs to. The process looks like:</p>
+<ol>
+<li>Extract latitude and longitude from the event.</li>
+<li>Compute the H3 cell index using the configured resolution.</li>
+<li>Use the resulting H3 index as the logical "location key".</li>
+</ol>
+<p>A simplified example:</p>
+<div class="cb"><div class="bar"><span>go</span><span style="color:#55607A">Copy</span></div><pre><span class="k">func</span> (s *Service) <span class="f">RegisterUnit</span>(ctx context.Context, e Event) <span class="k">error</span> {
+    idx := h3.<span class="f">FromGeo</span>(e.Latitude, e.Longitude, s.cfg.H3Resolution)
+    <span class="k">return</span> s.db.<span class="f">RegisterUnit</span>(ctx, idx, e.Type, e.Action)
+}</pre></div>
+<h3>Redis Schema and Data Model</h3>
+<p>The system uses one Redis ZSET per location. Each ZSET stores multiple metric types (e.g., supply, demand) as its members, and the score associated with each member represents the current count.</p>
+<div class="cb"><div class="bar"><span>text</span><span style="color:#55607A">Copy</span></div><pre>Key:   geo:{h3_index}
+Type:  ZSET
+Members:
+    metricType -&gt; score</pre></div>
+<p>This model works because <code>ZINCRBY</code> is atomic and ideal for high-volume increments, members are lightweight strings, and the same location key can support arbitrary metrics without schema migration.</p>
+<h3>Writing Counts</h3>
+<div class="cb"><div class="bar"><span>go</span><span style="color:#55607A">Copy</span></div><pre><span class="k">func</span> (r *RedisDB) <span class="f">RegisterUnit</span>(ctx context.Context, loc, metric, action <span class="k">string</span>) <span class="k">error</span> {
+    delta := <span class="s">1.0</span>
+    <span class="k">if</span> action == <span class="s">"decrease"</span> {
+        delta = <span class="s">-1.0</span>
+    }
+
+    <span class="k">return</span> r.client.<span class="f">ZIncrBy</span>(ctx, fmt.<span class="f">Sprintf</span>(<span class="s">"geo:%s"</span>, loc), delta, metric).<span class="f">Err</span>()
+}</pre></div>
+<p class="c" style="font:400 13px 'IBM Plex Mono',monospace;color:#55607A">// the board shows the first part of the article; the real post continues with GetReading, purging and the end-to-end flow</p>
+</div>
+<div style="max-width:720px;margin-top:64px;border-top:1px solid #0F172A;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">
+<a class="post lnk" href="#" style="flex:1 1 220px;padding:14px 16px;background:#FFFFFF;border:1px solid #0F172A"><span style="display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#55607A;margin-bottom:6px">← Previous</span><span class="pt" style="font:600 15px/1.3 'Space Grotesk',sans-serif">Sample: an earlier post</span></a>
+<a class="post lnk" href="#" style="flex:1 1 220px;padding:14px 16px;background:#FFFFFF;border:1px solid #0F172A;text-align:right"><span style="display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#55607A;margin-bottom:6px">Next →</span><span class="pt" style="font:600 15px/1.3 'Space Grotesk',sans-serif">Sample: a later post</span></a>
+</div>
+</article>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#0F766E","#1D4ED8","#B45309","#9D174D"]},"$preview":{"width":1280,"height":5400}}'>
+const TOC = [["introduction", "Introduction"], ["setup", "The Setup and Assumptions"], ["glossary", "Glossary Context"], ["tools", "Tools Used"], ["impl", "Implementation Details"]];
+class Component extends DCLogic {
+componentDidMount() {
+this.onScroll = () => {
+const doc = document.scrollingElement || document.documentElement;
+const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+const progress = Math.min(100, Math.max(0, Math.round((doc.scrollTop / max) * 100)));
+let cur = 'introduction';
+for (const [id] of TOC) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= window.innerHeight / 3) cur = id; }
+const st = this.state || {};
+if (cur !== st.active || progress !== st.progress) this.setState({ active: cur, progress });
+};
+document.addEventListener('scroll', this.onScroll, true);
+this.onScroll();
+}
+componentWillUnmount() { document.removeEventListener('scroll', this.onScroll, true); }
+renderVals() {
+const s = this.state || {};
+const accent = this.props.accent ?? '#0F766E';
+const active = s.active || 'introduction';
+return {
+accent,
+progress: s.progress || 0,
+toc: TOC.map(([id, label], i) => ({ href: '#' + id, label, num: '[' + String(i + 1).padStart(2, '0') + ']', color: id === active ? accent : '#55607A', line: id === active ? accent : 'transparent' }))
+};
+}
+}
+</script>
+</body>
+</html>

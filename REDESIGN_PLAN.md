@@ -101,7 +101,7 @@ The accent is one constant (CSS variable `--accent`), used for every hover and h
 - **About:** accent label, large statement ("Passionate about tackling challenges, automating processes, and building fun and meaningful applications."), one body paragraph, avatar on the right (wraps below on narrow screens). Left-aligned text, not justified.
 - **Experience** (nav label "Experience", id `work`): three tabs under the section header, **Work**, **Academic**, **Freelance** (mono uppercase, active tab in accent with a 2px underline; use real `role="tablist"`, `role="tab"`, `aria-selected`, and arrow-key support). The Work tab is a vertical timeline with a 1px ink rule on the left and square nodes (current role filled accent, others outlined). Each entry: mono date and location, `Role · Company ↗` (company is an accent link), bullets (with nested bullets), tags. The Academic tab has two labeled groups, "Academic achievements" (B.S. in Computer Science, Magna cum laude, Saint Louis University) and "Research work" (three papers, each with a year, bullets and a Paper link button). The Freelance tab has the Upwork data-extraction entry and a "View on Upwork" button. All tabs use the same timeline styling; only the Work tab has line-art backgrounds.
 - **Projects:** three cards in an auto-fit grid (min 240px), 1px ink border, four small square corner marks, a header bar ("PROJECT 01" and Live or Source), 16:10 image area, title, description, tags, bordered link buttons. Then "View all N projects →", where N is the number of visible archive items counted from the data (the design shows 13, the real count is 18 with SubicBayNews hidden). Keep the existing image gallery inside the 16:10 area; the design only draws a placeholder there. Clicking an image opens the lightbox in section 2.3.
-- **Writing:** "// coming soon: my two cents on all things" in mono.
+- **Writing:** the latest posts as cards (section 2.4), then "View all writing →". When there are no visible posts, show `// coming soon: my two cents on all things` in mono.
 
 ### 2.1 Mobile layout (below 900px; mockup board "B4. Mobile (390px)")
 - Single column, no sticky sidebar. Top block, in order: badge, name, role, "Philippines · PH", tech stack groups (Languages, Technologies), then the four link buttons (Resume, GitHub, LinkedIn, Email) wrapped in a row. The block is as tall as its content, not a full-screen intro.
@@ -110,7 +110,7 @@ The accent is one constant (CSS variable `--accent`), used for every hover and h
 - Sections use 20px side padding; section headers, tags, buttons and corner marks are unchanged.
 - About: statement (22px), paragraph, then the pixel avatar centered below the text.
 - Work: the same timeline and bullets; **the line-art backgrounds are hidden** (below 760px).
-- Projects: one card per row. Writing unchanged.
+- Projects: one card per row. Writing: same post card, the date and read time stack above the title (see section 2.4).
 - Hover effects do not apply on touch; the avatar still regenerates on tap.
 
 ### 2.2 Projects archive page (`/projects`), boards "B5. Projects archive" and "B6. Projects archive, mobile (390px)"
@@ -134,6 +134,48 @@ Source of truth: `docs/design/lightbox.dc.html` and `docs/design/lightbox-mobile
 - **Mobile stage.** Image fills the panel width (4:3). Under it: ← and → buttons with a "swipe or use the arrows" hint between them. Thumbnail strip is 64px per thumb and scrolls sideways. Horizontal swipe on the image goes to the next or previous image.
 - **Behavior.** Arrow keys, buttons and thumbnails change the image; navigation wraps at both ends. `Esc`, the ✕ button or a click on the dark area closes it. Lock body scroll while open and restore it on close. Move focus into the dialog on open (the close button), trap Tab inside it, and return focus to the thumbnail that opened it. `role="dialog"`, `aria-modal="true"`, `aria-label="Image viewer"`; thumbnails have `aria-label="Show image N"` and `aria-current` on the active one. `prefers-reduced-motion`: no animation.
 - **Component.** `src/lib/components/Lightbox.svelte` takes `images`, `title`, `index` (bindable) and `onclose`; one shared instance, opened from `ProjectCard` and the archive card. Preload the neighbouring images. Reuse the existing gallery images as they are.
+
+### 2.4 Writing section on the home page (board "B1 Blueprint", section [04]; also on the mobile board)
+- Section header `[04] Writing`, then the **latest 3 visible posts** (newest first) as cards, 12px apart. The design shows one real post.
+- **Post card** (an `<a>` to `/writing/<slug>`): white, 1px ink border, 18px padding. Left: date in mono accent (`2025-11-16`, 96px column). Middle: title (600, 20px, goes accent on hover), description (14px, `#334155`), tag chips. Right: `7 min read →` in mono muted, no wrap. Below 560px the date and read time stack above the title. Border goes accent on hover.
+- Under the cards: `// more posts on the way` (mono 13px muted, shown when fewer than 3 posts exist) and a bordered "View all writing →" button, linking to `/writing`.
+
+### 2.5 Writing index page `/writing` (board "B9. Writing index (/writing)")
+Source of truth: `docs/design/writing-index.dc.html`.
+- Same shell as the archive page: grid background, bordered 1280px container, no sidebar. Header: "← Home" button, `h1` "Writing" (40px) with a teal count `[N]`, and an intro line ("Notes on the systems I build: what worked, what did not, and what I would do differently.").
+- **Tag filter row** under the header: label "Filter", then chips `All` plus every tag found in visible posts (from the posts' front matter). One active chip at a time: accent border and fill, white text. Right side: `shown / total`. Filter state is component state, never in the content.
+- **List:** posts grouped by year (year label in teal mono with a hairline), newest first, in a column max 980px wide. Each row is the same post card as in 2.4. Empty result: `// no posts with this tag yet`.
+- The "Sample" entries in the board are layout placeholders only; do not ship them.
+
+### 2.6 Blog post page `/writing/[slug]` (boards "B10. Blog post (desktop)" and "B11. Blog post (mobile, 390px)")
+Source of truth: `docs/design/post.dc.html` and `docs/design/post-mobile.dc.html`. The reference article is the Redis ZSET post (`Redis_SDR.md`).
+- **Chrome.** A 3px reading-progress bar sticky at the very top (accent fill over `#CBD2DC`, width follows scroll). Top bar: "← All writing" bordered button on the left, site name (mono, uppercase) on the right.
+- **Header.** Mono meta line: date in accent, then `N min read` muted. `h1` (40px desktop, 28px mobile, 600, tracking -0.02em, max 880px), the description as a standfirst (18px, 16px on mobile, max 680px), and tag chips. Bottom border 1px ink.
+- **Body layout.** Desktop: article column (max 720px) with a sticky 240px "On this page" rail beside it, shown from 900px up. The rail lists the article's `h2` headings with a 1px left rule; the current section is accent-colored with a 2px accent left border (scroll-spy: the last heading whose top is above one third of the viewport). A small "↑ Back to top" button sits under it. Mobile: no rail; the same list appears as a bordered "On this page" box above the article, with `[01]` numbers.
+- **Prose styles** (all inside `.prose`, never global):
+  - `h2`: mono 12px uppercase with an accent counter `[01]` (CSS counter) and a trailing hairline, 56px above and 20px below, `scroll-margin-top: 24px`.
+  - `h3`: Space Grotesk 600, 22px.
+  - Paragraphs and list items: 17px / 1.75, `#334155`. Bullet lists use 6px ink squares; numbered lists use accent mono counters (`01`, `02`).
+  - Inline code: mono 14px, `#F1F5F9` background, 1px `#CBD2DC` border.
+  - **Code blocks:** white, 1px ink border, a header bar with the language in mono caps and a "Copy" button (copies the code and shows "Copied" for 1.5s); body mono 13px / 1.7, horizontal scroll. Highlighting uses only the site palette: keywords accent, strings `#92400E`, comments `#55607A`, function names weight 500.
+  - **Tables:** 1px ink border, header row mono uppercase on `#FAFAF7`, hairline row dividers, first column mono, horizontal scroll below 520px.
+  - **Figures:** image (or the gray slot while there is none) with a mono caption (`Fig. N ...`) from the image's alt text.
+  - **Callout:** a first `## Problem` section is rendered as a bordered white box with four corner marks and an accent mono label instead of a numbered heading.
+  - `---` renders as a hairline rule.
+- **Footer.** A top border and two bordered cards, "← Previous" and "Next →" (older and newer visible posts), with accent hover. Omit a card when there is none.
+- **Meta.** `<title>` is the post title plus the site name; `<meta name="description">` from the description; Open Graph tags from title and description.
+
+### 2.7 Writing content model and rendering
+- **Files.** One Markdown file per post in `src/lib/content/writing/<slug>.md`. The slug is the file name, kebab-case (for example `redis-zset-supply-demand-tracker.md`). Images live in `static/writing/<slug>/`.
+- **Front matter.** `title` (required), `description` (required, one sentence, used as the standfirst), `date` (required, `YYYY-MM-DD`), `tags` (optional list of strings), `hidden` (optional boolean, the same uniform flag as the JSON content; hidden posts are not listed or built). Reading time is computed at build time from the word count (200 words per minute, rounded up, code blocks counted at half weight). Posts sort by `date`, newest first.
+- **Rendering.** Build time only (no client Markdown parser): `gray-matter` for front matter, then a `unified` pipeline (`remark-parse`, `remark-gfm` for tables, `remark-rehype`, `rehype-slug`, `rehype-stringify`) with `shiki` for highlighting using a custom theme built from the palette above. A `src/lib/writing/` module exposes `getPosts()` (visible, sorted), `getPost(slug)` and `getAdjacent(slug)`. Pages load through `+page.server.ts` and set `export const prerender = true`.
+- **Authoring conventions handled by the pipeline:**
+  - Obsidian image embeds `![[Pasted image 2025.png]]` are converted to normal images pointing at `/writing/<slug>/<file>`; the caption comes from alt text when given as `![[file.png|Caption]]`.
+  - The headings list for the "On this page" rail is every `h2` (with `h3` as indented children only if there are more than 8 `h2`s).
+  - A first `## Problem` section becomes the callout.
+  - Empty table rows are dropped.
+  - Code fences without a language render as `text`.
+- **Known issues in the sample post to fix in the content, not in code:** the placeholder description "My first blog post", the typo "why theo data model", a second "Implementation Details" heading directly after a short interface list, a code fence containing only `[ Insert H3 diagram here ]`, and the missing image file for `Pasted image 20251206143957.png`.
 
 ## 3. Content changes
 
@@ -211,9 +253,16 @@ Each phase ends with `npm run check` and `npm run build` passing, one commit per
 - `Lightbox.svelte` per section 2.3, wired into the home project cards and the archive cards, with unit or component tests for index wrapping and keyboard handling.
 - Done when: filtering, expand and collapse all, and per-card toggles work; the archive matches boards B5 and B6 at 1280, 768 and 390px; the lightbox matches B7 and B8, works with keyboard only, locks scroll, restores focus, and respects reduced motion.
 
+### Phase G2: Writing section, index and posts (do this before Phase H)
+- `src/lib/writing/` (loader, pipeline, reading time, adjacent posts) per section 2.7, with unit tests for front matter validation, sorting, hidden posts, reading time and the Obsidian image conversion. Add `redis-zset-supply-demand-tracker.md` as the first post, with its front matter fixed.
+- `WritingSection.svelte` and `PostCard.svelte` (section 2.4), wired into the home page and replacing the coming-soon text; the "View all writing" link.
+- `/writing` index (`+page.svelte`, section 2.5) with the tag filter, and `/writing/[slug]` (section 2.6): `PostHeader`, `ReadingProgress`, `PostToc` (rail and mobile box, scroll-spy), prose styles, `CodeBlock` with copy button, the Problem callout, previous and next cards.
+- Sitemap or RSS is out of scope; add the two routes to the smoke test.
+- Done when: the three views match boards B1, B9, B10 and B11 at 1280, 768 and 390px; the post renders tables, code, lists, figures and the callout correctly; the rail highlights the section in view; filters work; hidden posts never appear; the pages are prerendered and `npm run build` passes.
+
 ### Phase H: QA and cleanup
 - Compare screenshots of `/` against the design at 1280, 1024, 768 and 390 widths (Playwright); review differences by eye and accept or fix.
-- Accessibility: axe scan, keyboard-only pass through nav, avatar button, filters, lightbox and links, check contrast of any color changed, verify `aria-current`, reduced motion, and that decorative SVGs are `aria-hidden`.
+- Accessibility: axe scan, keyboard-only pass through nav, avatar button, filters, lightbox, writing filters, the post rail and copy buttons, and links, check contrast of any color changed, verify `aria-current`, reduced motion, and that decorative SVGs are `aria-hidden`.
 - Performance: Lighthouse before and after (fonts, SVG weight, the 2MB gradient image in `static/`).
 - Update `CLAUDE.md` (stack, tokens, component layout) and delete unused components and icons.
 
