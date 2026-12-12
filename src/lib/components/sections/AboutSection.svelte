@@ -1,31 +1,30 @@
-<section id="about" class="content-section border-t md:pt-0 md:border-t-0">
-    <div class="mb-7 w-full">
-        <h2 class="font-bold text-2xl">About Me</h2>
-    </div>
-    <div class="block">
-        <figure title="hello :D" class="float-right mb-1 ml-5 mt-1 lg:ml-6">
-            <img
-                src="/about/me.webp"
-                alt={"me"}
-                class="border border-gray-400 h-40 w-40 md:h-44 md:w-44 lg:h-48 lg:w-48 grayscale-[30%] hover:grayscale-[10%] transition-all duration-300"
-            />
-        </figure>
-        <!-- <p class="mb-4 text-justify leading-relaxed">Greetings! I'm Christian, passionate about tackling challenges, automating processes, and building fun and meaningful applications. I am currently situated in the Philippines, where I find myself developing and maintaining enterprise applications for one of the globe's largest corporations.</p> -->
-        <p class="mb-4 text-justify leading-relaxed">
-            Greetings! I'm Christian, passionate about tackling challenges, automating processes, and building fun and
-            meaningful applications. I am currently situated in the Philippines, where I find myself building innovative
-            and scalable software solutions to improve transportation and create job opportunities for the Filipino
-            people.
-        </p>
-        <p class="mb-4 text-justify leading-relaxed">
-            Since printing out my first Hello World in the command line five years ago, I have been avidly learning and
-            thriving to stay at the forefront of technology. As I've written code to solve problems that my friends and
-            clients have been facing, I realized that my journey in tech is not just a profession but a passion that
-            fuels my curiosity and creativity. Programming isn't just a skill; it's a means of creating amazing things!
-        </p>
-        <p class="text-justify leading-relaxed">
-            I invite you to connect with me for exciting opportunities to collaborate and create impactful software
-            together.
-        </p>
+<script lang="ts">
+    import PixelAvatar from "$lib/components/about/PixelAvatar.svelte";
+    import SectionHeader from "$lib/components/blueprint/SectionHeader.svelte";
+</script>
+
+<section
+    id="about"
+    class="border-b border-ink px-5 py-10 min-[900px]:px-[clamp(20px,4vw,48px)] min-[900px]:pb-12 min-[900px]:pt-14"
+>
+    <SectionHeader number="01" label="About" class="mb-6 min-[900px]:mb-7" />
+    <div class="flex flex-wrap items-start gap-7 min-[900px]:gap-8">
+        <div class="min-w-0 flex-[1_1_320px]">
+            <p class="text-[22px] font-medium leading-[1.3] tracking-[-0.015em] min-[900px]:text-[26px]">
+                Passionate about tackling challenges, automating processes, and building fun and meaningful
+                applications.
+            </p>
+            <p
+                class="mt-[18px] text-[16px] font-normal leading-[1.65] text-copy min-[900px]:mt-[22px] min-[900px]:max-w-[560px]"
+            >
+                I'm currently situated in the Philippines, where I build innovative and scalable software solutions to
+                improve transportation and create job opportunities for the Filipino people. Connect with me to
+                collaborate and create impactful software together.
+            </p>
+        </div>
+        <!-- Beside the text on wide screens (pushed right); centred when it wraps below. -->
+        <div class="mx-auto w-[196px] flex-none">
+            <PixelAvatar />
+        </div>
     </div>
 </section>
