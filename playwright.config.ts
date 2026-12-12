@@ -1,6 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4173;
+// VITE_SHOW_HIDDEN_POSTS=1 builds hidden posts too (tests/writing.spec.ts); that build gets its own
+// port so it is never mistaken for, or reused as, the normal build.
+const SHOW_HIDDEN_POSTS = process.env.VITE_SHOW_HIDDEN_POSTS === "1";
+const PORT = SHOW_HIDDEN_POSTS ? 4174 : 4173;
 
 export default defineConfig({
     testDir: "tests",

@@ -18,7 +18,7 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - `npm run preview`: serve the production build
 - `npm run check`: svelte-kit sync + svelte-check (type check; must pass before finishing a task)
 - `npm run test:unit`: vitest (`src/**/*.test.ts`: avatar generator, hex grid, content shape, filters, lightbox navigation)
-- `npm run test:smoke`: Playwright smoke tests at 390, 768, 1024 and 1280: navigation and scroll-spy, email menu, resume, tabs, projects, the lightbox (keys, wrapping, focus trap, closing), the `/projects` archive (filters, expand and collapse, links, thumbnails)
+- `npm run test:smoke`: Playwright smoke tests at 390, 768, 1024 and 1280: navigation and scroll-spy, email menu, resume, tabs, projects, the lightbox (keys, wrapping, focus trap, closing), the `/projects` archive (filters, expand and collapse, links, thumbnails); `tests/writing.spec.ts` runs twice, first on a build with `VITE_SHOW_HIDDEN_POSTS=1` (port 4174: home card, `/writing` filter, the post page, Copy, "On this page"), then on the normal build (hidden posts stay out, the post URL is a 404)
 - `npm run test:a11y`: axe scan at all four widths (home tabs, email menu, lightbox, archive filtered and expanded); fails on serious or critical violations
 - `npm run test:screens:strict`: pixel-exact full-page screenshots at 390, 768, 1024 and 1280 against the local, gitignored baseline in `tests/screenshots/baseline/` (the pre-redesign images are in `baseline/pre-redesign/`). `npm run test:screens:update` rewrites the baseline; only do that for an intended visual change.
 - `npm run lint` (Prettier + ESLint; ESLint is at 0 problems, keep it there), `npm run format`
@@ -37,6 +37,8 @@ Personal portfolio site for Christian Bayquen (cbayquen.com). Static-ish content
 - `src/lib/actions/`: `eyeTracking`, `spotlight`, `autoplayWhenVisible`
 - `src/lib/navigation/`: section list and the `ScrollSpy` class (rAF scroll listener, click lock)
 - `src/lib/avatar/generate.ts`: deterministic pixel avatar (seeded from the name)
+- `src/lib/writing/`: the blog loader and Markdown pipeline (front matter validation, reading time, Obsidian image embeds, shiki highlighting, the Problem callout, the table of contents); posts are Markdown in `src/lib/content/writing/*.md`, rendered at prerender time only. `hidden: true` posts are left out of every build unless `VITE_SHOW_HIDDEN_POSTS=1` is set (see `docs/G2_NOTES.md`). Post images go in `static/writing/<slug>/`.
+- `src/routes/writing/`: the `/writing` index (tag filter) and `/writing/[slug]` post pages; `components/writing/` holds `PostCard`, the post header, rail, progress bar, previous and next cards, and `prose.css`
 - `src/lib/content/`: all site copy as JSON (`main-page/*/data.json`, `main-page/tech-stack.json`, `projects-archive/data.json`), plus `visibleItems` and `matchesFilters`. Types in `src/lib/types.ts`.
 - `src/lib/components/SEO.svelte`: SEO meta tags
 - `static/`: static assets, including the resume PDF (`/resume_bayquen.pdf`)

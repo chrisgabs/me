@@ -23,7 +23,7 @@ function collectErrors(page: Page) {
     return errors;
 }
 
-for (const path of ["/", "/projects"]) {
+for (const path of ["/", "/projects", "/writing"]) {
     test(`${path} loads without console errors`, async ({ page }) => {
         const errors = collectErrors(page);
         const response = await page.goto(path, { waitUntil: "load" });
