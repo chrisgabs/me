@@ -2,10 +2,10 @@
     // import { Button } from "$lib/components/ui/button";
     import { Badge } from "$lib/components/ui/badge";
     import * as Tabs from "$lib/components/ui/tabs";
-    import WorkExperience from "$lib/components/work-experience-element/+page.svelte";
-    import Experience from "$lib/components/generic-experience-element/+page.svelte";
-    import Project from "$lib/components/project-element/+page.svelte";
-    import ProjectViewMore from "$lib/components/projects-showmore-element/+page.svelte";
+    import WorkExperience from "$lib/components/WorkExperience.svelte";
+    import Experience from "$lib/components/Experience.svelte";
+    import Project from "$lib/components/Project.svelte";
+    import ProjectViewMore from "$lib/components/ProjectViewMore.svelte";
     import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
     import { Separator } from "$lib/components/ui/separator";
     import { onMount } from "svelte";
