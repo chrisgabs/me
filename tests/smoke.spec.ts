@@ -222,61 +222,117 @@ test.describe("/projects archive", () => {
         await page.waitForLoadState("networkidle");
     });
 
-    const rows = (page: import("@playwright/test").Page) => page.locator("main > ul > li");
+    type Page = import("@playwright/test").Page;
+    const cards = (page: Page) => page.locator("main article");
+    /** The count line: "Showing X of N" in the rail, "X / N" in the mobile toolbar. */
+    const count = (page: Page, shown: number) =>
+        page
+            .locator("p:visible")
+            .filter({ hasText: new RegExp(`^\\s*(Showing ${shown} of 18|${shown} / 18 projects shown)\\s*$`) });
 
-    async function openFilters(page: import("@playwright/test").Page) {
-        const toggle = page.getByRole("button", { name: /^Filters \(\d+\)/ });
+    /** Clicks a filter option's label (the checkbox itself is visually hidden). */
+    const option = (page: Page, name: string) =>
+        page.locator("label:visible").filter({ has: page.getByRole("checkbox", { name, exact: true }) });
+
+    /** Below 900px the filters sit in a panel behind the toolbar's "Filters +" button. */
+    async function openFilters(page: Page) {
+        const toggle = page.getByRole("button", { name: /^Filters [+−]/ });
         if (await toggle.isVisible()) {
             await toggle.click();
             await expect(toggle).toHaveAttribute("aria-expanded", "true");
         }
     }
 
-    test("filters show projects matching any selected option", async ({ page }) => {
-        await expect(rows(page)).toHaveCount(18);
-        await expect(page.getByText("Showing 18 of 18")).toBeVisible();
-        await openFilters(page);
-        const golang = page.getByRole("button", { name: "Golang", exact: true });
-        await golang.click();
-        await expect(golang).toHaveAttribute("aria-pressed", "true");
-        await expect(rows(page)).toHaveCount(4);
-        await page.getByRole("button", { name: "Java", exact: true }).click();
-        await expect(rows(page)).toHaveCount(10);
-        await expect(page.getByText("Showing 10 of 18")).toBeVisible();
-        await golang.click();
-        await expect(golang).toHaveAttribute("aria-pressed", "false");
-        await expect(rows(page)).toHaveCount(6);
-        await page.getByRole("button", { name: "Clear filters" }).click();
-        await expect(rows(page)).toHaveCount(18);
-        await expect(page.getByRole("button", { name: "Clear filters" })).toBeDisabled();
+    test("header shows the title, the visible count and the intro", async ({ page }) => {
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projects archive");
+        await expect(page.locator("header")).toContainText("[18]");
+        await expect(page.locator("header")).toContainText(
+            "Here are some of the projects I've been working on since I learned how to code.",
+        );
+        await expect(page.getByText("Subic Bay News")).toHaveCount(0);
     });
 
-    test("rows expand and collapse, one at a time and all at once", async ({ page }) => {
-        const first = rows(page)
-            .first()
-            .getByRole("button", { name: "Point of Sale System for Brew Coffee", exact: true });
+    test("filters show projects matching any checked option", async ({ page }) => {
+        await expect(cards(page)).toHaveCount(18);
+        await expect(count(page, 18)).toBeVisible();
+        await openFilters(page);
+        const golang = page.getByRole("checkbox", { name: "Golang", exact: true });
+        await option(page, "Golang").click();
+        await expect(golang).toBeChecked();
+        await expect(cards(page)).toHaveCount(4);
+        await option(page, "Java").click();
+        await expect(cards(page)).toHaveCount(10);
+        await expect(count(page, 10)).toBeVisible();
+        await expect(cards(page).first()).toContainText("01");
+        // Keyboard: Space toggles a focused checkbox.
+        await golang.focus();
+        await page.keyboard.press("Space");
+        await expect(golang).not.toBeChecked();
+        await expect(cards(page)).toHaveCount(6);
+        await page.getByRole("button", { name: /^Clear( filters)?$/ }).click();
+        await expect(cards(page)).toHaveCount(18);
+        await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(0);
+    });
+
+    test("the mobile filter button shows how many filters are on", async ({ page, viewport }) => {
+        test.skip((viewport?.width ?? 0) >= 900, "the toolbar is for widths below 900px");
+        const toggle = page.getByRole("button", { name: /^Filters [+−]/ });
+        await expect(toggle).toHaveText("Filters +");
+        await toggle.click();
+        await option(page, "Golang").click();
+        await option(page, "Research").click();
+        await expect(toggle).toHaveText("Filters − (2)");
+        await toggle.click();
+        await expect(option(page, "Golang")).toHaveCount(0);
+        await expect(toggle).toHaveText("Filters + (2)");
+    });
+
+    test("cards expand and collapse, one at a time and all at once", async ({ page }) => {
+        const first = page.getByRole("button", { name: /^01 Point of Sale System for Brew Coffee/ });
         await expect(first).toHaveAttribute("aria-expanded", "true");
+        // expandedByDefault: Brew and the three papers start open.
+        await expect(page.locator('main button[aria-expanded="true"]')).toHaveCount(4);
         await first.click();
         await expect(first).toHaveAttribute("aria-expanded", "false");
-        await expect(page.getByRole("button", { name: "Expand all" })).toBeVisible();
-        await page.getByRole("button", { name: "Expand all" }).click();
-        await expect(first).toHaveAttribute("aria-expanded", "true");
-        await page.getByRole("button", { name: "Collapse all" }).click();
-        await expect(page.locator('main [aria-expanded="true"]')).toHaveCount(0);
-        // Keyboard: Enter toggles a row.
+        const toggleAll = page.getByRole("button", { name: /^(Expand|Collapse) all$/ }).locator("visible=true");
+        await expect(toggleAll).toHaveText("Expand all");
+        await toggleAll.click();
+        await expect(page.locator('main button[aria-expanded="false"]')).toHaveCount(0);
+        await expect(toggleAll).toHaveText("Collapse all");
+        await toggleAll.click();
+        await expect(page.locator('main button[aria-expanded="true"]')).toHaveCount(0);
+        // Keyboard: Enter toggles a card.
         await first.focus();
         await page.keyboard.press("Enter");
         await expect(first).toHaveAttribute("aria-expanded", "true");
-        await expect(
-            rows(page)
-                .first()
-                .getByRole("link", { name: /on GitHub|live demo/ }),
-        ).toHaveCount(0);
-        await expect(rows(page).first()).toContainText("point of sale system for a small coffee shop");
+        await expect(cards(page).first()).toContainText("point of sale system for a small coffee shop");
     });
 
-    test("back link goes home", async ({ page }) => {
-        await page.getByRole("link", { name: "← cbayquen.com" }).click();
+    test("open cards link to GitHub and the live site or paper", async ({ page }) => {
+        const paper = cards(page).filter({ hasText: "Detection and Categorization of Hateful Speech" });
+        await expect(paper.getByRole("link", { name: "Paper ↗" })).toHaveAttribute("target", "_blank");
+        const tictactoe = cards(page).filter({ hasText: "Tictactoe" });
+        await tictactoe.getByRole("button", { name: /Tictactoe/ }).click();
+        await expect(tictactoe.getByRole("link", { name: "GitHub ↗" })).toBeVisible();
+        await expect(tictactoe.getByRole("link", { name: "Live site ↗" })).toBeVisible();
+    });
+
+    test("a thumbnail opens the lightbox at that image and focus returns to it", async ({ page }) => {
+        const thumb = page.getByRole("button", { name: "Open Point of Sale System for Brew Coffee image 3" });
+        await thumb.click();
+        const viewer = page.getByRole("dialog", { name: "Image viewer" });
+        await expect(viewer).toContainText("03 / 04 · Point of Sale System for Brew Coffee");
+        await page.keyboard.press("ArrowRight");
+        await expect(viewer).toContainText("04 / 04");
+        await page.keyboard.press("ArrowRight");
+        await expect(viewer).toContainText("01 / 04");
+        await page.keyboard.press("Escape");
+        await expect(viewer).toHaveCount(0);
+        await expect(thumb).toBeFocused();
+    });
+
+    test("back button goes home", async ({ page }) => {
+        await page.getByRole("link", { name: "← Home" }).click();
         await expect(page).toHaveURL(/\/$/);
     });
 });

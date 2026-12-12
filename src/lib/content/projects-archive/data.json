@@ -1,6 +1,6 @@
 {
     "title": "Projects archive",
-    "intro": "Here are some of the projects I've been working on since I've learned how to code.",
+    "intro": "Here are some of the projects I've been working on since I learned how to code.",
     "constants": {
         "languages": ["Golang", "JS/TS", "Python", "Java"],
         "tags": ["Research", "Algorithms", "Visualizer", "SvelteKit", "NextJS"]
