@@ -19,7 +19,10 @@
     </p>
     <h3 class="mt-[6px] text-[21px] font-semibold leading-[1.25]">
         {item.role} ·
+        <!-- External company site: resolve() is only for routes in this app. -->
+        <!-- eslint-disable svelte/no-navigation-without-resolve -->
         <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-accent">{item.company} ↗</a>
+        <!-- eslint-enable svelte/no-navigation-without-resolve -->
     </h3>
     <BulletList items={item.bullets} />
     <ul class="flex flex-wrap gap-[6px]" aria-label="Technologies">

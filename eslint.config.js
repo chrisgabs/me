@@ -36,4 +36,9 @@ export default ts.config(
             parserOptions: { parser: ts.parser },
         },
     },
+    {
+        // CommonJS config files (postcss.config.cjs) use require().
+        files: ["**/*.cjs"],
+        rules: { "@typescript-eslint/no-require-imports": "off" },
+    },
 );
