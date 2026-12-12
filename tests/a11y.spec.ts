@@ -40,21 +40,39 @@ test("home page menus and dialogs", async ({ page }) => {
     await settle(page);
     await page.locator("#email-trigger").click();
     await expect(page.getByRole("menu")).toBeVisible();
+    // Let the menu's 150ms fade-in finish: a half-faded label fails the contrast check.
+    await page.waitForTimeout(400);
     await scan(page, "email menu open");
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Open the Gentoo gallery" }).click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Image viewer" })).toBeVisible();
     await page.waitForTimeout(400);
-    await scan(page, "gallery dialog open");
+    await scan(page, "lightbox open");
 });
 
 test("projects archive", async ({ page }) => {
     await page.goto("/projects");
     await settle(page);
     await scan(page, "projects");
-    const toggle = page.getByRole("button", { name: /^Filters \(\d+\)/ });
+    const toggle = page.getByRole("button", { name: /^Filters [+−]/ });
     if (await toggle.isVisible()) await toggle.click();
-    await page.getByRole("button", { name: "Python", exact: true }).click();
+    await page
+        .locator("label:visible")
+        .filter({ has: page.getByRole("checkbox", { name: "Python", exact: true }) })
+        .click();
     await page.waitForTimeout(300);
     await scan(page, "projects, filtered");
+    await page
+        .getByRole("button", { name: /^(Expand|Collapse) all$/ })
+        .locator("visible=true")
+        .click();
+    await page.waitForTimeout(300);
+    await scan(page, "projects, all open");
+    await page
+        .getByRole("button", { name: /^Open .* image 1$/ })
+        .first()
+        .click();
+    await expect(page.getByRole("dialog", { name: "Image viewer" })).toBeVisible();
+    await page.waitForTimeout(400);
+    await scan(page, "projects, lightbox open");
 });

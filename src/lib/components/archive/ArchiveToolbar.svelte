@@ -24,7 +24,7 @@
         "border border-ink bg-surface px-3 py-2 font-mono text-[12px] font-medium text-ink transition-[color,border-color] duration-150 hover:border-accent hover:text-accent";
 </script>
 
-<div class="sticky top-0 z-[5] border-b border-ink bg-paper min-[900px]:hidden">
+<section aria-label="Filters" class="sticky top-0 z-[5] border-b border-ink bg-paper min-[900px]:hidden">
     <div class="flex items-center gap-2 px-5 py-3">
         <button
             type="button"
@@ -73,4 +73,4 @@
             Clear filters
         </button>
     </div>
-</div>
+</section>
