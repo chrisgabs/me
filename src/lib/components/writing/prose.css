@@ -1,0 +1,349 @@
+/*
+ * Post body styles (REDESIGN_PLAN 2.6; the .pr rules in docs/design/post.dc.html). Everything is scoped
+ * under .prose, which wraps the Markdown HTML built at prerender time. Colors are the site tokens;
+ * #F1F5F9 (inline code fill) is the one value from the plan without a token.
+ */
+
+.prose {
+    counter-reset: prose-h2;
+}
+
+.prose > :first-child {
+    margin-top: 0;
+}
+
+/* h2: [01] LABEL ———— (mono, accent counter, trailing hairline). */
+.prose h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 56px 0 20px;
+    font:
+        500 12px/normal "IBM Plex Mono",
+        monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    scroll-margin-top: 24px;
+    counter-increment: prose-h2;
+}
+
+.prose h2::before {
+    content: "[" counter(prose-h2, decimal-leading-zero) "]";
+    color: rgb(var(--accent));
+}
+
+.prose h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgb(var(--bp-line));
+}
+
+.prose h3 {
+    margin: 36px 0 12px;
+    font:
+        600 22px/1.3 "Space Grotesk",
+        sans-serif;
+    letter-spacing: -0.01em;
+    scroll-margin-top: 24px;
+}
+
+.prose p {
+    margin: 0 0 18px;
+    font:
+        400 17px/1.75 "Space Grotesk",
+        sans-serif;
+    color: rgb(var(--bp-copy));
+}
+
+.prose strong {
+    color: rgb(var(--bp-ink));
+    font-weight: 600;
+}
+
+.prose a {
+    color: rgb(var(--accent));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.prose ul,
+.prose ol {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.prose ul > li,
+.prose ol > li {
+    position: relative;
+    font:
+        400 17px/1.7 "Space Grotesk",
+        sans-serif;
+    color: rgb(var(--bp-copy));
+}
+
+/* Bullets: 6px ink squares. */
+.prose ul > li {
+    padding-left: 20px;
+}
+
+.prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    background: rgb(var(--bp-ink));
+}
+
+/* Numbered: 01, 02 in accent mono. */
+.prose ol {
+    counter-reset: prose-ol;
+}
+
+.prose ol > li {
+    padding-left: 32px;
+    counter-increment: prose-ol;
+}
+
+.prose ol > li::before {
+    content: counter(prose-ol, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font:
+        500 12px/normal "IBM Plex Mono",
+        monospace;
+    color: rgb(var(--accent));
+}
+
+/* Paragraphs inside list items (loose lists) and nested lists sit tight. */
+.prose li > p {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+}
+
+.prose li > ul,
+.prose li > ol {
+    margin: 8px 0 0;
+}
+
+.prose :not(pre) > code {
+    font:
+        400 14px/normal "IBM Plex Mono",
+        monospace;
+    background: #f1f5f9;
+    border: 1px solid rgb(var(--bp-line));
+    padding: 1px 6px;
+    color: rgb(var(--bp-ink));
+}
+
+.prose hr {
+    margin: 40px 0;
+    border: 0;
+    border-top: 1px solid rgb(var(--bp-line));
+}
+
+/* Code blocks: a bar with the language and Copy, then the highlighted code. */
+.prose .code-block {
+    position: relative;
+    margin: 8px 0 26px;
+    background: rgb(var(--bp-surface));
+    border: 1px solid rgb(var(--bp-ink));
+}
+
+.prose li .code-block {
+    margin: 10px 0 4px;
+}
+
+.prose .code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid rgb(var(--bp-ink));
+    background: rgb(var(--bp-paper));
+    font:
+        500 11px/normal "IBM Plex Mono",
+        monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(var(--bp-ink));
+}
+
+.prose .code-copy {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: rgb(var(--bp-subtle));
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.prose .code-copy:hover {
+    color: rgb(var(--accent));
+}
+
+.prose pre {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font:
+        400 13px/1.7 "IBM Plex Mono",
+        monospace;
+    color: rgb(var(--bp-ink));
+}
+
+.prose pre code {
+    font: inherit;
+}
+
+/* Tables: ink frame, mono header on paper, hairline rows, mono first column; scroll below 520px. */
+.prose .prose-table {
+    margin: 8px 0 26px;
+    overflow-x: auto;
+    border: 1px solid rgb(var(--bp-ink));
+    background: rgb(var(--bp-surface));
+}
+
+.prose table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 520px;
+}
+
+.prose th {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgb(var(--bp-ink));
+    background: rgb(var(--bp-paper));
+    font:
+        500 11px/normal "IBM Plex Mono",
+        monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.prose td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgb(var(--bp-line));
+    vertical-align: top;
+    font:
+        400 15px/1.5 "Space Grotesk",
+        sans-serif;
+    color: rgb(var(--bp-copy));
+}
+
+.prose td:first-child {
+    font:
+        500 13px/normal "IBM Plex Mono",
+        monospace;
+    color: rgb(var(--bp-ink));
+}
+
+.prose tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Figures: the image (or the gray slot while there is none) and a mono caption. */
+.prose figure {
+    margin: 8px 0 26px;
+}
+
+.prose figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgb(var(--bp-line));
+}
+
+.prose .figure-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 8;
+    background: rgb(var(--bp-tint));
+    border: 1px solid rgb(var(--bp-line));
+    font:
+        400 12px/normal "IBM Plex Mono",
+        monospace;
+    color: rgb(var(--bp-subtle));
+}
+
+.prose figcaption {
+    margin-top: 8px;
+    font:
+        400 12px/normal "IBM Plex Mono",
+        monospace;
+    color: rgb(var(--bp-subtle));
+}
+
+/* The Problem callout: a white box with corner marks and an accent label. */
+.prose .callout {
+    position: relative;
+    margin: 0 0 26px;
+    padding: 18px 20px;
+    border: 1px solid rgb(var(--bp-ink));
+    background: rgb(var(--bp-surface));
+    scroll-margin-top: 24px;
+}
+
+.prose .callout-corner {
+    position: absolute;
+    box-sizing: content-box;
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgb(var(--bp-ink));
+    background: rgb(var(--bp-paper));
+}
+
+.prose .callout-corner-tl {
+    left: -4px;
+    top: -4px;
+}
+
+.prose .callout-corner-tr {
+    right: -4px;
+    top: -4px;
+}
+
+.prose .callout-corner-bl {
+    left: -4px;
+    bottom: -4px;
+}
+
+.prose .callout-corner-br {
+    right: -4px;
+    bottom: -4px;
+}
+
+.prose .callout .callout-label {
+    margin: 0 0 8px;
+    font:
+        500 11px/normal "IBM Plex Mono",
+        monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--accent));
+}
+
+.prose .callout p:not(.callout-label) {
+    margin: 0;
+    font:
+        500 18px/1.55 "Space Grotesk",
+        sans-serif;
+    color: rgb(var(--bp-ink));
+}
+
+.prose .callout p:not(.callout-label) + p {
+    margin-top: 12px;
+}

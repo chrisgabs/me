@@ -123,3 +123,23 @@ Each entry: what was unclear, what I chose, why.
     (`// entries marked "Sample" are placeholders…`) and its sample entries are not shipped (plan 2.5).
 19. **Tag chip order:** "All", then tags in order of first use, newest post first (the design's script
     does the same over its list).
+20. **CodeBlock.** The plan names a `CodeBlock` component, but code blocks live inside the Markdown
+    HTML built at prerender time, where Svelte components cannot be mounted. The pipeline writes the
+    block (bar, language, Copy button, highlighted `<pre>`), and one `copyCode` action on the post body
+    handles every Copy button: it copies the code, shows "Copied" for 1.5s, and announces the result in
+    a live region. "Copy failed" shows if the clipboard is unavailable.
+21. **Rail between 900px and about 923px.** The design's flex values (rail `0 0 240px`, article
+    `1 1 520px`, 32px gap) make the article drop below the rail just above the 900px breakpoint. The
+    site keeps them on one row from 900px (`flex-nowrap`), so the article column narrows to about 500px
+    there instead.
+22. **"↑ Back to top"** links to `#top` (the top bar) rather than calling `scrollTo`, so keyboard focus
+    moves to the top as well. "On this page" links set `aria-current="location"` on the current
+    section and reuse the home page's `ScrollSpy` (same one-third rule, the last heading at the page
+    bottom, and a 900ms hold after a click).
+23. **Page title and meta:** `<title>` is "{post title} - Christian Bayquen" (the archive uses the same
+    dash style), plus `og:type`, `og:title`, `og:description`, `og:site_name` and
+    `article:published_time`. No og:image: none exists for posts yet.
+24. **Prose colors** use the site tokens, except the inline-code fill `#F1F5F9`, which the plan
+    specifies and which has no token; the code colors (`#92400E` and the others) are in the shiki theme.
+25. **Links inside posts** (none in the sample) are accent with an underline; the design does not show
+    one.
