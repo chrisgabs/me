@@ -148,3 +148,28 @@ test.describe("experience tabs", () => {
         await expect(page.locator("#panel-work")).not.toContainText("SubicBayNews");
     });
 });
+
+test.describe("featured projects", () => {
+    test("three cards and a link to the archive with its count", async ({ page }) => {
+        await page.goto("/");
+        await expect(page.locator("#projects article")).toHaveCount(3);
+        await expect(page.locator("#projects article").first()).toContainText("Project 01");
+        const viewAll = page.getByRole("link", { name: /^View all \d+ projects →$/ });
+        await expect(viewAll).toHaveAttribute("href", "/projects");
+        await viewAll.click();
+        await expect(page).toHaveURL(/\/projects$/);
+    });
+
+    test("gallery opens in a dialog and closes with Escape", async ({ page }) => {
+        await page.goto("/");
+        const opener = page.getByRole("button", { name: "Open the Gentoo gallery" });
+        await opener.click();
+        const dialog = page.getByRole("dialog", { name: "Gentoo gallery" });
+        await expect(dialog).toBeVisible();
+        // Opening moves focus into the dialog (its first button); Escape works from then on.
+        await expect(dialog.getByRole("button", { name: "Close ✕" })).toBeFocused();
+        await page.keyboard.press("Escape");
+        await expect(dialog).toHaveCount(0);
+        await expect(opener).toBeFocused();
+    });
+});

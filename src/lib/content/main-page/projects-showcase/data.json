@@ -25,7 +25,7 @@
     {
         "title": "Graph algorithms visualizer",
         "description": "Dijkstra's path finding, DFS and BFS on a radially drawn graph.",
-        "tags": ["Java", "Swing", "Visualizer"],
+        "tags": ["Java", "Swing"],
         "images": ["/project-images/graph/2.webm", "/project-images/graph/1.webp", "/project-images/graph/3.webp"],
         "githubLink": "https://github.com/ABCD-EDU/dijkstra-algorithm-visualizer",
         "liveLink": ""

@@ -1,33 +1,23 @@
 <script lang="ts">
-    import Project from "$lib/components/Project.svelte";
-    import ProjectViewMore from "$lib/components/ProjectViewMore.svelte";
-    import featuredProjectsData from "$lib/content/main-page/projects-showcase/data.json";
+    import { resolve } from "$app/paths";
+    import LinkButton from "$lib/components/blueprint/LinkButton.svelte";
+    import SectionHeader from "$lib/components/blueprint/SectionHeader.svelte";
+    import ProjectCard from "$lib/components/projects/ProjectCard.svelte";
+    import archiveData from "$lib/content/projects-archive/data.json";
+    import featuredData from "$lib/content/main-page/projects-showcase/data.json";
     import { visibleItems } from "$lib/content/visibleItems";
-    import type { FeaturedProject } from "$lib/types";
+    import type { ArchiveProject, FeaturedProject } from "$lib/types";
 
-    const featuredProjects = visibleItems<FeaturedProject>(featuredProjectsData);
+    const featured = visibleItems<FeaturedProject>(featuredData);
+    const archiveCount = visibleItems<ArchiveProject>(archiveData.data).length;
 </script>
 
-<section id="projects" class="content-section">
-    <div class="mb-7 w-full">
-        <h2 class="font-bold text-2xl">Featured Projects</h2>
-    </div>
-    <div>
-        <!-- <ol class="section-with-scrollbar flex flex-col gap-6 lg:flex-row lg:overflow-hidden lg:snap-x lg:pb-2 lg:hover:overflow-x-auto"> -->
-        <ol class="flex flex-col gap-6 xl:flex-row xl:flex-wrap xl:items-start">
-            {#each featuredProjects as project}
-                <Project
-                    title={project["title"]}
-                    images={project["images"]}
-                    description={project["description"]}
-                    tags={project["tags"]}
-                    githubLink={project["githubLink"]}
-                    liveLink={project["liveLink"]}
-                    galleryIsExpandable={project["galleryExpandable"]}
-                />
-                <!-- content here -->
-            {/each}
-            <ProjectViewMore />
-        </ol>
-    </div>
+<section id="projects" class="border-b border-ink px-5 py-12 min-[900px]:px-[clamp(20px,4vw,48px)]">
+    <SectionHeader number="03" label="Featured projects" class="mb-8" />
+    <ul class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6">
+        {#each featured as project, index (project.title)}
+            <li><ProjectCard {project} number={index + 1} /></li>
+        {/each}
+    </ul>
+    <LinkButton href={resolve("/projects")} size="lg" class="mt-7">View all {archiveCount} projects →</LinkButton>
 </section>
