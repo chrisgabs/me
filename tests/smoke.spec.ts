@@ -106,3 +106,45 @@ test.describe("home page navigation", () => {
         await expect(page.locator("#email-trigger")).toBeInViewport();
     });
 });
+
+test.describe("experience tabs", () => {
+    test.beforeEach(async ({ page }) => {
+        await page.goto("/");
+    });
+
+    test("clicking a tab shows its panel", async ({ page }) => {
+        await expect(page.locator("#panel-work")).toBeVisible();
+        await page.getByRole("tab", { name: "Academic" }).click();
+        await expect(page.getByRole("tab", { name: "Academic" })).toHaveAttribute("aria-selected", "true");
+        await expect(page.locator("#panel-academic")).toBeVisible();
+        await expect(page.locator("#panel-work")).toBeHidden();
+        await expect(page.locator("#panel-academic").getByRole("link", { name: "Paper ↗" })).toHaveCount(3);
+    });
+
+    test("arrow keys, Home and End move between tabs", async ({ page }) => {
+        const tab = (name: string) => page.getByRole("tab", { name });
+        await tab("Work").focus();
+        await page.keyboard.press("ArrowRight");
+        await expect(tab("Academic")).toBeFocused();
+        await expect(tab("Academic")).toHaveAttribute("aria-selected", "true");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("ArrowRight");
+        await expect(tab("Work")).toBeFocused(); // wraps around
+        await page.keyboard.press("ArrowLeft");
+        await expect(tab("Freelance")).toBeFocused();
+        await page.keyboard.press("Home");
+        await expect(tab("Work")).toHaveAttribute("aria-selected", "true");
+        await page.keyboard.press("End");
+        await expect(tab("Freelance")).toHaveAttribute("aria-selected", "true");
+        await expect(page.locator("#panel-freelance").getByRole("link", { name: "View on Upwork ↗" })).toBeVisible();
+        // Only the selected tab is in the Tab order.
+        await expect(page.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+    });
+
+    test("work shows three entries, current role first, SubicBayNews hidden", async ({ page }) => {
+        const entries = page.locator("#panel-work > ol > li");
+        await expect(entries).toHaveCount(3);
+        await expect(entries.first()).toContainText("Software Engineer · Angkas ↗");
+        await expect(page.locator("#panel-work")).not.toContainText("SubicBayNews");
+    });
+});

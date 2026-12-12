@@ -1,73 +1,106 @@
 <script lang="ts">
-    import * as Tabs from "$lib/components/ui/tabs";
-    import WorkExperience from "$lib/components/WorkExperience.svelte";
-    import ExperienceGroup from "$lib/components/sections/ExperienceGroup.svelte";
-    import workExperienceData from "$lib/content/main-page/work-experience/data.json";
-    import academicExperienceData from "$lib/content/main-page/academic-experience/data.json";
-    import freelanceExperienceData from "$lib/content/main-page/freelance-experience/data.json";
-    import type { AcademicExperience, TimelineItem, WorkItem } from "$lib/types";
+    import SectionHeader from "$lib/components/blueprint/SectionHeader.svelte";
+    import Timeline from "$lib/components/experience/Timeline.svelte";
+    import TimelineEntry from "$lib/components/experience/TimelineEntry.svelte";
+    import TimelineGroup from "$lib/components/experience/TimelineGroup.svelte";
+    import WorkEntry from "$lib/components/experience/WorkEntry.svelte";
+    import academicData from "$lib/content/main-page/academic-experience/data.json";
+    import freelanceData from "$lib/content/main-page/freelance-experience/data.json";
+    import workData from "$lib/content/main-page/work-experience/data.json";
     import { visibleItems } from "$lib/content/visibleItems";
+    import type { AcademicExperience, TimelineItem, WorkItem } from "$lib/types";
+    import { cn } from "$lib/utils";
 
-    // The WorkItem annotation checks the JSON shape; "art" is widened to string by the JSON import.
-    const workExperience = visibleItems(workExperienceData as WorkItem[]);
-    const academicExperience: AcademicExperience = academicExperienceData;
-    const freelanceExperience: TimelineItem[] = freelanceExperienceData;
+    // content.test.ts checks these files against the types ("art" is a plain string in the JSON import).
+    const work = visibleItems(workData as WorkItem[]);
+    const academic: AcademicExperience = academicData;
+    const freelance = visibleItems<TimelineItem>(freelanceData);
+
+    const TABS = [
+        { id: "work", label: "Work" },
+        { id: "academic", label: "Academic" },
+        { id: "freelance", label: "Freelance" },
+    ] as const;
+    type TabId = (typeof TABS)[number]["id"];
+
+    let selected: TabId = $state("work");
+    let tabButtons: HTMLButtonElement[] = $state([]);
+
+    /** Arrow keys move between tabs (wrapping), Home and End jump; the focused tab is selected. */
+    function onKeydown(event: KeyboardEvent, index: number) {
+        const last = TABS.length - 1;
+        const next =
+            event.key === "ArrowRight"
+                ? index === last
+                    ? 0
+                    : index + 1
+                : event.key === "ArrowLeft"
+                  ? index === 0
+                      ? last
+                      : index - 1
+                  : event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                      ? last
+                      : -1;
+        if (next === -1) return;
+        event.preventDefault();
+        selected = TABS[next].id;
+        tabButtons[next]?.focus();
+    }
 </script>
 
-<section id="work" class="content-section">
-    <div class="mb-7 w-full">
-        <h2 class="font-bold text-2xl">Experience</h2>
+<section id="work" class="border-b border-ink px-5 py-12 min-[900px]:px-[clamp(20px,4vw,48px)]">
+    <SectionHeader number="02" label="Experience" class="mb-8" />
+
+    <div
+        role="tablist"
+        aria-label="Experience"
+        class="-mt-2 mb-7 flex border-b border-line font-mono text-[12px] font-medium uppercase leading-[normal] tracking-[.06em] min-[900px]:mb-8"
+    >
+        {#each TABS as tab, index (tab.id)}
+            {@const active = selected === tab.id}
+            <button
+                bind:this={tabButtons[index]}
+                type="button"
+                role="tab"
+                id="tab-{tab.id}"
+                aria-selected={active}
+                aria-controls="panel-{tab.id}"
+                tabindex={active ? 0 : -1}
+                onclick={() => (selected = tab.id)}
+                onkeydown={(event) => onKeydown(event, index)}
+                class={cn(
+                    "-mb-px mr-5 border-b-2 py-[10px] uppercase",
+                    active ? "border-accent text-accent" : "border-transparent text-subtle",
+                )}
+            >
+                {tab.label}
+            </button>
+        {/each}
     </div>
 
-    <Tabs.Root value="work" class="min-w-auto">
-        <Tabs.List class="text-muted-foreground justify-start rounded-none bg-transparent p-0">
-            <Tabs.Trigger
-                value="work"
-                class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
-            >
-                Work
-            </Tabs.Trigger>
-            <Tabs.Trigger
-                value="school"
-                class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
-            >
-                Academic
-            </Tabs.Trigger>
-            <Tabs.Trigger
-                value="freelance"
-                class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
-            >
-                Freelance
-            </Tabs.Trigger>
-        </Tabs.List>
-        <Tabs.Content value="work">
-            <!-- <div class="mt-3 rounded-sm border shadow-sm p-4"> -->
-            <div class="mt-5">
-                <ol class="flex flex-col">
-                    {#each workExperience as experience, index}
-                        <WorkExperience
-                            datePeriod="{experience.start} — {experience.end}"
-                            title={experience.role}
-                            company={experience.company}
-                            companyWebsite={experience.url}
-                            description={experience.bullets.map((bullet) => bullet.text).join(" ")}
-                            tags={experience["tags"]}
-                            lastElement={index === workExperience.length - 1}
-                        />
-                    {/each}
-                </ol>
-            </div>
-        </Tabs.Content>
-        <Tabs.Content value="school">
-            <div class="flex flex-col gap-4 mt-5">
-                <ExperienceGroup label="Academic Achievements" items={academicExperience["academicAchievements"]} />
-                <ExperienceGroup label="Research Work" items={academicExperience["researchWork"]} />
-            </div>
-        </Tabs.Content>
-        <Tabs.Content value="freelance">
-            <div class="flex flex-col gap-4 mt-5">
-                <ExperienceGroup label="2022 - 2023" items={freelanceExperience} />
-            </div>
-        </Tabs.Content>
-    </Tabs.Root>
+    <!-- All panels stay in the page (for search engines and find-in-page); only the selected one shows. -->
+    <div role="tabpanel" id="panel-work" aria-labelledby="tab-work" hidden={selected !== "work"}>
+        <Timeline class="gap-10">
+            {#each work as item (item.company)}
+                <WorkEntry {item} />
+            {/each}
+        </Timeline>
+    </div>
+
+    <div role="tabpanel" id="panel-academic" aria-labelledby="tab-academic" hidden={selected !== "academic"}>
+        <div class="flex flex-col gap-11">
+            <TimelineGroup label="Academic achievements" items={visibleItems(academic.academicAchievements)} />
+            <TimelineGroup label="Research work" items={visibleItems(academic.researchWork)} />
+        </div>
+    </div>
+
+    <div role="tabpanel" id="panel-freelance" aria-labelledby="tab-freelance" hidden={selected !== "freelance"}>
+        <Timeline>
+            {#each freelance as item (item.title)}
+                <TimelineEntry {item} />
+            {/each}
+        </Timeline>
+    </div>
 </section>
