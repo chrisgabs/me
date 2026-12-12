@@ -48,13 +48,16 @@ function dropEmptyRows(tree: Root) {
     });
 }
 
-/** Wraps tables so they scroll sideways on narrow screens. */
+/**
+ * Wraps tables so they scroll sideways on narrow screens. The wrapper is focusable (like the code
+ * blocks' <pre>) so keyboard users can scroll it too.
+ */
 function wrapTables(tree: Root) {
     visit(tree, "element", (node, index, parent) => {
         if (node.tagName !== "table" || !parent || index === undefined) return;
         const wrapper = parent as Element;
         if (wrapper.type === "element" && String(wrapper.properties.className).includes("prose-table")) return;
-        parent.children[index] = el("div", { className: ["prose-table"] }, [node]);
+        parent.children[index] = el("div", { className: ["prose-table"], tabIndex: 0 }, [node]);
     });
 }
 

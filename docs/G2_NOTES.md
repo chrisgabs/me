@@ -143,3 +143,21 @@ Each entry: what was unclear, what I chose, why.
     specifies and which has no token; the code colors (`#92400E` and the others) are in the shiki theme.
 25. **Links inside posts** (none in the sample) are accent with an underline; the design does not show
     one.
+26. **Landmarks and keyboard scrolling (from an axe scan of the flagged build).** The normal build's
+    a11y suite cannot see a post, so I ran axe by hand on `/`, `/writing` and the post at 390, 768 and
+    1280 with hidden posts shown. Fixes: the post page's header and body are in `<main>`, with its top bar as
+    `<nav aria-label="Site">`. The `/writing` filter row moved inside `<main>`. Table wrappers get
+    `tabindex="0"`, as the code `<pre>`s already do, so a table that scrolls sideways at 390 can be
+    scrolled from the keyboard. After the fixes, axe reports no violations of any impact on those pages.
+27. **Filter chips transition** `color`, `background-color` and `border-color` together
+    (`transition-colors`). With only text and border transitioning, the chip that turned off briefly
+    showed white text on its new white fill.
+28. **Screenshots** are in `screenshots/g2/`, from a build with `VITE_SHOW_HIDDEN_POSTS=1`, at 390,
+    768 and 1280. They are not committed: `/screenshots/` is in `.git/info/exclude`, which is local.
+    - `home-writing-*`: the home Writing section
+    - `writing-index-*`: `/writing`, full page
+    - `writing-index-redis-*`: with the Redis chip on
+    - `post-*`: the post, full page; `post-top-*`: its first screen
+    - `design-*`: the design boards rendered at the same widths, for comparison. The 390 and 768 post
+      references use post-mobile.dc.html. Every 390/768 index reference uses the desktop board, since
+      there is no mobile one.

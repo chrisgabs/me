@@ -55,63 +55,65 @@
             </p>
         </header>
 
-        {#if data.posts.length > 0}
-            <div
-                role="group"
-                aria-label="Filter posts by tag"
-                class="flex flex-wrap items-center gap-2 border-b border-line px-5 py-5 min-[900px]:px-[clamp(20px,4vw,48px)]"
-            >
-                <span
-                    aria-hidden="true"
-                    class="mr-2 font-mono text-[11px] font-medium uppercase tracking-[.08em] text-subtle"
+        <main>
+            {#if data.posts.length > 0}
+                <div
+                    role="group"
+                    aria-label="Filter posts by tag"
+                    class="flex flex-wrap items-center gap-2 border-b border-line px-5 py-5 min-[900px]:px-[clamp(20px,4vw,48px)]"
                 >
-                    Filter
-                </span>
-                {#each chips as chip (chip)}
-                    {@const on = chip === active}
-                    <button
-                        type="button"
-                        aria-pressed={on}
-                        onclick={() => (active = chip)}
-                        class={cn(
-                            "border px-[10px] py-[5px] font-mono text-[12px] font-medium transition-[color,border-color] duration-150",
-                            on
-                                ? "border-accent bg-accent text-surface"
-                                : "border-line bg-surface text-ink hover:border-accent hover:text-accent",
-                        )}
+                    <span
+                        aria-hidden="true"
+                        class="mr-2 font-mono text-[11px] font-medium uppercase tracking-[.08em] text-subtle"
                     >
-                        {chip}
-                    </button>
-                {/each}
-                <p aria-live="polite" class="ml-auto font-mono text-[12px] text-subtle">
-                    {shown.length} / {data.posts.length} <span class="sr-only">posts shown</span>
-                </p>
-            </div>
-        {/if}
-
-        <main
-            class="box-content flex max-w-[980px] flex-col gap-8 px-5 pb-12 pt-5 min-[900px]:px-[clamp(20px,4vw,48px)] min-[900px]:pb-16 min-[900px]:pt-8"
-        >
-            {#if data.posts.length === 0}
-                <p class="font-mono text-[14px] text-subtle">// coming soon: my two cents on all things</p>
-            {:else if shown.length === 0}
-                <p class="font-mono text-[14px] text-subtle">// no posts with this tag yet</p>
+                        Filter
+                    </span>
+                    {#each chips as chip (chip)}
+                        {@const on = chip === active}
+                        <button
+                            type="button"
+                            aria-pressed={on}
+                            onclick={() => (active = chip)}
+                            class={cn(
+                                "border px-[10px] py-[5px] font-mono text-[12px] font-medium transition-colors duration-150",
+                                on
+                                    ? "border-accent bg-accent text-surface"
+                                    : "border-line bg-surface text-ink hover:border-accent hover:text-accent",
+                            )}
+                        >
+                            {chip}
+                        </button>
+                    {/each}
+                    <p aria-live="polite" class="ml-auto font-mono text-[12px] text-subtle">
+                        {shown.length} / {data.posts.length} <span class="sr-only">posts shown</span>
+                    </p>
+                </div>
             {/if}
-            {#each years as group (group.year)}
-                <section aria-labelledby="year-{group.year}">
-                    <div class="mb-4 flex items-center gap-[14px]">
-                        <h2 id="year-{group.year}" class="font-mono text-[12px] font-medium text-accent">
-                            {group.year}
-                        </h2>
-                        <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
-                    </div>
-                    <div class="flex flex-col gap-3">
-                        {#each group.posts as post (post.slug)}
-                            <PostCard {post} variant="index" />
-                        {/each}
-                    </div>
-                </section>
-            {/each}
+
+            <div
+                class="box-content flex max-w-[980px] flex-col gap-8 px-5 pb-12 pt-5 min-[900px]:px-[clamp(20px,4vw,48px)] min-[900px]:pb-16 min-[900px]:pt-8"
+            >
+                {#if data.posts.length === 0}
+                    <p class="font-mono text-[14px] text-subtle">// coming soon: my two cents on all things</p>
+                {:else if shown.length === 0}
+                    <p class="font-mono text-[14px] text-subtle">// no posts with this tag yet</p>
+                {/if}
+                {#each years as group (group.year)}
+                    <section aria-labelledby="year-{group.year}">
+                        <div class="mb-4 flex items-center gap-[14px]">
+                            <h2 id="year-{group.year}" class="font-mono text-[12px] font-medium text-accent">
+                                {group.year}
+                            </h2>
+                            <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            {#each group.posts as post (post.slug)}
+                                <PostCard {post} variant="index" />
+                            {/each}
+                        </div>
+                    </section>
+                {/each}
+            </div>
         </main>
     </div>
 </div>

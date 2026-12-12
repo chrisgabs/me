@@ -168,7 +168,7 @@ describe("rendering", () => {
 
     it("drops empty table rows and wraps tables", async () => {
         const { html } = await render("| a | b |\n| - | - |\n| 1 | 2 |\n|   |   |\n");
-        expect(html).toContain('<div class="prose-table"><table>');
+        expect(html).toContain('<div class="prose-table" tabindex="0"><table>');
         expect(html.match(/<tr>/g)).toHaveLength(2);
     });
 
