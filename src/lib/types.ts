@@ -56,5 +56,24 @@ export interface FeaturedProject {
     /** Missing means the Project component's default (expandable). */
     galleryExpandable?: boolean;
     githubLink: string;
+    /** Empty when there is no live demo; the card then says "Source". */
     liveLink: string;
+    hidden?: boolean;
+}
+
+/** An item in projects-archive/data.json (data). Filter state lives in the /projects page, not here. */
+export interface ArchiveProject {
+    title: string;
+    shortDescription: string;
+    longDescription: string;
+    tags: string[];
+    /** Values from constants.languages and constants.tags that this project matches. */
+    filterTags: string[];
+    images: string[];
+    galleryExpandable: boolean;
+    githubLink: string;
+    liveLink: string;
+    /** Open when the page loads (until "Expand/Collapse all" is used). */
+    expandedByDefault?: boolean;
+    hidden?: boolean;
 }

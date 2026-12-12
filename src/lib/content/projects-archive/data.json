@@ -19,7 +19,6 @@
             "galleryExpandable": true,
             "githubLink": "",
             "liveLink": "",
-            "visible": true,
             "expandedByDefault": true
         },
         {
@@ -32,7 +31,6 @@
             "galleryExpandable": true,
             "githubLink": "",
             "liveLink": "https://subicbaynews.com",
-            "visible": true,
             "expandedByDefault": true
         },
         {
@@ -51,8 +49,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/volunteer-management-system",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "PH Tech News Digest",
@@ -63,8 +60,7 @@
             "images": ["/project-images/news/1.webp"],
             "galleryExpandable": true,
             "githubLink": "",
-            "liveLink": "https://news.cbayquen.com",
-            "visible": true
+            "liveLink": "https://news.cbayquen.com"
         },
         {
             "title": "Gentoo",
@@ -79,8 +75,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/gentoo-webapp",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Tictactoe",
@@ -97,8 +92,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/tictactoe2-backend",
-            "liveLink": "https://game.cbayquen.com",
-            "visible": true
+            "liveLink": "https://game.cbayquen.com"
         },
         {
             "title": "Graph algorithms visualizer",
@@ -109,8 +103,7 @@
             "images": ["/project-images/graph/2.webm", "/project-images/graph/1.webp", "/project-images/graph/3.webp"],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/dijkstra-algorithm-visualizer",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Events management system",
@@ -125,8 +118,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/events-management-webapp-frontend",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Detection and Categorization of Hateful Speech in Social Media by Fine Tuning BERT Model for Multitask Classification (2022)",
@@ -138,7 +130,6 @@
             "galleryExpandable": false,
             "githubLink": "",
             "liveLink": "https://drive.google.com/file/d/1BTL9-er0tnToFYi3wlqAspClYw1i9S0h/view?usp=sharing",
-            "visible": true,
             "expandedByDefault": true
         },
         {
@@ -151,7 +142,6 @@
             "galleryExpandable": false,
             "githubLink": "",
             "liveLink": "https://drive.google.com/file/d/1Cdlp6OPGYly_OmYrnLY8UAdu11pTSbx4/view",
-            "visible": true,
             "expandedByDefault": true
         },
         {
@@ -164,7 +154,6 @@
             "galleryExpandable": false,
             "githubLink": "",
             "liveLink": "https://drive.google.com/file/d/1Rd3-cQgpCzxOvZ_D3MD1n9QL85T0NnFL/view?usp=sharing",
-            "visible": true,
             "expandedByDefault": true
         },
         {
@@ -180,8 +169,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/huffman-tree-visualizer",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Anagram Guessing Game",
@@ -197,8 +185,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/python-java-corba-application",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Me",
@@ -209,8 +196,7 @@
             "images": ["/project-images/me/1.webp"],
             "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/me",
-            "liveLink": "https://cbayquen.com",
-            "visible": true
+            "liveLink": "https://cbayquen.com"
         },
         {
             "title": "Scribe",
@@ -221,8 +207,7 @@
             "images": ["/project-images/gradient.webp"],
             "galleryExpandable": true,
             "githubLink": "",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Textra",
@@ -237,8 +222,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/textra-messaging-app",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Roots calculator",
@@ -249,8 +233,7 @@
             "images": ["/project-images/roots/1.webp", "/project-images/roots/2.webp", "/project-images/roots/3.webp"],
             "galleryExpandable": true,
             "githubLink": "https://github.com/chrisgabs/bracketing-open-num-methods?tab=readme-ov-file",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Vaccination Dashboard",
@@ -265,8 +248,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/baguio-vacc-dashboard",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         },
         {
             "title": "Calculator",
@@ -281,8 +263,7 @@
             ],
             "galleryExpandable": true,
             "githubLink": "https://github.com/ABCD-EDU/baguio-vacc-dashboard",
-            "liveLink": "",
-            "visible": true
+            "liveLink": ""
         }
     ],
     "inProgress": [

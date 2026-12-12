@@ -2,9 +2,10 @@
     import Project from "$lib/components/Project.svelte";
     import ProjectViewMore from "$lib/components/ProjectViewMore.svelte";
     import featuredProjectsData from "$lib/content/main-page/projects-showcase/data.json";
+    import { visibleItems } from "$lib/content/visibleItems";
     import type { FeaturedProject } from "$lib/types";
 
-    const featuredProjects: FeaturedProject[] = featuredProjectsData;
+    const featuredProjects = visibleItems<FeaturedProject>(featuredProjectsData);
 </script>
 
 <section id="projects" class="content-section">

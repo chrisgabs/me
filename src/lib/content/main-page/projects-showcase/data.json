@@ -1,7 +1,7 @@
 [
     {
         "title": "Tictactoe",
-        "description": "Developed in Golang and deployed on AWS, offers a two player experience concurrently across multiple rooms. The real-time feature enables players to observe live moves as participants drag their pieces during gameplay, facilitated through WebSocket technology.",
+        "description": "A two player experience across multiple rooms, with live moves over WebSocket.",
         "tags": ["Golang", "SvelteKit", "AWS"],
         "images": [
             "/project-images/tictactoe/1.mp4",
@@ -16,7 +16,7 @@
     },
     {
         "title": "Gentoo",
-        "description": "A twitter clone integrated with an internally developed BERT hate speech classifier. Employs multi-task text classification to assess hatefulness and targeted communities. Enables administrators to moderate the platform using our developed AI model.",
+        "description": "A twitter clone integrated with an internally developed BERT hate speech classifier.",
         "tags": ["Golang", "Python", "FastAPI", "PyTorch", "NextJS", "PostgreSQL"],
         "images": ["/project-images/gentoo/1.webp", "/project-images/gentoo/2.webp", "/project-images/gentoo/3.webp"],
         "githubLink": "https://github.com/ABCD-EDU/gentoo-webapp",
@@ -24,7 +24,7 @@
     },
     {
         "title": "Graph algorithms visualizer",
-        "description": "Visualize the following algorithms: Dijkstra's path finding, Depth-First Search, Breadth-First Search. Draws the graph in a radial manner given the graph’s edges and weights. Highlights the edges an algorithm visits while it is running.",
+        "description": "Dijkstra's path finding, DFS and BFS on a radially drawn graph.",
         "tags": ["Java", "Swing", "Visualizer"],
         "images": ["/project-images/graph/2.webm", "/project-images/graph/1.webp", "/project-images/graph/3.webp"],
         "githubLink": "https://github.com/ABCD-EDU/dijkstra-algorithm-visualizer",

@@ -6,6 +6,10 @@
     import { onMount } from "svelte";
     import projectsArchive from "$lib/content/projects-archive/data.json";
     import FilterOption from "$lib/components/utility/checkbox.svelte";
+    import { visibleItems } from "$lib/content/visibleItems";
+    import type { ArchiveProject } from "$lib/types";
+
+    const projects = visibleItems<ArchiveProject>(projectsArchive.data);
 
     let expanded: boolean = $state(true);
     let filtersPermanentlyOpen: boolean = $state(false);
@@ -155,7 +159,7 @@
 
         <content class="flex grow flex-col gap-6 pb-12 w-full md:w-[32rem] lg:w-[36rem] transition-all">
             <!-- TODO: Turn this into an accordion -->
-            {#each projectsArchive["data"] as project (project["title"])}
+            {#each projects as project (project.title)}
                 {#if isVisible(project)}
                     <ProjectSmall
                         bind:allCollapsibleOpen={expanded}

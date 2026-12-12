@@ -3,6 +3,8 @@
 import { describe, expect, it } from "vitest";
 import academic from "./main-page/academic-experience/data.json";
 import freelance from "./main-page/freelance-experience/data.json";
+import featured from "./main-page/projects-showcase/data.json";
+import archive from "./projects-archive/data.json";
 import work from "./main-page/work-experience/data.json";
 import { visibleItems } from "./visibleItems";
 import type { AcademicExperience, TimelineItem, WorkItem } from "$lib/types";
@@ -60,6 +62,24 @@ describe("academic and freelance data", () => {
                 expect(item.title, "the year is a separate field").not.toMatch(/\(\d{4}\)|achieved in/);
                 expect(item.year).toMatch(/^\d{4}( — \d{4})?$/);
             }
+        }
+    });
+});
+
+describe("project data", () => {
+    it("featured projects have a title, description, tags and images", () => {
+        for (const project of featured) {
+            expect(project.title).toBeTruthy();
+            expect(project.description.length, project.title).toBeLessThan(120);
+            expect(project.tags.length).toBeGreaterThan(0);
+            expect(project.images.length).toBeGreaterThan(0);
+        }
+    });
+
+    it("archive projects carry no filter state", () => {
+        for (const project of archive.data) {
+            expect(project, "filter state belongs to the page").not.toHaveProperty("visible");
+            expect(Array.isArray(project.filterTags), project.title).toBe(true);
         }
     });
 });
