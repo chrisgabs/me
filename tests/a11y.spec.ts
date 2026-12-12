@@ -62,10 +62,9 @@ test("projects archive", async ({ page }) => {
         .click();
     await page.waitForTimeout(300);
     await scan(page, "projects, filtered");
-    await page
-        .getByRole("button", { name: /^(Expand|Collapse) all$/ })
-        .locator("visible=true")
-        .click();
+    // Cards may already be open (expandAllByDefault); only press the button when it would open them.
+    const toggleAll = page.getByRole("button", { name: /^(Expand|Collapse) all$/ }).locator("visible=true");
+    if ((await toggleAll.innerText()) === "Expand all") await toggleAll.click();
     await page.waitForTimeout(300);
     await scan(page, "projects, all open");
     await page

@@ -26,6 +26,11 @@ describe("work-experience/data.json", () => {
             }
             expect(Array.isArray(item.tags)).toBe(true);
             if (item.art !== undefined) expect(ART).toContain(item.art);
+            if (item.artOpacity !== undefined) {
+                expect(item.art, `${item.company}: artOpacity without art`).toBeDefined();
+                expect(item.artOpacity, `${item.company}.artOpacity`).toBeGreaterThanOrEqual(0);
+                expect(item.artOpacity, `${item.company}.artOpacity`).toBeLessThanOrEqual(1);
+            }
             expect(item, "lastElement was replaced by the list index").not.toHaveProperty("lastElement");
         }
     });
@@ -74,6 +79,10 @@ describe("project data", () => {
             expect(project.tags.length).toBeGreaterThan(0);
             expect(project.images.length).toBeGreaterThan(0);
         }
+    });
+
+    it("sets expandAllByDefault to a boolean", () => {
+        expect(typeof archive.expandAllByDefault).toBe("boolean");
     });
 
     it("archive projects carry no filter state", () => {

@@ -11,7 +11,7 @@
 <!-- isolate: the line-art layer (z-index -1) stays behind this entry's text only. -->
 <li class="relative isolate pl-7">
     {#if item.art}
-        <WorkArtLayer art={item.art} />
+        <WorkArtLayer art={item.art} opacity={item.artOpacity} />
     {/if}
     <TimelineNode current={item.end === "Present"} />
     <p class="font-mono text-[12px] font-normal leading-[normal] text-subtle">

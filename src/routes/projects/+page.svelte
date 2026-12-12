@@ -21,8 +21,13 @@
 
     /** Filter options that are on (any match shows a project). */
     const active = new SvelteSet<string>();
-    /** Titles of the open cards; expandedByDefault decides the first view. */
-    const openCards = new SvelteSet<string>(projects.filter((p) => p.expandedByDefault === true).map((p) => p.title));
+    /**
+     * Titles of the open cards. On the first view every card is open when the archive JSON sets
+     * expandAllByDefault; otherwise only the projects marked expandedByDefault are.
+     */
+    const openCards = new SvelteSet<string>(
+        projects.filter((p) => archive.expandAllByDefault || p.expandedByDefault === true).map((p) => p.title),
+    );
 
     const shown = $derived(projects.filter((project) => matchesFilters(project, active)));
     const allOpen = $derived(shown.length > 0 && shown.every((project) => openCards.has(project.title)));

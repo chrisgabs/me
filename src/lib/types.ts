@@ -24,6 +24,8 @@ export interface WorkItem {
     tags: string[];
     /** Entries without art render without a background. */
     art?: WorkArt;
+    /** Opacity of the art where the pointer reveals it, from 0 to 1 (default 0.55). */
+    artOpacity?: number;
     /** Set to true to keep the entry in the file but not show it. */
     hidden?: boolean;
 }
@@ -71,7 +73,8 @@ export interface ArchiveProject {
     images: string[];
     githubLink: string;
     liveLink: string;
-    /** Open when the page loads (until "Expand/Collapse all" is used). */
+    /** Open when the page loads (until "Expand/Collapse all" is used). Ignored while the archive's
+     *  top-level expandAllByDefault is true. */
     expandedByDefault?: boolean;
     hidden?: boolean;
 }

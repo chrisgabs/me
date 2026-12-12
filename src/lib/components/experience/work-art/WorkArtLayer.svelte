@@ -10,10 +10,13 @@
     import PipelineArt from "./PipelineArt.svelte";
     import PlmTreeArt from "./PlmTreeArt.svelte";
 
-    let { art }: { art: WorkArt } = $props();
+    /** Default strength of the art; work-experience/data.json can set artOpacity per entry. */
+    const DEFAULT_OPACITY = 0.55;
+
+    let { art, opacity = DEFAULT_OPACITY }: { art: WorkArt; opacity?: number } = $props();
 </script>
 
-<div class="work-art" aria-hidden="true" use:spotlight>
+<div class="work-art" aria-hidden="true" style:opacity use:spotlight>
     {#if art === "hex"}
         <HexGridArt />
     {:else if art === "plm"}
@@ -36,7 +39,6 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        opacity: 0.55;
         pointer-events: none;
         -webkit-mask-image: var(--spotlight);
         mask-image: var(--spotlight);

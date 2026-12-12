@@ -290,11 +290,12 @@ test.describe("/projects archive", () => {
     test("cards expand and collapse, one at a time and all at once", async ({ page }) => {
         const first = page.getByRole("button", { name: /^01 Point of Sale System for Brew Coffee/ });
         await expect(first).toHaveAttribute("aria-expanded", "true");
-        // expandedByDefault: Brew and the three papers start open.
-        await expect(page.locator('main button[aria-expanded="true"]')).toHaveCount(4);
+        // expandAllByDefault: every card starts open.
+        await expect(page.locator('main button[aria-expanded="false"]')).toHaveCount(0);
+        const toggleAll = page.getByRole("button", { name: /^(Expand|Collapse) all$/ }).locator("visible=true");
+        await expect(toggleAll).toHaveText("Collapse all");
         await first.click();
         await expect(first).toHaveAttribute("aria-expanded", "false");
-        const toggleAll = page.getByRole("button", { name: /^(Expand|Collapse) all$/ }).locator("visible=true");
         await expect(toggleAll).toHaveText("Expand all");
         await toggleAll.click();
         await expect(page.locator('main button[aria-expanded="false"]')).toHaveCount(0);
@@ -312,7 +313,6 @@ test.describe("/projects archive", () => {
         const paper = cards(page).filter({ hasText: "Detection and Categorization of Hateful Speech" });
         await expect(paper.getByRole("link", { name: "Paper ↗" })).toHaveAttribute("target", "_blank");
         const tictactoe = cards(page).filter({ hasText: "Tictactoe" });
-        await tictactoe.getByRole("button", { name: /Tictactoe/ }).click();
         await expect(tictactoe.getByRole("link", { name: "GitHub ↗" })).toBeVisible();
         await expect(tictactoe.getByRole("link", { name: "Live site ↗" })).toBeVisible();
     });

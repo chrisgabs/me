@@ -29,7 +29,8 @@
             }
         ],
         "tags": ["Golang", "GCP"],
-        "art": "hex"
+        "art": "hex",
+        "artOpacity": 0.55
     },
     {
         "company": "Oracle",
@@ -50,7 +51,8 @@
             }
         ],
         "tags": ["Java EE", "PLSQL", "Agile PLM", "WebLogic"],
-        "art": "plm"
+        "art": "plm",
+        "artOpacity": 0.55
     },
     {
         "company": "Trend Micro",
@@ -68,7 +70,8 @@
             }
         ],
         "tags": ["Python", "AWS", "CloudFormation", "GitHub Actions", "Apache Superset"],
-        "art": "pipeline"
+        "art": "pipeline",
+        "artOpacity": 0.55
     },
     {
         "company": "SubicBayNews",
