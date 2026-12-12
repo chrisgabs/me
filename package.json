@@ -13,7 +13,8 @@
         "test:screens": "playwright test tests/screenshots.spec.ts",
         "test:screens:update": "playwright test tests/screenshots.spec.ts --update-snapshots",
         "lint": "prettier --check . && eslint .",
-        "format": "prettier --write ."
+        "format": "prettier --write .",
+        "test:screens:strict": "STRICT=1 playwright test tests/screenshots.spec.ts"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",

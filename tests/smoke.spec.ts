@@ -51,6 +51,40 @@ test.describe("home page interactions", () => {
         });
     }
 
+    // Scroll-spy: the nav marker of the active section is widened (w-4), all others stay thin (w-px).
+    const markers = ["aboutMenuItem", "experienceMenuItem", "projectsMenuItem", "writingMenuItem"];
+
+    async function expectActiveMarker(page: Page, active: string) {
+        for (const id of markers) {
+            const cls = active === id ? /\bw-4\b/ : /\bw-px\b/;
+            await expect(page.locator(`#${id}`)).toHaveClass(cls);
+        }
+    }
+
+    test("scroll-spy highlights About on load", async ({ page }) => {
+        await page.goto("/");
+        await expectActiveMarker(page, "aboutMenuItem");
+    });
+
+    for (const [i, { id }] of sections.entries()) {
+        test(`scroll-spy highlights #${id} when scrolled to it`, async ({ page }) => {
+            await page.goto("/");
+            // Put the section top just above the 1/3 line, the same rule the page uses.
+            await page.evaluate((sectionId) => {
+                const top = document.getElementById(sectionId)!.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo(0, top - window.innerHeight / 3 + 10);
+            }, id);
+            await expectActiveMarker(page, markers[i]);
+        });
+
+        test(`scroll-spy highlights #${id} after its nav click settles`, async ({ page }) => {
+            await page.goto("/");
+            await page.getByRole("button", { name: sections[i].label, exact: true }).click();
+            await page.waitForTimeout(1500); // let the smooth scroll finish
+            await expectActiveMarker(page, markers[i]);
+        });
+    }
+
     test("email menu opens", async ({ page }) => {
         await page.goto("/");
         await page.locator("#email-trigger").click();

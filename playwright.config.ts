@@ -16,8 +16,9 @@ export default defineConfig({
         toHaveScreenshot: {
             animations: "disabled",
             caret: "hide",
-            // Absorb tiny font antialiasing differences between runs.
-            maxDiffPixelRatio: 0.001,
+            // STRICT=1 demands pixel-identical output (used for pure refactors);
+            // otherwise absorb tiny font antialiasing differences between runs.
+            ...(process.env.STRICT ? { maxDiffPixels: 0, threshold: 0 } : { maxDiffPixelRatio: 0.001 }),
         },
     },
     projects: [
