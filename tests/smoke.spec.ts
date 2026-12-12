@@ -95,6 +95,9 @@ test.describe("home page navigation", () => {
             "href",
             "/resume_bayquen.pdf",
         );
+        const response = await page.request.get("/resume_bayquen.pdf");
+        expect(response.status()).toBe(200);
+        expect(response.headers()["content-type"]).toContain("application/pdf");
     });
 
     test("sidebar link buttons stay in view at the bottom of the page (900px and up)", async ({ page, viewport }) => {
